@@ -1,26 +1,20 @@
-<div class="min-h-screen w-full relative flex flex-col justify-center items-center py-10 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#052D48]" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
+<div class="min-h-screen w-full relative flex flex-col justify-center items-center py-10 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#052D48] dark:bg-[#031424]" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 
-    <!-- Clean Vibrant Hero Background Image with Subtle Platform Gradient -->
-    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img src="{{ asset('images/hero_slide_1.png') }}" 
-             alt="Africa Skills Policy Forum 2026" 
-             class="w-full h-full object-cover object-center filter brightness-90 contrast-105 scale-105"
-             onerror="this.onerror=null; this.src='{{ asset('images/african_pattern_bg.jpg') }}';">
-        <div class="absolute inset-0 bg-gradient-to-br from-[#052D48]/75 via-[#052D48]/60 to-[#031424]/85 backdrop-blur-[2px]"></div>
-    </div>
+    <!-- Pure Platform Background Gradient (No Photo Image) -->
+    <div class="absolute inset-0 z-0 bg-gradient-to-br from-[#052D48] via-[#041E33] to-[#02101B] pointer-events-none"></div>
 
-    <!-- Ambient Platform Teal Light Glows -->
-    <div class="absolute -top-32 -start-32 w-[35rem] h-[35rem] bg-[#24BDC3]/30 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -end-32 w-[35rem] h-[35rem] bg-[#052D48]/70 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Dynamic Ambient Platform Light Beams -->
+    <div class="absolute -top-40 -start-40 w-[40rem] h-[40rem] bg-[#24BDC3]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -end-40 w-[40rem] h-[40rem] bg-[#052D48]/80 rounded-full blur-3xl pointer-events-none"></div>
 
     <!-- Executive Glassmorphism Central Login Card -->
-    <div class="max-w-5xl w-full mx-auto bg-white/95 dark:bg-[#031424]/95 backdrop-blur-2xl rounded-3xl sm:rounded-[2.5rem] shadow-[0_25px_60px_rgba(5,45,72,0.35)] border border-white/40 dark:border-[#24BDC3]/30 overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-20">
+    <div class="max-w-5xl w-full mx-auto bg-white/95 dark:bg-[#031424]/95 backdrop-blur-2xl rounded-3xl sm:rounded-[2.5rem] shadow-[0_25px_60px_rgba(0,0,0,0.5)] border border-white/20 dark:border-[#24BDC3]/30 overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-20">
         
         <!-- Left Column: Official Pan-African Leadership Header Card -->
         <div class="lg:col-span-5 bg-gradient-to-br from-[#052D48] via-[#042238] to-[#031424] p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-e border-white/10">
             
             <!-- Subtle Ambient Light Glow -->
-            <div class="absolute top-0 end-0 w-64 h-64 bg-[#24BDC3]/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-0 end-0 w-64 h-64 bg-[#24BDC3]/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="space-y-6 relative z-10">
                 
@@ -62,7 +56,7 @@
 
             </div>
 
-            <!-- Clean Footer Date Badge (Requested phrase removed) -->
+            <!-- Clean Footer Date Badge -->
             <div class="pt-6 relative z-10 border-t border-white/15 mt-8 flex items-center justify-between">
                 <span class="text-[11px] font-extrabold text-[#24BDC3] flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-[#24BDC3] animate-ping"></span>
