@@ -32,7 +32,9 @@ class AdminRegistrationIndex extends Component
 
     // Detail Drawer
     public bool          $drawerOpen          = false;
+    public bool          $viewModalOpen       = false;
     public ?Registration $selectedRegistration = null;
+    public ?Registration $selectedReg          = null;
 
     // Status change modal
     public bool    $statusModalOpen   = false;
@@ -86,6 +88,21 @@ class AdminRegistrationIndex extends Component
     }
 
     /* ─── Drawer ─── */
+    
+    public function openRegistrationView(int $id): void
+    {
+        $this->selectedRegistration = Registration::with([
+            'participant.user',
+            'country',
+            'skill',
+            'edition',
+            'documents',
+        ])->findOrFail($id);
+        $this->selectedReg   = $this->selectedRegistration;
+        $this->viewModalOpen = true;
+        $this->drawerOpen    = true;
+    }
+
     public function openDrawer(int $id): void
     {
         $this->selectedRegistration = Registration::with([
