@@ -621,7 +621,7 @@
                             <h3 class="text-sm font-black text-[#052D48] dark:text-white">
                                 {{ $previewDocTitle ?: $t('معاينة الوثيقة والمستند', 'Aperçu du Document', 'Document Preview') }}
                             </h3>
-                            <p class="text-[11px] font-mono text-[#24BDC3] font-bold">{{ $t('معاينة تفاعلية داخل المنظومة بدون خروج', 'Aperçu interactif dans l'application', 'Interactive In-App Preview') }}</p>
+                            <p class="text-[11px] font-mono text-[#24BDC3] font-bold">{{ $t('معاينة تفاعلية داخل المنظومة بدون خروج', "Aperçu interactif dans l'application", 'Interactive In-App Preview') }}</p>
                         </div>
                     </div>
 
