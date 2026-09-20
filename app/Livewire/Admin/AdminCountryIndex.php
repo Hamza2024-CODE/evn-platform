@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Country;
+use App\Models\Registration;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -15,12 +16,16 @@ class AdminCountryIndex extends Component
 
     public string $search       = '';
     public string $filterStatus = '';
+    public string $viewMode     = 'table'; // 'table' or 'grid'
 
-    public bool  $formOpen   = false;
-    public bool  $isEditing  = false;
-    public ?int  $editingId  = null;
-    public bool  $drawerOpen = false;
-    public ?Country $selected = null;
+    public bool  $formOpen      = false;
+    public bool  $isEditing     = false;
+    public ?int  $editingId     = null;
+    
+    public bool  $drawerOpen    = false;
+    public bool  $viewModalOpen  = false;
+    public ?Country $selected   = null;
+    
     public bool  $deleteConfirmOpen = false;
     public ?int  $deleteTargetId   = null;
 
@@ -29,15 +34,27 @@ class AdminCountryIndex extends Component
     public string $name_en   = '';
     public string $code      = '';
     public string $flag_emoji = '';
-    public string $continent  = '';
+    public string $continent  = 'أفريقيا';
     public bool   $is_active  = true;
 
     protected $queryString = ['search', 'filterStatus'];
 
+    public function setViewMode(string $mode): void
+    {
+        if (in_array($mode, ['table', 'grid'], true)) {
+            $this->viewMode = $mode;
+        }
+    }
+
     public function updatingSearch(): void       { $this->resetPage(); }
     public function updatingFilterStatus(): void  { $this->resetPage(); }
 
-    public function openCreate(): void { $this->resetForm(); $this->isEditing = false; $this->formOpen = true; }
+    public function openCreate(): void
+    {
+        $this->resetForm();
+        $this->isEditing = false;
+        $this->formOpen  = true;
+    }
 
     public function openEdit(int $id): void
     {
@@ -48,7 +65,7 @@ class AdminCountryIndex extends Component
         $this->name_en      = $country->name_en ?? '';
         $this->code         = $country->code ?? '';
         $this->flag_emoji   = $country->flag_emoji ?? '';
-        $this->continent    = $country->continent ?? '';
+        $this->continent    = $country->continent ?: 'أفريقيا';
         $this->is_active    = (bool)($country->is_active ?? true);
         $this->isEditing    = true;
         $this->formOpen     = true;
@@ -56,46 +73,74 @@ class AdminCountryIndex extends Component
 
     public function save(): void
     {
-        $this->validate(['name_ar' => 'required|min:2', 'name_fr' => 'required|min:2']);
+        $this->validate([
+            'name_ar' => 'required|min:2',
+            'name_fr' => 'required|min:2'
+        ]);
+
         $data = [
-            'name_ar' => $this->name_ar, 'name_fr' => $this->name_fr, 'name_en' => $this->name_en ?: $this->name_fr,
-            'code' => strtoupper($this->code), 'flag_emoji' => $this->flag_emoji,
-            'continent' => $this->continent, 'is_active' => $this->is_active,
+            'name_ar'    => $this->name_ar,
+            'name_fr'    => $this->name_fr,
+            'name_en'    => $this->name_en ?: $this->name_fr,
+            'code'       => strtoupper($this->code),
+            'flag_emoji' => $this->flag_emoji,
+            'continent'  => $this->continent ?: 'أفريقيا',
+            'is_active'  => $this->is_active,
         ];
+
         if ($this->isEditing) {
-            Country::findOrFail($this->editingId)->update($data); $msg = 'تم تحديث الدولة';
+            Country::findOrFail($this->editingId)->update($data);
+            $msg = 'تم تحديث بيانات الدولة بنجاح';
         } else {
-            Country::create($data); $msg = 'تم إضافة الدولة';
+            Country::create($data);
+            $msg = 'تم إضافة الدولة والوفد بنجاح';
         }
-        $this->formOpen = false; $this->resetForm();
+
+        $this->formOpen = false;
+        $this->resetForm();
         $this->dispatch('notify', ['type' => 'success', 'msg' => $msg]);
     }
 
     public function toggleActive(int $id): void
     {
-        $c = Country::findOrFail($id); $c->update(['is_active' => !$c->is_active]);
+        $c = Country::findOrFail($id);
+        $c->update(['is_active' => !$c->is_active]);
+        $this->dispatch('notify', [
+            'type' => 'success',
+            'msg'  => $c->is_active ? 'تم تفعيل مشاركة الدولة والوفد' : 'تم تعطيل الدولة'
+        ]);
     }
 
     public function openDrawer(int $id): void
     {
-        $this->selected = Country::withCount(['registrations'])->find($id);
-        $this->drawerOpen = true;
+        $this->selected      = Country::withCount(['registrations'])->find($id);
+        $this->drawerOpen    = true;
+        $this->viewModalOpen = true;
     }
 
-    public function confirmDelete(int $id): void { $this->deleteTargetId = $id; $this->deleteConfirmOpen = true; }
+    public function confirmDelete(int $id): void
+    {
+        $this->deleteTargetId    = $id;
+        $this->deleteConfirmOpen = true;
+    }
 
     public function deleteCountry(): void
     {
-        Country::findOrFail($this->deleteTargetId)->delete();
-        $this->deleteConfirmOpen = false; $this->resetPage();
-        $this->dispatch('notify', ['type' => 'success', 'msg' => 'تم حذف الدولة']);
+        if ($this->deleteTargetId) {
+            Country::findOrFail($this->deleteTargetId)->delete();
+            $this->deleteConfirmOpen = false;
+            $this->resetPage();
+            $this->dispatch('notify', ['type' => 'success', 'msg' => 'تم حذف الدولة من النظام']);
+        }
     }
 
     private function resetForm(): void
     {
-        $this->editingId = null;
-        $this->name_ar = $this->name_fr = $this->name_en = $this->code = $this->flag_emoji = $this->continent = '';
-        $this->is_active = true; $this->resetErrorBag();
+        $this->editingId  = null;
+        $this->name_ar    = $this->name_fr = $this->name_en = $this->code = $this->flag_emoji = '';
+        $this->continent  = 'أفريقيا';
+        $this->is_active  = true;
+        $this->resetErrorBag();
     }
 
     public function exportExcel()
@@ -127,7 +172,7 @@ class AdminCountryIndex extends Component
             }
             fclose($file);
         }, $filename, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Type'        => 'text/csv; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="' . $filename . '"',
         ]);
     }
@@ -135,18 +180,20 @@ class AdminCountryIndex extends Component
     public function render()
     {
         $query = Country::withCount(['registrations'])
-            ->when($this->search, fn($q) => $q->where(fn($q) =>
-                $q->where('name_ar','like','%'.$this->search.'%')
+            ->when($this->search, fn($q) => $q->where(fn($sq) =>
+                $sq->where('name_ar','like','%'.$this->search.'%')
                   ->orWhere('name_fr','like','%'.$this->search.'%')
+                  ->orWhere('name_en','like','%'.$this->search.'%')
                   ->orWhere('code','like','%'.$this->search.'%')
             ))
             ->when($this->filterStatus !== '', fn($q) => $q->where('is_active', $this->filterStatus === '1'))
             ->orderBy('name_ar');
 
         return view('livewire.admin.countries.index', [
-            'countries'    => $query->paginate(20),
-            'totalCountries' => Country::count(),
+            'countries'       => $query->paginate(15),
+            'totalCountries'  => Country::count(),
             'activeCountries' => Country::where('is_active', true)->count(),
+            'totalDelegates'  => Registration::count(),
         ]);
     }
 }
