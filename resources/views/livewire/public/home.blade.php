@@ -1,8 +1,8 @@
 <div class="space-y-12 pb-16" x-data="{ showScheduleModal: false, scheduleTab: 16, showVideoModal: false, showPdfModal: false }" @open-schedule.window="showScheduleModal = true">
 
-    <!-- 1. Pan-African Summit Hero Stage + WorldSkills Style Layout -->
-    <div class="relative w-full !mt-0 p-0">
-        <section class="relative bg-gradient-to-b from-[#052D48] via-[#031826] to-[#052D48] text-white pt-12 sm:pt-16 pb-10 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden shadow-2xl min-h-[82vh] sm:min-h-[88vh] flex flex-col justify-center"
+    <!-- 1. Pan-African Summit Hero Stage + WorldSkills Style Layout (Extending Full Height to Top) -->
+    <div class="relative w-full -mt-20 sm:-mt-24 p-0">
+        <section class="relative bg-gradient-to-b from-[#052D48] via-[#031826] to-[#052D48] text-white pt-24 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden shadow-2xl min-h-[92vh] sm:min-h-[95vh] flex flex-col justify-center"
              x-data="{
                  activeSlide: 0,
                  slides: {{ $heroSlidesJson }},
@@ -32,7 +32,7 @@
                  }
              }">
         
-        <!-- Background Layer: Multi-Image Dynamic Auto-Slider -->
+        <!-- Background Layer: Multi-Image Dynamic Auto-Slider extending to the top -->
         <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <template x-for="(slide, index) in slides" :key="index">
                 <div class="absolute inset-0 transition-all duration-1000 ease-in-out"
