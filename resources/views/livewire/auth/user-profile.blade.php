@@ -1,308 +1,372 @@
 @php
-$locale = app()->getLocale();
- $t = fn($ar, $fr, $en, $pt = null) => polyTrans($ar, $fr, $en, $pt);
-$userRole = $user?->roles->first()?->name ?? 'PARTICIPANT';
-
-$userRoleKey = match($userRole) {
-    'EXECUTIVE_VIEWER'                  => 'MINISTERIAL EXECUTIVE OBSERVER',
-    'COUNTRY_ADMIN'                     => 'DELEGATION HEAD',
-    'JUDGE', 'EXPERT'                   => 'EXPERT JUDGE',
-    'MEDIA_MANAGER'                     => 'MEDIA',
-    'ORGANIZATION_ADMIN', 'SUPER_ADMIN' => 'ORGANIZER',
-    default                             => 'COMPETITOR',
-};
-
-$badgeTheme = match($userRoleKey) {
-    'MINISTERIAL EXECUTIVE OBSERVER' => [
-        'bg'     => 'linear-gradient(145deg, #311B92 0%, #0D0536 100%)',
-        'badge'  => 'وزير / مراقب تنفيذي — MINISTERIAL EXECUTIVE OBSERVER',
-        'accent' => '#FFD700',
-    ],
-    'DELEGATION HEAD' => [
-        'bg'     => 'linear-gradient(145deg, #023E28 0%, #011F14 100%)',
-        'badge'  => 'مسؤول الوفد — DELEGATION HEAD',
-        'accent' => '#F3E5AB',
-    ],
-    'EXPERT JUDGE' => [
-        'bg'     => 'linear-gradient(145deg, #1E1B4B 0%, #0B1021 100%)',
-        'badge'  => 'خبير محكّم — EXPERT JUDGE',
-        'accent' => '#87CEEB',
-    ],
-    'MEDIA' => [
-        'bg'     => 'linear-gradient(145deg, #78350F 0%, #240C02 100%)',
-        'badge'  => 'وفد إعلامي — MEDIA / PRESS',
-        'accent' => '#FDE68A',
-    ],
-    'ORGANIZER' => [
-        'bg'     => 'linear-gradient(145deg, #1E293B 0%, #0F172A 100%)',
-        'badge'  => 'منظم رسمي — ORGANIZER',
-        'accent' => '#CBD5E1',
-    ],
-    default => [
-        'bg'     => 'linear-gradient(145deg, #06205C 0%, #01091C 100%)',
-        'badge'  => 'متنافس رسمي — COMPETITOR',
-        'accent' => '#BAE6FD',
-    ],
-};
-
-$roleLabel = match($userRoleKey) {
-    'MINISTERIAL EXECUTIVE OBSERVER' => $t('وزير / مراقب تنفيذي', 'Ministre / Observateur Exécutif', 'Minister & Executive Observer'),
-    'DELEGATION HEAD'                => $t('مسؤول الوفد (Head of Delegation)', 'Chef de Délégation', 'Head of Delegation'),
-    'EXPERT JUDGE'                   => $t('خبير محكّم', 'Expert Juge', 'Expert Judge'),
-    'MEDIA'                          => $t('مسؤول الإعلام والصحافة', 'Responsable Médias & Presse', 'Press & Media Manager'),
-    'ORGANIZER'                      => $t('منظم رئيسي للمسابقة', 'Organisateur Officiel', 'Official Organizer'),
-    default                          => $t('متنافس رسمي', 'Compétiteur Officiel', 'Official Competitor'),
-};
-
-$countryName = $user?->country ? ($locale === 'fr' ? ($user->country->name_fr ?? $user->country->name_en) : ($locale === 'en' ? $user->country->name_en : $user->country->name_ar)) : $t('الجمهورية الجزائرية', 'Algérie', 'Algeria');
-
-$badgeVerifyUrl = route('accreditation.badge', ['identifier' => $user?->uuid ?? $user?->id]);
-$badgeQrUrl = \App\Services\QrCodeService::generateDataUri($badgeVerifyUrl, 300);
+    $loc = app()->getLocale();
+    $t = function($ar, $fr, $en) use ($loc) {
+        return match($loc) {
+            'fr' => $fr,
+            'en' => $en,
+            default => $ar,
+        };
+    };
+    $isDeletionPending = !empty($user->deletion_requested_at);
 @endphp
 
-<div class="py-8 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900 min-h-screen text-slate-900 dark:text-white font-sans" dir="{{ $locale === 'ar' ? 'rtl' : 'ltr' }}">
-    <div class="max-w-4xl mx-auto space-y-8">
-        
-        <!-- Header Card with User Avatar & Role Badge -->
-        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-md space-y-6">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-100 dark:border-slate-700">
-                <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-start">
-                    <div class="relative group">
-                        <img src="{{ ($photo ?? null) ? $photo->temporaryUrl() : ($user?->avatar_url ?? 'https://ui-avatars.com/api/?name='.urlencode($user?->name ?? 'U')) }}" alt="Avatar" class="w-24 h-24 rounded-3xl object-cover border-4 border-[#06205C] dark:border-sky-400 shadow-lg">
-                        <label for="photo-upload" class="absolute -bottom-2 -right-2 bg-[#06205C] hover:bg-blue-900 text-white p-2.5 rounded-2xl cursor-pointer shadow-md transition transform hover:scale-110 border border-white" title="{{ $t('تغيير الصورة الشخصية', 'Changer la photo', 'Change profile picture') }}">
-                            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        </label>
-                        <input type="file" id="photo-upload" wire:model="photo" accept="image/*" class="hidden">
-                    </div>
+<div class="max-w-5xl mx-auto space-y-8 pb-16">
 
-                    <div class="space-y-1">
-                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                            <h1 class="text-2xl font-black text-[#06205C] dark:text-white tracking-tight">{{ $user?->name }}</h1>
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-50 text-amber-900 border border-amber-300 dark:bg-amber-950 dark:text-amber-200">
-                                {{ $roleLabel }}
-                            </span>
-                        </div>
-                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center justify-center sm:justify-start gap-2">
-                            <span>🏛️ {{ $countryName }}</span>
-                            <span class="text-slate-300">|</span>
-                            <span>📧 {{ $user?->email }}</span>
-                        </p>
-                    </div>
+    {{-- DELETION WARNING HERO BANNER --}}
+    @if($isDeletionPending)
+        <div class="p-6 rounded-3xl bg-rose-500/10 border-2 border-rose-500/40 text-rose-900 dark:text-rose-200 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-500 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
                 </div>
-
-                <div class="flex flex-wrap sm:flex-col items-center gap-2 self-stretch justify-center">
-                    <a href="{{ $badgeVerifyUrl }}" target="_blank" class="px-4 py-2.5 rounded-2xl bg-[#06205C] hover:bg-[#041640] text-amber-300 font-black text-xs shadow-md transition flex items-center gap-2 border border-amber-400/40">
-                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2"/></svg>
-                        <span>{{ $t('فتح الشارة الرسمية عالية الدقة ↗', 'Ouvrir le Badge HD ↗', 'Open HD Badge Pass ↗') }}</span>
-                    </a>
+                <div class="space-y-1">
+                    <h3 class="text-base font-black text-rose-600 dark:text-rose-400 flex items-center gap-2">
+                        <span>{{ $t('تنبيه: حسابك قيد التجميد وطلب الحذف النهائي', 'Attention: Compte en cours de suppression', 'Warning: Account Deletion Pending') }}</span>
+                    </h3>
+                    <p class="text-xs font-bold text-slate-700 dark:text-slate-300 leading-relaxed">
+                        {{ $t('تم تسجيل طلب حذف هذا الحساب بتاريخ', 'Demande enregistrée le', 'Deletion requested on') }}
+                        <span class="font-mono text-rose-600 dark:text-rose-400">{{ \Carbon\Carbon::parse($user->deletion_requested_at)->format('Y-m-d H:i') }}</span>.
+                        {{ $t('سيتم حذف البيانات نهائياً بعد 3 أيام (الموعد المستهدف:', 'Suppression définitive dans 3 jours (prévue le:', 'Permanent purge in 3 days (scheduled for:') }}
+                        <span class="font-mono font-black text-rose-600 dark:text-rose-400">{{ \Carbon\Carbon::parse($user->deletion_requested_at)->addDays(3)->format('Y-m-d H:i') }}</span>).
+                    </p>
                 </div>
             </div>
 
-            @if($successMessage ?? null)
-                <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-xs font-bold flex items-center gap-3 shadow-sm">
-                    <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span>{{ $successMessage }}</span>
-                </div>
-            @endif
+            <button wire:click="cancelAccountDeletion" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-lg transition flex items-center gap-2 shrink-0 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>{{ $t('إلغاء طلب الحذف وإعادة تفعيل الحساب', 'Annuler la suppression', 'Cancel Deletion Request') }}</span>
+            </button>
+        </div>
+    @endif
 
-            <!-- SECTION: INLINE OFFICIAL DIPLOMATIC ACCREDITATION BADGE CARD -->
-            <div class="p-6 rounded-3xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 space-y-6">
-                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-4">
-                    <div>
-                        <h3 class="text-base font-black text-[#06205C] dark:text-white flex items-center gap-2">
-                            <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2"/></svg>
-                            <span>{{ $t('شارة الاعتماد الرسمية المعتمدة لصفة حسابك:', 'Votre Badge Officiel d\'Accréditation:', 'Your Official Accredited Sovereign Badge Pass:') }}</span>
-                        </h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                            {{ $t('تم توليد هذه الشارة بناءً على صفة ورتبة حسابك المعتمدة وتتضمن كود QR مفتاح الوصول الأمني المباشر.', 'Badge généré automatiquement selon votre rôle officiel avec QR code sécurisé.', 'Dynamically generated badge pass matching your official system role with encrypted QR access token.') }}
-                        </p>
-                    </div>
+    {{-- SUCCESS TOAST NOTIFICATION --}}
+    @if($successMessage)
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center justify-between shadow-md">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>{{ $successMessage }}</span>
+            </div>
+            <button wire:click="$set('successMessage', '')" class="text-emerald-500 hover:text-emerald-700 font-black text-sm">✕</button>
+        </div>
+    @endif
 
-                    <a href="{{ $badgeVerifyUrl }}" target="_blank" class="px-4 py-2 rounded-xl bg-[#06205C] hover:bg-[#041640] text-amber-300 font-bold text-xs shadow-sm transition flex items-center gap-2">
-                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                        <span>{{ $t('طباعة الشارة (Print PVC)', 'Imprimer', 'Print Badge') }}</span>
-                    </a>
-                </div>
+    {{-- EXECUTIVE HEADER PROFILE CARD --}}
+    <div class="relative rounded-3xl bg-gradient-to-br from-[#052D48] via-[#031424] to-[#020B14] border border-slate-700/60 p-6 sm:p-8 shadow-2xl overflow-hidden text-white">
+        {{-- Background Glow Accent --}}
+        <div class="absolute -top-24 -end-24 w-72 h-72 bg-[#24BDC3]/15 rounded-full blur-3xl pointer-events-none"></div>
 
-                <!-- 3D BADGE DISPLAY CARD -->
-                <div class="flex justify-center my-4">
-                    <div class="w-full max-w-sm rounded-3xl p-6 shadow-2xl border-4 border-white/80 space-y-4 text-white text-center transition transform hover:scale-102" style="background: {{ $badgeTheme['bg'] }};">
-                        
-                        <!-- Top Emblem Header -->
-                        <div class="flex items-center justify-between border-b border-white/20 pb-3 px-1 gap-2">
-                            <img src="/ministry-logo-white-trimmed.png" alt="وزارة التكوين والتعليم المهنيين" class="h-10 sm:h-11 w-auto max-w-[55%] object-contain filter drop-shadow">
-                            <img src="/africa-logo-trimmed.png" alt="Africa Skills Forum 2026" class="h-9 sm:h-10 w-auto max-w-[40%] object-contain filter drop-shadow">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative z-10">
+            {{-- Avatar Container --}}
+            <div class="relative group shrink-0">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-slate-800 border-2 border-[#24BDC3]/40 overflow-hidden shadow-xl flex items-center justify-center relative">
+                    @if($photo)
+                        <img src="{{ $photo->temporaryUrl() }}" alt="Preview" class="w-full h-full object-cover">
+                    @elseif($user->avatar_path)
+                        <img src="{{ asset('storage/' . $user->avatar_path) }}" alt="{{ $user->name }}" class="w-full h-full object-cover">
+                    @else
+                        <div class="w-full h-full bg-gradient-to-br from-[#052D48] to-[#24BDC3] flex items-center justify-center font-black text-3xl text-white">
+                            {{ mb_substr($user->name, 0, 1) }}
                         </div>
+                    @endif
 
-                        <!-- User Profile Name & Role -->
-                        <div class="space-y-1 py-1">
-                            <h2 class="text-xl font-black text-white tracking-tight truncate">{{ $user?->name }}</h2>
-                            <p class="text-xs font-sans font-medium text-slate-300 truncate leading-normal py-0.5" dir="ltr">{{ $user?->email }}</p>
-                        </div>
-
-                        <!-- QR Code Center Box -->
-                        <div class="w-44 h-44 bg-white p-2.5 rounded-2xl mx-auto shadow-inner flex flex-col items-center justify-center border-2 border-white/90">
-                            <img src="{{ $badgeQrUrl }}" alt="QR Code Access Token" class="w-32 h-32 object-contain">
-                            <span class="text-[7px] font-mono font-black text-slate-600 mt-1 uppercase">SECURED BY WSAP ZERO-TRUST</span>
-                        </div>
-
-                        <!-- Sovereign Role Title Banner -->
-                        <div class="pt-2 border-t border-white/20">
-                            <span class="text-xs font-bold font-sans uppercase block text-center" style="letter-spacing: 0 !important; color: {{ $badgeTheme['accent'] }};">
-                                {{ $badgeTheme['badge'] }}
-                            </span>
-                        </div>
-
+                    {{-- Loading Spinner for Photo --}}
+                    <div wire:loading wire:target="photo" class="absolute inset-0 bg-slate-900/80 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-[#24BDC3] animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
                     </div>
                 </div>
+
+                {{-- Photo Change Overlay Badge --}}
+                <label class="absolute -bottom-2 -end-2 w-9 h-9 rounded-xl bg-[#24BDC3] text-[#031424] hover:scale-110 flex items-center justify-center shadow-lg cursor-pointer transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <input type="file" wire:model="photo" class="hidden" accept="image/*">
+                </label>
             </div>
 
-            <!-- Comprehensive Account Overview Cards -->
-            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-700">
-                <h3 class="text-sm font-black text-[#06205C] dark:text-white uppercase tracking-wider">
-                    {{ $t('معلومات وسجل صاحب الحساب الشاملة:', 'Informations Complètes du Compte:', 'Comprehensive Account Overview:') }}
-                </h3>
+            {{-- User Main Information --}}
+            <div class="flex-1 text-center sm:text-start space-y-2">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+                        {{ $user->name }}
+                    </h1>
+                    @if($user->roles->first())
+                        <span class="px-3 py-1 rounded-full bg-[#24BDC3]/20 border border-[#24BDC3]/40 text-[#24BDC3] text-[11px] font-black uppercase tracking-wide">
+                            {{ $user->roles->first()->name }}
+                        </span>
+                    @endif
+                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{{ $t('الرتبة والصفة المعتمدة', 'Rôle Officiel', 'Official Role') }}</span>
-                        <span class="text-xs font-black text-slate-900 dark:text-white block">{{ $roleLabel }}</span>
-                    </div>
+                <p class="text-xs text-slate-300 font-medium flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                    <span class="flex items-center gap-1">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span>{{ $user->email }}</span>
+                    </span>
 
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{{ $t('الدولة والوفد التابع له', 'Pays & Délégation', 'Country & Delegation') }}</span>
-                        <span class="text-xs font-black text-blue-700 dark:text-sky-300 block">{{ $countryName }}</span>
-                    </div>
+                    @if($user->country)
+                        <span class="flex items-center gap-1 text-slate-300">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 002.5-2.5V7.5a2.5 2.5 0 00-2.5-2.5H15M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>{{ $user->country->name_ar }}</span>
+                        </span>
+                    @endif
+                </p>
 
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{{ $t('المؤسسة / القطاع المعين', 'Organisation / Secteur', 'Organization / Sector') }}</span>
-                        <span class="text-xs font-black text-slate-900 dark:text-white block">{{ $user?->organization?->getLocalized('name') ?? $t('قطاع رسمي معتمد', 'Secteur Officiel', 'Official Sector') }}</span>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{{ $t('الولاية / المنطقة الإقليمية', 'Wilaya / Région', 'Wilaya / Region') }}</span>
-                        <span class="text-xs font-black text-slate-900 dark:text-white block">{{ $user?->wilaya?->name_ar ?? $t('الجزائر العاصمة', 'Alger', 'Algiers') }}</span>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{{ $t('حالة تفعيل الحساب', 'Statut du Compte', 'Account Status') }}</span>
-                        <span class="text-xs font-black text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>{{ $t('مفعل ومعتمد رسمي (ACTIVE)', 'Compte Actif', 'Active Account') }}</span>
+                {{-- NIN Verified Badge --}}
+                <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-black shadow-xs">
+                        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <span>NIN: {{ $nin_number }}</span>
+                        <span class="text-[10px] font-sans font-bold bg-emerald-500/20 px-2 py-0.5 rounded-full text-emerald-300">
+                            {{ $t('موثق رسمياً', 'Vérifié', 'Verified') }}
                         </span>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{{ $t('طبعة المسابقة الرسمية', 'Édition de la Compétition', 'Official Edition') }}</span>
-                        <span class="text-xs font-black text-amber-600 dark:text-amber-300 block">WorldSkills Africa 2027</span>
+                    @if($user->avatar_path)
+                        <button wire:click="removePhoto" class="text-xs text-rose-400 hover:text-rose-300 font-bold underline cursor-pointer ms-2">
+                            {{ $t('حذف الصورة الحالية', 'Supprimer photo', 'Remove photo') }}
+                        </button>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- MAIN FORM & SETTINGS TABS CONTAINER --}}
+    <div class="bg-white dark:bg-[#031424] rounded-3xl border border-slate-200/80 dark:border-[#24BDC3]/20 p-6 sm:p-8 shadow-xl space-y-8">
+
+        {{-- Section 1: Personal Information Form --}}
+        <form wire:submit.prevent="updateProfile" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-4">
+                <h3 class="text-base font-black text-[#052D48] dark:text-white flex items-center gap-2">
+                    <svg class="w-5 h-5 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span>{{ $t('البيانات الشخصية والمعلومات الأساسية', 'Informations Personnelles', 'Personal & Account Details') }}</span>
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {{-- Full Name --}}
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        {{ $t('الاسم الكامل والحقيقي', 'Nom & Prénom', 'Full Name') }} <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" wire:model="name" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-[#24BDC3] outline-none transition">
+                    @error('name') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
+                </div>
+
+                {{-- Email Address --}}
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        {{ $t('البريد الإلكتروني المعتمد', 'Adresse E-mail', 'Email Address') }} <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="email" wire:model="email" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-[#24BDC3] outline-none transition">
+                    @error('email') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
+                </div>
+
+                {{-- Phone Number --}}
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        {{ $t('رقم الهاتف للتواصل الرسمي', 'Numéro de Téléphone', 'Phone Number') }}
+                    </label>
+                    <input type="text" wire:model="phone" placeholder="+213..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-[#24BDC3] outline-none transition">
+                    @error('phone') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
+                </div>
+
+                {{-- Preferred Language --}}
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        {{ $t('اللغة المفضلة للنظام والواجهة', 'Langue Préférée', 'Preferred Language') }}
+                    </label>
+                    <select wire:model="locale" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-[#24BDC3] outline-none transition">
+                        <option value="ar">العربية (Arabic - RTL)</option>
+                        <option value="fr">Français (French - LTR)</option>
+                        <option value="en">English (English - LTR)</option>
+                    </select>
+                </div>
+
+                {{-- Passport Number --}}
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        {{ $t('رقم جواز السفر الدولي', 'Numéro de Passeport', 'Passport Number') }}
+                    </label>
+                    <input type="text" wire:model="passport_number" placeholder="DZ-1234567" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-mono font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-[#24BDC3] outline-none transition">
+                </div>
+
+                {{-- READ ONLY: NATIONAL IDENTIFICATION NUMBER (NIN) --}}
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                            {{ $t('الرقم التعريفي الوطني (NIN)', 'Numéro NIN (NIDA)', 'National Identification Number (NIN)') }}
+                        </label>
+                        <span class="text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full flex items-center gap-1 border border-amber-500/20">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            <span>{{ $t('غير قابل للتعديل 🔒', 'Non Modifiable 🔒', 'Read Only 🔒') }}</span>
+                        </span>
                     </div>
+
+                    <div class="relative">
+                        <input type="text" value="{{ $nin_number }}" disabled readonly class="w-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 rounded-xl px-4 py-3 text-xs font-mono font-bold text-slate-500 dark:text-slate-400 cursor-not-allowed select-all">
+                    </div>
+                    <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 mt-1 flex items-center gap-1">
+                        <svg class="w-3 h-3 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>{{ $t('الرقم التعريفي الوطني محمي وموثق رسميًا ولا يمكن تعديله لأسباب أمنية وتنظيمية.', 'Le NIN est protégé et ne peut pas être modifié.', 'NIN is protected and cannot be edited for security compliance.') }}</span>
+                    </p>
                 </div>
             </div>
 
-            <!-- Profile & Personal Details Form -->
-            <form wire:submit.prevent="updateProfile" class="space-y-6 pt-4 border-t border-slate-100 dark:border-slate-700">
-                <h3 class="text-sm font-black text-[#06205C] dark:text-white uppercase tracking-wider">
-                    {{ $t('تحديث البيانات الشخصية والمعلومات الإضافية:', 'Mise à jour des informations personnelles:', 'Update Personal & Profile Details:') }}
-                </h3>
+            {{-- Attire Sizes & Physical Attributes --}}
+            <div class="pt-4 border-t border-slate-100 dark:border-white/10 space-y-4">
+                <h4 class="text-xs font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                    {{ $t('المقاسات الخاصة بالزي الرسمي والاعتماد الميداني:', 'Tailles & Attributs Physique:', 'Attire & Equipment Sizes:') }}
+                </h4>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-3 gap-4 sm:gap-6">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            {{ $t('الاسم الكامل للصاحب الحساب', 'Nom Complet', 'Full Name') }}
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            {{ $t('مقاس البدلة', 'Taille Costume', 'Suit Size') }}
                         </label>
-                        <input type="text" wire:model="name" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
-                        @error('name') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            {{ $t('البريد الإلكتروني المعتمد', 'Adresse E-mail', 'Email Address') }}
-                        </label>
-                        <input type="email" wire:model="email" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
-                        @error('email') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            {{ $t('رقم الهاتف للتواصل الرسمي', 'Numéro de Téléphone', 'Phone Number') }}
-                        </label>
-                        <input type="text" wire:model="phone" placeholder="+213..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
-                        @error('phone') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            {{ $t('اللغة المفضلة للنظام والواجهة', 'Langue Préférée', 'Preferred Language') }}
-                        </label>
-                        <select wire:model="locale" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option value="ar">العربية (Arabic - RTL)</option>
-                            <option value="fr">Français (French - LTR)</option>
-                            <option value="en">English (English - LTR)</option>
+                        <select wire:model="suit_size" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white">
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                            <option value="3XL">3XL</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            {{ $t('رقم جواز السفر الدولي', 'Numéro de Passeport', 'Passport Number') }}
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            {{ $t('مقاس الحذاء', 'Pointure', 'Shoe Size') }}
                         </label>
-                        <input type="text" wire:model="passport_number" placeholder="DZ-1234567" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-mono font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        <input type="text" wire:model="shoe_size" placeholder="42" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            {{ $t('رقم التعريف الوطني (NIN)', 'Numéro NIN', 'NIN Number') }}
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            {{ $t('الطول (سم)', 'Taille (cm)', 'Height (cm)') }}
                         </label>
-                        <input type="text" wire:model="nin_number" placeholder="10000200..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-mono font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        <input type="number" wire:model="height_cm" placeholder="175" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white">
                     </div>
                 </div>
+            </div>
 
-                <div class="flex items-center justify-end">
-                    <button type="submit" class="px-6 py-3 rounded-2xl bg-[#06205C] hover:bg-[#041640] text-white font-black text-xs shadow-md transition flex items-center gap-2">
-                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                        <span>{{ $t('حفظ وتحديث البيانات الشخصية', 'Enregistrer les Modifications', 'Save Account Details') }}</span>
-                    </button>
-                </div>
-            </form>
+            <div class="flex items-center justify-end pt-2">
+                <button type="submit" class="px-6 py-3 rounded-2xl bg-[#052D48] text-white dark:bg-[#24BDC3] dark:text-[#031424] font-black text-xs shadow-lg hover:scale-105 transition flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                    <span>{{ $t('حفظ وتحديث البيانات الشخصية', 'Enregistrer les modifications', 'Save Personal Details') }}</span>
+                </button>
+            </div>
+        </form>
 
-            <!-- Change Password Form -->
-            <form wire:submit.prevent="updatePassword" class="space-y-6 pt-6 border-t border-slate-100 dark:border-slate-700">
-                <h3 class="text-sm font-black text-[#06205C] dark:text-white uppercase tracking-wider">
-                    {{ $t('تغيير كلمة المرور وتأمين الحساب:', 'Changer le Mot de Passe:', 'Change Password & Security:') }}
+        {{-- Section 2: Change Password & Security --}}
+        <form wire:submit.prevent="updatePassword" class="space-y-6 pt-6 border-t border-slate-100 dark:border-white/10">
+            <div class="flex items-center justify-between pb-2">
+                <h3 class="text-base font-black text-[#052D48] dark:text-white flex items-center gap-2">
+                    <svg class="w-5 h-5 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <span>{{ $t('تغيير كلمة المرور وتأمين الحساب', 'Changer le Mot de Passe & Sécurité', 'Change Password & Security') }}</span>
                 </h3>
+            </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        {{ $t('كلمة المرور الحالية', 'Mot de Passe Actuel', 'Current Password') }} <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="password" wire:model="current_password" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-[#24BDC3] outline-none">
+                    @error('current_password') <span class="text-xs text-rose-500 mt-1 block font-bold">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        {{ $t('كلمة المرور الجديدة', 'Nouveau Mot de Passe', 'New Password') }} <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="password" wire:model="new_password" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-[#24BDC3] outline-none">
+                    @error('new_password') <span class="text-xs text-rose-500 mt-1 block font-bold">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        {{ $t('تأكيد كلمة المرور الجديدة', 'Confirmer le Mot de Passe', 'Confirm Password') }} <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="password" wire:model="new_password_confirmation" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-[#24BDC3] outline-none">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end pt-2">
+                <button type="submit" class="px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-black text-xs shadow-md transition flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>{{ $t('تحديث كلمة المرور', 'Mettre à jour le mot de passe', 'Update Password') }}</span>
+                </button>
+            </div>
+        </form>
+
+        {{-- Section 3: Account Deletion & Deactivation Zone --}}
+        <div class="pt-6 border-t border-slate-100 dark:border-white/10 space-y-4">
+            <div class="p-6 rounded-3xl bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
+                <div class="space-y-1">
+                    <h4 class="text-sm font-black text-rose-600 dark:text-rose-400 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        <span>{{ $t('منطقة تعطيل وحذف الحساب النهائيات', 'Zone de Suppression & Désactivation du Compte', 'Account Deactivation & Deletion Zone') }}</span>
+                    </h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 font-bold leading-relaxed max-w-2xl">
+                        {{ $t('عند طلب حذف الحساب، سيتم تجميد حسابك وإيقافه فوراً في قاعدة البيانات لمدة 3 أيام فقط، وفي حال عدم إلغاء الطلب سيتم حذف حسابك وجميع بياناتك نهائياً بعد انقضاء الـ 3 أيام.', 'En cas de demande de suppression, votre compte sera suspendu pendant 3 jours avant suppression définitive.', 'When requesting account deletion, your account will be suspended for 3 days before permanent purge.') }}
+                    </p>
+                </div>
+
+                <div>
+                    @if($isDeletionPending)
+                        <button wire:click="cancelAccountDeletion" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md transition flex items-center gap-2 cursor-pointer shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            <span>{{ $t('إلغاء طلب الحذف واستعادة الحساب', 'Annuler la suppression', 'Cancel Deletion') }}</span>
+                        </button>
+                    @else
+                        <button wire:click="openDeleteModal" class="px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-md transition flex items-center gap-2 cursor-pointer shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            <span>{{ $t('طلب حذف الحساب والتجميد', 'Demander la suppression', 'Request Account Deletion') }}</span>
+                        </button>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {{-- DELETION CONFIRMATION MODAL --}}
+    @if($deleteModalOpen)
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+            <div class="bg-white dark:bg-[#031424] rounded-3xl border border-rose-500/30 max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-4">
+                    <h3 class="text-base font-black text-rose-600 dark:text-rose-400 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        <span>{{ $t('تأكيد طلب حذف الحساب', 'Confirmer la suppression', 'Confirm Account Deletion') }}</span>
+                    </h3>
+                    <button wire:click="$set('deleteModalOpen', false)" class="text-slate-400 hover:text-rose-500 font-black text-lg cursor-pointer">✕</button>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-xs font-bold text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {{ $t('يرجى إدخال كلمة المرور الحالية لتأكيد طلب تجميد وحذف الحساب. سيتم إيقاف الحساب لمدة 3 أيام قبل الحذف النهائي مع إمكانية إلغاء الطلب.', 'Veuillez saisir votre mot de passe pour confirmer la suspension de 3 jours.', 'Please enter your current password to confirm 3-day account suspension & deletion.') }}
+                    </p>
+
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            {{ $t('كلمة المرور الحالية', 'Mot de Passe Actuel', 'Current Password') }}
+                            {{ $t('كلمة المرور لتأكيد الهوية', 'Mot de passe de confirmation', 'Password Confirmation') }}
                         </label>
-                        <input type="password" wire:model="current_password" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
-                        @error('current_password') <span class="text-xs text-rose-500 mt-1 block font-bold">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            {{ $t('كلمة المرور الجديدة', 'Nouveau Mot de Passe', 'New Password') }}
-                        </label>
-                        <input type="password" wire:model="new_password" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
-                        @error('new_password') <span class="text-xs text-rose-500 mt-1 block font-bold">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            {{ $t('تأكيد كلمة المرور الجديدة', 'Confirmer le Mot de Passe', 'Confirm New Password') }}
-                        </label>
-                        <input type="password" wire:model="new_password_confirmation" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        <input type="password" wire:model="delete_password" placeholder="••••••••" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-rose-500 outline-none">
+                        @error('delete_password') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end">
-                    <button type="submit" class="px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-black text-xs shadow-md transition flex items-center gap-2">
-                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                        <span>{{ $t('تحديث كلمة المرور', 'Mettre à jour le mot de passe', 'Update Password') }}</span>
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-white/10">
+                    <button wire:click="$set('deleteModalOpen', false)" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs cursor-pointer">
+                        {{ $t('تراجع / إلغاء', 'Annuler', 'Cancel') }}
+                    </button>
+                    <button wire:click="requestAccountDeletion" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-md transition cursor-pointer">
+                        {{ $t('تأكيد وإيقاف الحساب لمدة 3 أيام', 'Confirmer la suppression', 'Confirm & Suspend (3 Days)') }}
                     </button>
                 </div>
-            </form>
-
+            </div>
         </div>
-    </div>
+    @endif
+
 </div>
