@@ -283,7 +283,7 @@
                             <h3 class="text-sm font-black text-[#052D48] dark:text-white">
                                 {{ $t('أحدث طلبات التسجيل والاعتماد الرسمي', 'Dernières Inscriptions', 'Recent Accreditation Requests') }}
                             </h3>
-                            <a href="{{ route('admin.accreds') }}" class="text-xs font-bold text-[#24BDC3] hover:underline">
+                            <a href="{{ route('admin.accreditations') }}" class="text-xs font-bold text-[#24BDC3] hover:underline">
                                 {{ $t('عرض الكل', 'Voir Tout', 'View All') }} →
                             </a>
                         </div>
@@ -343,7 +343,7 @@
                                 <span class="text-xs text-[#24BDC3] group-hover:translate-x-1 transition-transform">→</span>
                             </a>
 
-                            <a href="{{ route('admin.accreds') }}" class="flex items-center justify-between p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/40 hover:bg-amber-100 transition group">
+                            <a href="{{ route('admin.accreditations') }}" class="flex items-center justify-between p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/40 hover:bg-amber-100 transition group">
                                 <div class="flex items-center gap-3">
                                     <div class="p-2 rounded-xl bg-amber-500 text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $svgPaths['document'] !!}</svg></div>
                                     <span class="text-xs font-bold text-[#052D48] dark:text-white">{{ $t('مركز الاعتمادات', 'Centre Accréditation', 'Accreditation Center') }}</span>
@@ -375,7 +375,7 @@
             {{-- ── TAB 2: ACCREDITATIONS & DELEGATIONS ── --}}
             @if($activeTab === 'accreditations_delegations')
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <a href="{{ route('admin.accreds') }}" class="p-6 rounded-3xl bg-white dark:bg-[#031424] border border-slate-200/90 dark:border-[#24BDC3]/30 shadow-md hover:border-[#24BDC3] transition space-y-2">
+                    <a href="{{ route('admin.accreditations') }}" class="p-6 rounded-3xl bg-white dark:bg-[#031424] border border-slate-200/90 dark:border-[#24BDC3]/30 shadow-md hover:border-[#24BDC3] transition space-y-2">
                         <div class="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-[#24BDC3]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $svgPaths['document'] !!}</svg></div>
                         <h4 class="text-sm font-black text-[#052D48] dark:text-white">{{ $t('إدارة كافة طلبات الاعتماد', 'Toutes les Accréditations', 'All Accreditations') }}</h4>
                         <p class="text-xs text-slate-400 font-semibold">{{ $t('الموافقة، المراجعة وطباعة الباقات', 'Gestion & Validation', 'Review & Approvals') }}</p>
