@@ -368,57 +368,234 @@
          MODAL 1 — VIEW DETAILS DOSSIER POPUP
     ══════════════════════════════════════ --}}
     @if($viewModalOpen && $selectedReg)
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-            <div class="bg-white dark:bg-[#031424] text-[#052D48] dark:text-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-white/30 dark:border-[#24BDC3]/30 relative overflow-hidden">
+        @php
+            $photoUrl = $selectedReg->photo_url;
+            
+            $passportPath = $selectedReg->passport_pdf_path;
+            $passportDoc = $selectedReg->documents?->firstWhere("document_type", "PASSPORT") ?? $selectedReg->documents?->firstWhere("document_type", "passport");
+            $passportUrl = $passportPath ? \App\Models\Registration::resolveFileUrl($passportPath) : ($passportDoc ? \App\Models\Registration::resolveFileUrl($passportDoc->file_path) : null);
+
+            $nationalIdPath = $selectedReg->national_id_pdf_path;
+            $nationalIdDoc = $selectedReg->documents?->firstWhere("document_type", "NATIONAL_ID") ?? $selectedReg->documents?->firstWhere("document_type", "ID_CARD") ?? $selectedReg->documents?->firstWhere("document_type", "id_card");
+            $nationalIdUrl = $nationalIdPath ? \App\Models\Registration::resolveFileUrl($nationalIdPath) : ($nationalIdDoc ? \App\Models\Registration::resolveFileUrl($nationalIdDoc->file_path) : null);
+        @endphp
+
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+            <div class="bg-white dark:bg-[#031424] text-[#052D48] dark:text-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-white/30 dark:border-[#24BDC3]/30 relative my-8 max-h-[90vh] overflow-y-auto">
                 
                 {{-- Header --}}
                 <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-[#052D48] text-[#24BDC3] flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-2xl bg-[#052D48] text-[#24BDC3] flex items-center justify-center font-black">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                         </div>
                         <div>
                             <h3 class="text-base font-black text-[#052D48] dark:text-white">
-                                {{ $t('ملف الاعتماد والمعلومات التفصيلية', 'Dossier d\'Accréditation Complète', 'Complete Accreditation Dossier') }}
+                                {{ $t('ملف الاعتماد والمعلومات التفصيلية الكاملة', 'Dossier d'Accréditation Complète', 'Complete Accreditation Dossier') }}
                             </h3>
-                            <p class="text-xs font-mono font-bold text-[#24BDC3]">REG-{{ $selectedReg->id }}</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="text-xs font-mono font-bold text-[#24BDC3]">REG-{{ $selectedReg->id }}</span>
+                                <span class="text-xs text-slate-400">•</span>
+                                <span class="text-xs font-mono font-bold text-slate-500">{{ $selectedReg->registration_number }}</span>
+                            </div>
                         </div>
                     </div>
-                    <button wire:click="$set('viewModalOpen', false)" class="text-slate-400 hover:text-rose-500 transition font-black text-xl">✕</button>
+                    <button wire:click="$set('viewModalOpen', false)" class="text-slate-400 hover:text-rose-500 transition font-black text-xl cursor-pointer">✕</button>
                 </div>
 
-                {{-- Body Info --}}
-                <div class="space-y-4 text-xs font-bold">
-                    <div class="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-100 dark:border-white/10">
-                        <div>
-                            <span class="text-slate-400 block text-[10px]">{{ $t('الاسم واللقب (عربي):', 'Nom Complèt (Arabe):', 'Full Name (Arabic):') }}</span>
-                            <span class="text-sm font-black text-[#052D48] dark:text-white">{{ $selectedReg->participant?->first_name_ar }} {{ $selectedReg->participant?->last_name_ar }}</span>
+                {{-- Participant Profile Identity Card --}}
+                <div class="p-5 rounded-3xl bg-gradient-to-r from-slate-50 to-blue-50/40 dark:from-slate-900/90 dark:to-[#052D48]/80 border border-slate-200/80 dark:border-[#24BDC3]/20 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                    
+                    {{-- Personal Photo Avatar --}}
+                    <div class="relative group shrink-0">
+                        <img src="{{ $photoUrl }}" alt="Photo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shadow-lg border-2 border-white dark:border-[#24BDC3]">
+                        <a href="{{ $photoUrl }}" target="_blank" class="absolute inset-0 bg-slate-950/40 rounded-2xl opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </a>
+                    </div>
+
+                    {{-- Main Info --}}
+                    <div class="flex-1 space-y-2 text-center sm:text-right">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                            <h2 class="text-lg font-black text-[#052D48] dark:text-white">
+                                {{ $selectedReg->participant?->first_name_ar }} {{ $selectedReg->participant?->last_name_ar }}
+                            </h2>
+                            @if($selectedReg->participant?->first_name_fr)
+                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">({{ $selectedReg->participant?->first_name_fr }} {{ $selectedReg->participant?->last_name_fr }})</span>
+                            @endif
                         </div>
-                        <div>
-                            <span class="text-slate-400 block text-[10px]">{{ $t('الاسم واللقب (لاتيني):', 'Nom Complèt (Latin):', 'Full Name (Latin):') }}</span>
-                            <span class="text-sm font-black text-[#052D48] dark:text-white">{{ $selectedReg->participant?->first_name_fr }} {{ $selectedReg->participant?->last_name_fr }}</span>
+
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
+                            <span class="px-3 py-1 rounded-xl bg-[#052D48] text-white dark:bg-[#24BDC3] dark:text-[#031424] font-black">
+                                {{ $selectedReg->job_title ?: ($selectedReg->skill?->name_ar ?? 'اعتماد عام') }}
+                            </span>
+                            @if($selectedReg->country)
+                                <span class="px-3 py-1 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold flex items-center gap-1.5">
+                                    <span>{{ $selectedReg->country->flag_emoji ?? '' }}</span>
+                                    <span>{{ $selectedReg->country->name_ar }}</span>
+                                </span>
+                            @endif
                         </div>
-                        <div>
-                            <span class="text-slate-400 block text-[10px]">{{ $t('الدولة / الوفد:', 'Pays:', 'Country:') }}</span>
-                            <span class="text-slate-800 dark:text-slate-200">{{ $selectedReg->country?->name_ar }}</span>
+
+                        <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-bold text-slate-600 dark:text-slate-300">
+                            @if($selectedReg->participant?->phone)
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                    <span dir="ltr">{{ $selectedReg->participant?->phone }}</span>
+                                </span>
+                            @endif
+                            @if($selectedReg->participant?->email || $selectedReg->user?->email)
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                    <span>{{ $selectedReg->participant?->email ?? $selectedReg->user?->email }}</span>
+                                </span>
+                            @endif
                         </div>
-                        <div>
-                            <span class="text-slate-400 block text-[10px]">{{ $t('الصفة والمهنة:', 'Rôle / Métier:', 'Capacity / Skill:') }}</span>
-                            <span class="text-slate-800 dark:text-slate-200">{{ $selectedReg->job_title ?: ($selectedReg->skill?->name_ar ?? 'اعتماد عام') }}</span>
-                        </div>
+                    </div>
+
+                </div>
+
+                {{-- Personal & Organization Details Grid --}}
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-bold">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-100 dark:border-white/10">
+                        <span class="text-slate-400 block text-[10px] uppercase">{{ $t('الجنس:', 'Genre:', 'Gender:') }}</span>
+                        <span class="text-slate-800 dark:text-slate-200 font-black mt-0.5 block">
+                            {{ $selectedReg->participant?->gender === 'M' ? 'ذكر (Male)' : ($selectedReg->participant?->gender === 'F' ? 'أنثى (Female)' : '—') }}
+                        </span>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-100 dark:border-white/10">
+                        <span class="text-slate-400 block text-[10px] uppercase">{{ $t('تاريخ الميلاد:', 'Date de Naissance:', 'Date of Birth:') }}</span>
+                        <span class="text-slate-800 dark:text-slate-200 font-mono font-black mt-0.5 block">
+                            {{ $selectedReg->participant?->date_of_birth ? \Carbon\Carbon::parse($selectedReg->participant->date_of_birth)->format('Y-m-d') : '—' }}
+                        </span>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-100 dark:border-white/10">
+                        <span class="text-slate-400 block text-[10px] uppercase">{{ $t('الهيئة / المؤسسة:', 'Organisation:', 'Organization:') }}</span>
+                        <span class="text-slate-800 dark:text-slate-200 font-black mt-0.5 block">
+                            {{ $selectedReg->organization_name ?: ($selectedReg->participant?->organization?->name_ar ?? '—') }}
+                        </span>
                     </div>
                 </div>
 
-                {{-- Actions --}}
-                <div class="flex items-center justify-end gap-3 border-t border-slate-100 dark:border-white/10 pt-4">
-                    <button wire:click="$set('viewModalOpen', false)" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-50">
-                        {{ $t('إغلاق', 'Fermer', 'Close') }}
-                    </button>
-                    @if($selectedReg->status !== 'APPROVED')
-                        <button wire:click="approveRegistration({{ $selectedReg->id }})" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md transition">
-                            {{ $t('الموافقة على الاعتماد', 'Approuver', 'Approve') }}
-                        </button>
+                {{-- ══════════════════════════════════════
+                     OFFICIAL IDENTIFICATION DOCUMENTS SECTION
+                ══════════════════════════════════════ --}}
+                <div class="space-y-3 border-t border-slate-100 dark:border-white/10 pt-4">
+                    <h4 class="text-xs font-black text-[#052D48] dark:text-white flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 012-2h2a2 2 0 012 2v1m-6 0h6"/></svg>
+                        <span>{{ $t('وثائق الهوية الرسمية (جواز السفر وبطاقة التعريف)', 'Documents d'Identité Officiels', 'Official Identity Documents') }}</span>
+                    </h4>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        
+                        {{-- 1. PASSPORT CARD & DOCUMENT --}}
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-[#052D48] dark:text-white flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                    <span>{{ $t('جواز السفر (Passport)', 'Passeport', 'Passport') }}</span>
+                                </span>
+                                @if($passportUrl)
+                                    <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">{{ $t('مرفق', 'Attaché', 'Attached') }}</span>
+                                @else
+                                    <span class="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-500 font-bold text-[10px]">{{ $t('غير مرفق', 'Non fourni', 'Missing') }}</span>
+                                @endif
+                            </div>
+
+                            <div class="space-y-1 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">{{ $t('رقم الجواز:', 'N° Passeport:', 'Passport No:') }}</span>
+                                    <span class="font-mono font-black text-[#052D48] dark:text-white">{{ $selectedReg->participant?->passport_number ?: '—' }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">{{ $t('تاريخ الانتهاء:', 'Expiration:', 'Expiry Date:') }}</span>
+                                    <span class="font-mono font-bold text-slate-700 dark:text-slate-300">{{ $selectedReg->participant?->passport_expiry ?: '—' }}</span>
+                                </div>
+                            </div>
+
+                            @if($passportUrl)
+                                <a href="{{ $passportUrl }}" target="_blank" download class="w-full py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/30 font-bold text-xs flex items-center justify-center gap-2 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    <span>{{ $t('معاينة / تحميل جواز السفر', 'Voir le Passeport', 'View Passport') }}</span>
+                                </a>
+                            @endif
+                        </div>
+
+                        {{-- 2. NATIONAL ID CARD & DOCUMENT --}}
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-[#052D48] dark:text-white flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 012-2h2a2 2 0 012 2v1m-6 0h6"/></svg>
+                                    <span>{{ $t('بطاقة التعريف الوطنية (National ID)', 'Carte d'Identité', 'National ID Card') }}</span>
+                                </span>
+                                @if($nationalIdUrl)
+                                    <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">{{ $t('مرفق', 'Attaché', 'Attached') }}</span>
+                                @else
+                                    <span class="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-500 font-bold text-[10px]">{{ $t('غير مرفق', 'Non fourni', 'Missing') }}</span>
+                                @endif
+                            </div>
+
+                            <div class="space-y-1 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">{{ $t('رقم بطاقة التعريف:', 'N° CNI:', 'National ID No:') }}</span>
+                                    <span class="font-mono font-black text-[#052D48] dark:text-white">{{ $selectedReg->participant?->national_id ?: '—' }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">{{ $t('الحالة:', 'Statut:', 'Status:') }}</span>
+                                    <span class="font-bold text-slate-700 dark:text-slate-300">{{ $nationalIdUrl ? 'موثقة' : 'قيد الاستكمال' }}</span>
+                                </div>
+                            </div>
+
+                            @if($nationalIdUrl)
+                                <a href="{{ $nationalIdUrl }}" target="_blank" download class="w-full py-2 px-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-400/30 font-bold text-xs flex items-center justify-center gap-2 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    <span>{{ $t('معاينة / تحميل بطاقة التعريف', 'Voir la CNI', 'View ID Card') }}</span>
+                                </a>
+                            @endif
+                        </div>
+
+                    </div>
+
+                    {{-- 3. OTHER ATTACHED DOCUMENTS --}}
+                    @if($selectedReg->documents && $selectedReg->documents->isNotEmpty())
+                        <div class="pt-2 space-y-2">
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">{{ $t('الوثائق والملفات المرفقة الأخرى:', 'Autres Documents Attachés:', 'Other Attached Files:') }}</span>
+                            <div class="flex flex-wrap gap-2">
+                                @foreach($selectedReg->documents as $doc)
+                                    @php
+                                        $docUrl = \App\Models\Registration::resolveFileUrl($doc->file_path);
+                                    @endphp
+                                    <a href="{{ $docUrl }}" target="_blank" download class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-200 dark:border-slate-700 transition">
+                                        <svg class="w-4 h-4 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                        <span>{{ $doc->original_name ?: $doc->document_type }}</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
                     @endif
+
+                </div>
+
+                {{-- Actions Footer --}}
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-white/10 pt-4">
+                    
+                    <a href="/panel/accreditations/print-badge/{{ $selectedReg->id }}" target="_blank" class="px-4 py-2.5 rounded-xl bg-[#052D48] text-white hover:bg-[#24BDC3] hover:text-[#031424] font-black text-xs shadow-md transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>{{ $t('طباعة الشارة الرسمية (Badge)', 'Imprimer Badge', 'Print Badge') }}</span>
+                    </a>
+
+                    <div class="flex items-center gap-2">
+                        <button wire:click="$set('viewModalOpen', false)" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 cursor-pointer">
+                            {{ $t('إغلاق', 'Fermer', 'Close') }}
+                        </button>
+                        @if($selectedReg->status !== 'APPROVED')
+                            <button wire:click="approveRegistration({{ $selectedReg->id }})" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md transition cursor-pointer">
+                                {{ $t('الموافقة على الاعتماد', 'Approuver', 'Approve') }}
+                            </button>
+                        @endif
+                    </div>
                 </div>
 
             </div>
