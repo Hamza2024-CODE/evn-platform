@@ -11,7 +11,7 @@
         class="sticky top-0 z-50 transition-all duration-300 py-2 sm:py-3 px-2 sm:px-4 print:hidden">
 
     <!-- Unified Single Glassmorphism Navbar Outer Pill Container (100% Contained) -->
-    <div class="w-full max-w-[98%] xl:max-w-7xl mx-auto rounded-full bg-white/95 dark:bg-[#031424]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/15 shadow-2xl shadow-slate-900/10 px-3 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-2 transition-all duration-300">
+    <div class="w-full max-w-[99%] xl:max-w-[1400px] 2xl:max-w-[1480px] mx-auto rounded-full bg-white/95 dark:bg-[#031424]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/15 shadow-2xl shadow-slate-900/10 px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-1 xl:gap-2 transition-all duration-300">
 
         <!-- Logo & Official Branding Header Area (RTL Right) -->
         <div class="flex items-center gap-2 shrink-0">
@@ -49,7 +49,7 @@
         </div>
 
         <!-- Desktop Navigation Links (Center - Matching Image 1 Layout) -->
-        <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5 text-xs shrink">
+        <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[11px] xl:text-xs shrink">
             <!-- Active Home Link styled as a solid rounded dark pill -->
             <a href="{{ route('home') }}" 
                class="px-3 py-1 rounded-full text-xs transition-all duration-200 whitespace-nowrap {{ request()->routeIs('home') ? 'bg-[#052D48] text-white dark:bg-[#24BDC3] dark:text-[#02101b] font-black shadow-xs' : 'text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 font-bold' }}">
