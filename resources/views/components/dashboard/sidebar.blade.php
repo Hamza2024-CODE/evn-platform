@@ -96,7 +96,7 @@
             @endphp
             @if(count($secItems) === 0) @continue @endif
 
-            <div x-data="{ sectionOpen: {{ $hasActiveItem ? 'true' : 'false' }} }" class="space-y-1.5">
+            <div x-data="{ sectionOpen: true }" class="space-y-1.5">
                 
                 {{-- Section Header --}}
                 <div x-show="!collapsed" x-transition:enter="transition-opacity duration-200" x-transition:leave="transition-opacity duration-100">
