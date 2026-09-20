@@ -3,9 +3,12 @@
 namespace App\Livewire\Auth;
 
 use App\Models\DelegationMember;
+use App\Models\ParticipantProfile;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -42,8 +45,8 @@ class UserProfile extends Component
         $user = Auth::user();
         if ($user) {
             $user->load(['country', 'wilaya', 'organization', 'roles', 'participant']);
-            $this->name   = $user->name;
-            $this->email  = $user->email;
+            $this->name   = $user->name ?? '';
+            $this->email  = $user->email ?? '';
             $this->locale = $user->locale ?? 'ar';
 
             $member = DelegationMember::where('user_id', $user->id)->first();
@@ -71,21 +74,24 @@ class UserProfile extends Component
 
     public function updateProfile()
     {
+        $this->successMessage = '';
+        /** @var User|null $user */
+        $user = Auth::user();
+        if (!$user) return;
+
         $this->validate([
             'name'            => 'required|string|max:255',
-            'email'           => 'required|email|max:255',
+            'email'           => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'phone'           => 'nullable|string|max:50',
             'passport_number' => 'nullable|string|max:50',
             'suit_size'       => 'nullable|string|max:20',
             'shoe_size'       => 'nullable|string|max:20',
-            'height_cm'       => 'nullable|numeric',
+            'height_cm'       => 'nullable',
             'photo'           => 'nullable|image|max:5120',
             'locale'          => 'required|in:ar,fr,en',
         ]);
 
-        /** @var User|null $user */
-        $user = Auth::user();
-        if ($user) {
+        try {
             $data = [
                 'name'   => $this->name,
                 'email'  => $this->email,
@@ -135,9 +141,24 @@ class UserProfile extends Component
                     $latestReg->update([
                         'suit_size' => $this->suit_size,
                         'shoe_size' => $this->shoe_size,
-                        'height_cm' => (int) $this->height_cm,
+                        'height_cm' => is_numeric($this->height_cm) ? (int) $this->height_cm : null,
                     ]);
                 }
+            } else {
+                $nameParts = explode(' ', trim($this->name), 2);
+                $firstName = $nameParts[0] ?? $this->name;
+                $lastName  = $nameParts[1] ?? '.';
+
+                ParticipantProfile::create([
+                    'user_id'         => $user->id,
+                    'first_name_ar'   => $firstName,
+                    'last_name_ar'    => $lastName,
+                    'gender'          => 'male',
+                    'phone'           => $this->phone ?? '',
+                    'email'           => $this->email,
+                    'passport_number' => $this->passport_number,
+                    'national_id'     => $this->nin_number,
+                ]);
             }
 
             DelegationMember::where('user_id', $user->id)->update([
@@ -153,11 +174,15 @@ class UserProfile extends Component
             $this->successMessage = app()->getLocale() === 'fr' 
                 ? 'Profil et informations mis à jour avec succès.' 
                 : (app()->getLocale() === 'en' ? 'Profile & account details updated successfully.' : 'تم تحديث البيانات الشخصية والصورة بنجاح.');
+        } catch (\Throwable $e) {
+            Log::error('Profile update failed: ' . $e->getMessage());
+            $this->addError('email', app()->getLocale() === 'fr' ? 'Erreur lors de la mise à jour: ' . $e->getMessage() : (app()->getLocale() === 'en' ? 'Update failed: ' . $e->getMessage() : 'حدث خطأ أثناء حفظ البيانات: ' . $e->getMessage()));
         }
     }
 
     public function removePhoto()
     {
+        $this->successMessage = '';
         /** @var User|null $user */
         $user = Auth::user();
         if ($user) {
@@ -169,6 +194,7 @@ class UserProfile extends Component
 
     public function updatePassword()
     {
+        $this->successMessage = '';
         $this->validate([
             'current_password' => 'required',
             'new_password'     => 'required|min:8|confirmed',

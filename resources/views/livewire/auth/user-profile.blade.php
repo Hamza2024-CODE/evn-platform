@@ -1,3 +1,4 @@
+<div class="max-w-5xl mx-auto space-y-8 pb-16">
 @php
     $loc = app()->getLocale();
     $t = function($ar, $fr, $en) use ($loc) {
@@ -9,8 +10,6 @@
     };
     $isDeletionPending = !empty($user->deletion_requested_at);
 @endphp
-
-<div class="max-w-5xl mx-auto space-y-8 pb-16">
 
     {{-- DELETION WARNING HERO BANNER --}}
     @if($isDeletionPending)
@@ -43,12 +42,29 @@
 
     {{-- SUCCESS TOAST NOTIFICATION --}}
     @if($successMessage)
-        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center justify-between shadow-md">
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center justify-between shadow-md animate-in fade-in duration-200">
             <div class="flex items-center gap-2">
                 <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span>{{ $successMessage }}</span>
             </div>
             <button wire:click="$set('successMessage', '')" class="text-emerald-500 hover:text-emerald-700 font-black text-sm">✕</button>
+        </div>
+    @endif
+
+    {{-- ERROR SUMMARY BANNER --}}
+    @if($errors->any())
+        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-800 dark:text-rose-300 font-bold text-xs shadow-md space-y-1.5 animate-in fade-in duration-200">
+            <div class="flex items-center justify-between text-rose-600 dark:text-rose-400 font-black">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>{{ $t('يرجى تصحيح الأخطاء التالية لإكمال حفظ البيانات:', 'Veuillez corriger les erreurs suivantes:', 'Please fix the following errors to save:') }}</span>
+                </div>
+            </div>
+            <ul class="list-disc list-inside ms-6 text-[11px] font-semibold space-y-0.5 text-rose-700 dark:text-rose-300">
+                @foreach($errors->all() as $err)
+                    <li>{{ $err }}</li>
+                @endforeach
+            </ul>
         </div>
     @endif
 
@@ -59,7 +75,7 @@
 
         <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative z-10">
             {{-- Avatar Container --}}
-            <div class="relative group shrink-0">
+            <div class="relative group shrink-0 flex flex-col items-center gap-2">
                 <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-slate-800 border-2 border-[#24BDC3]/40 overflow-hidden shadow-xl flex items-center justify-center relative">
                     @if($photo)
                         <img src="{{ $photo->temporaryUrl() }}" alt="Preview" class="w-full h-full object-cover">
@@ -77,11 +93,19 @@
                     </div>
                 </div>
 
-                {{-- Photo Change Overlay Badge --}}
-                <label class="absolute -bottom-2 -end-2 w-9 h-9 rounded-xl bg-[#24BDC3] text-[#031424] hover:scale-110 flex items-center justify-center shadow-lg cursor-pointer transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                {{-- Photo Change Overlay Button --}}
+                <label class="px-3 py-1 rounded-xl bg-[#24BDC3] text-[#031424] hover:bg-[#1faab0] font-black text-[10px] flex items-center gap-1.5 shadow-md cursor-pointer transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>{{ $t('تغيير الصورة', 'Changer la photo', 'Change Photo') }}</span>
                     <input type="file" wire:model="photo" class="hidden" accept="image/*">
                 </label>
+
+                @if($photo)
+                    <button wire:click="updateProfile" type="button" class="px-3 py-1 rounded-xl bg-emerald-500 text-white font-black text-[10px] flex items-center gap-1 shadow-md cursor-pointer animate-pulse">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span>{{ $t('حفظ الصورة الجديدة الآن', 'Enregistrer la photo', 'Save New Photo') }}</span>
+                    </button>
+                @endif
             </div>
 
             {{-- User Main Information --}}
@@ -122,7 +146,7 @@
                     </div>
 
                     @if($user->avatar_path)
-                        <button wire:click="removePhoto" class="text-xs text-rose-400 hover:text-rose-300 font-bold underline cursor-pointer ms-2">
+                        <button wire:click="removePhoto" type="button" class="text-xs text-rose-400 hover:text-rose-300 font-bold underline cursor-pointer ms-2">
                             {{ $t('حذف الصورة الحالية', 'Supprimer photo', 'Remove photo') }}
                         </button>
                     @endif
@@ -131,7 +155,7 @@
         </div>
     </div>
 
-    {{-- MAIN FORM & SETTINGS TABS CONTAINER --}}
+    {{-- MAIN FORM & SETTINGS CONTAINER --}}
     <div class="bg-white dark:bg-[#031424] rounded-3xl border border-slate-200/80 dark:border-[#24BDC3]/20 p-6 sm:p-8 shadow-xl space-y-8">
 
         {{-- Section 1: Personal Information Form --}}
@@ -189,6 +213,7 @@
                         {{ $t('رقم جواز السفر الدولي', 'Numéro de Passeport', 'Passport Number') }}
                     </label>
                     <input type="text" wire:model="passport_number" placeholder="DZ-1234567" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-mono font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-[#24BDC3] outline-none transition">
+                    @error('passport_number') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
                 </div>
 
                 {{-- READ ONLY: NATIONAL IDENTIFICATION NUMBER (NIN) --}}
@@ -232,6 +257,7 @@
                             <option value="XXL">XXL</option>
                             <option value="3XL">3XL</option>
                         </select>
+                        @error('suit_size') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
                     </div>
 
                     <div>
@@ -239,6 +265,7 @@
                             {{ $t('مقاس الحذاء', 'Pointure', 'Shoe Size') }}
                         </label>
                         <input type="text" wire:model="shoe_size" placeholder="42" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white">
+                        @error('shoe_size') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
                     </div>
 
                     <div>
@@ -246,6 +273,7 @@
                             {{ $t('الطول (سم)', 'Taille (cm)', 'Height (cm)') }}
                         </label>
                         <input type="number" wire:model="height_cm" placeholder="175" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white">
+                        @error('height_cm') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>
@@ -309,7 +337,7 @@
                         <span>{{ $t('منطقة تعطيل وحذف الحساب النهائيات', 'Zone de Suppression & Désactivation du Compte', 'Account Deactivation & Deletion Zone') }}</span>
                     </h4>
                     <p class="text-xs text-slate-600 dark:text-slate-400 font-bold leading-relaxed max-w-2xl">
-                        {{ $t('عند طلب حذف الحساب، سيتم تجميد حسابك وإيقافه فوراً في قاعدة البيانات لمدة 3 أيام فقط، وفي حال عدم إلغاء الطلب سيتم حذف حسابك وجميع بياناتك نهائياً بعد انقضاء الـ 3 أيام.', 'En cas de demande de suppression, votre compte sera suspendu pendant 3 jours avant suppression définitive.', 'When requesting account deletion, your account will be suspended for 3 days before permanent purge.') }}
+                        {{ $t('عند طلب حذف الحساب، سيتم تجميد حسابك وإيقافه فوراً في قاعدة البيانات لمدة 3 أيام فقط، وفي حال عدم إلغاء الطلب سيتم حذف حسابك وجميع بياناتك نهائياً بعد انقضاء الـ 3 أيام.', 'En cas de demande de suppression, votre compte sera suspended pendant 3 jours avant suppression définitive.', 'When requesting account deletion, your account will be suspended for 3 days before permanent purge.') }}
                     </p>
                 </div>
 
