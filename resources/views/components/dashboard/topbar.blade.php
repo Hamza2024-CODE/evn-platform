@@ -1,4 +1,4 @@
-@props(['user' => null])
+@props(['user' => null, 'activeEvent' => null])
 
 @php
     $user = $user ?? auth()->user();
@@ -9,26 +9,26 @@
 @endphp
 
 <header x-data="{ dropdownOpen: false }"
-        class="sticky top-0 z-30 w-full h-16 bg-white/95 dark:bg-[#031424]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#24BDC3]/20 shadow-xs transition-colors duration-200 flex items-center justify-between px-4 sm:px-6">
+        class="sticky top-0 z-40 w-full h-16 bg-white/95 dark:bg-[#031424]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#24BDC3]/20 shadow-xs transition-colors duration-200 flex items-center justify-between px-4 sm:px-6">
 
     {{-- START SIDE: BRAND & OFFICIAL DUAL EMBLEMS --}}
-    <div class="flex items-center gap-3 sm:gap-4">
-        {{-- Mobile Sidebar Menu Toggle --}}
+    <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        {{-- Mobile Sidebar Menu Toggle Button --}}
         <button @click="mobileNavOpen = !mobileNavOpen"
                 type="button"
-                class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                class="lg:hidden p-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer shrink-0"
                 aria-label="Toggle Mobile Menu">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            <svg class="w-5 h-5 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
         </button>
 
         {{-- Official Ministry & African Union Logos --}}
-        <div class="flex items-center gap-2 sm:gap-3">
-            <img src="{{ asset('ministry-logo-trimmed.png') }}" alt="وزارة التكوين" class="h-8 sm:h-9 w-auto object-contain shrink-0 filter dark:brightness-150">
+        <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <img src="{{ asset('ministry-logo-trimmed.png') }}" alt="وزارة التكوين" class="h-7 sm:h-9 w-auto object-contain shrink-0 filter dark:brightness-150">
             <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
             <img src="{{ asset('africa-logo-trimmed.png') }}" alt="African Union" class="h-7 sm:h-8 w-auto object-contain shrink-0 filter dark:brightness-150">
-        </div>
+        </a>
 
         {{-- Platform Title Badge --}}
         <div class="hidden md:flex flex-col ms-2 shrink-0 select-none">
@@ -45,10 +45,10 @@
     </div>
 
     {{-- END SIDE: CONTROLS, NOTIFICATIONS & USER DROPDOWN --}}
-    <div class="flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
 
         {{-- Dark / Light Theme Toggle Switch --}}
-        <button @click="dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light')"
+        <button @click="dark = !dark; localStorage.setItem('wsap_dark_mode', dark ? 'true' : 'false')"
                 type="button"
                 class="p-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:scale-105 transition shadow-xs cursor-pointer flex items-center justify-center"
                 title="{{ $locale === 'ar' ? 'تبديل المظهر' : 'Toggle Theme' }}">
@@ -77,7 +77,7 @@
         <a href="{{ route('my.notifications') }}"
            class="relative p-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:scale-105 transition shrink-0 flex items-center justify-center cursor-pointer shadow-xs"
            aria-label="Notifications">
-            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4.5 h-4.5 text-slate-700 dark:text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
             </svg>
             @if($unreadBellCount > 0)
