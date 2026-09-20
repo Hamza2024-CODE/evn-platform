@@ -137,15 +137,24 @@ class AdminAccreditationIndex extends Component
     {
         $users = $this->getFilteredUsersQuery()->orderByDesc('created_at')->paginate(12);
 
+        $totalBadges = User::where('is_active', true)->count();
+        $activeBadges = Badge::where('status', 'ACTIVE')->count();
+        $pendingCount = max(0, $totalBadges - $activeBadges);
+        $totalCountries = Country::count();
+
         return view('livewire.admin.accreditations.index', [
-            'users'          => $users,
-            'allUsers'       => User::orderBy('name')->get(),
-            'countries'      => Country::orderBy('name_ar')->get(),
-            'badges'         => Badge::with('user')->orderByDesc('created_at')->take(10)->get(),
-            'zones'          => AccreditationZone::all(),
-            'totalBadges'    => User::where('is_active', true)->count(),
-            'activeBadges'   => Badge::where('status', 'ACTIVE')->count(),
-            'totalCountries' => Country::count(),
+            'users'             => $users,
+            'allUsers'          => User::orderBy('name')->get(),
+            'countries'         => Country::orderBy('name_ar')->get(),
+            'badges'            => Badge::with('user')->orderByDesc('created_at')->take(10)->get(),
+            'zones'             => AccreditationZone::all(),
+            'totalBadges'       => $totalBadges,
+            'activeBadges'      => $activeBadges,
+            'totalCount'        => $totalBadges,
+            'issuedBadgesCount' => $activeBadges,
+            'pendingCount'      => $pendingCount,
+            'totalCountries'    => $totalCountries,
+            'countriesCount'    => $totalCountries,
         ]);
     }
 }
