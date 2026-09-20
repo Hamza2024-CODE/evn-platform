@@ -1,14 +1,14 @@
-<div class="min-h-screen w-full relative flex flex-col justify-center items-center py-10 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#052D48] dark:bg-[#031424]" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
+<div class="min-h-screen w-full relative flex flex-col justify-center items-center py-10 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-100 dark:bg-[#031424]" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 
-    <!-- Pure Platform Background Gradient (No Photo Image) -->
-    <div class="absolute inset-0 z-0 bg-gradient-to-br from-[#052D48] via-[#041E33] to-[#02101B] pointer-events-none"></div>
+    <!-- Authentic Platform Light African Pattern Background (Same as main portal) -->
+    <div class="absolute inset-0 z-0 bg-repeat bg-[length:400px_400px] opacity-70 dark:opacity-25 pointer-events-none" style="background-image: url('{{ asset('images/african_pattern_bg.jpg') }}');"></div>
 
-    <!-- Dynamic Ambient Platform Light Beams -->
-    <div class="absolute -top-40 -start-40 w-[40rem] h-[40rem] bg-[#24BDC3]/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-40 -end-40 w-[40rem] h-[40rem] bg-[#052D48]/80 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Soft Ambient Teal Glows for Depth -->
+    <div class="absolute -top-32 -start-32 w-[35rem] h-[35rem] bg-[#24BDC3]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -end-32 w-[35rem] h-[35rem] bg-[#052D48]/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <!-- Executive Glassmorphism Central Login Card -->
-    <div class="max-w-5xl w-full mx-auto bg-white/95 dark:bg-[#031424]/95 backdrop-blur-2xl rounded-3xl sm:rounded-[2.5rem] shadow-[0_25px_60px_rgba(0,0,0,0.5)] border border-white/20 dark:border-[#24BDC3]/30 overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-20">
+    <div class="max-w-5xl w-full mx-auto bg-white/95 dark:bg-[#031424]/95 backdrop-blur-2xl rounded-3xl sm:rounded-[2.5rem] shadow-[0_25px_60px_rgba(5,45,72,0.18)] border border-slate-200/80 dark:border-[#24BDC3]/30 overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-20">
         
         <!-- Left Column: Official Pan-African Leadership Header Card -->
         <div class="lg:col-span-5 bg-gradient-to-br from-[#052D48] via-[#042238] to-[#031424] p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-e border-white/10">
