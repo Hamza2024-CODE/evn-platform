@@ -60,6 +60,8 @@
     .text-embroidered-accent-print {
         color: var(--theme-text-accent, #87CEEB);
     }
+    </style>
+
     @php
         $svgPath = public_path('africa-full.svg');
         if (!file_exists($svgPath)) {

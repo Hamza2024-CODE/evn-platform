@@ -164,7 +164,10 @@ class BulkAccreditationBadgesPrint extends Component
     public function render()
     {
         return view('livewire.admin.accreditations.bulk-print', [
-            'countries' => Country::orderBy('name_ar')->get(),
+            'countries'     => Country::orderBy('name_ar')->get(),
+            'badgeItems'    => $this->badgeItems,
+            'filterRole'    => $this->filterRole,
+            'filterCountry' => $this->filterCountry,
         ]);
     }
 }
