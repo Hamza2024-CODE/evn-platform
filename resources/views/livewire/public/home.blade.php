@@ -1,22 +1,38 @@
 <div class="space-y-12 pb-16" x-data="{ showScheduleModal: false, scheduleTab: 16, showVideoModal: false, showPdfModal: false }" @open-schedule.window="showScheduleModal = true">
 
-    <!-- 1. Pan-African Summit Hero Stage + Seamless Cultural Wavy Divider (Zero Gap) -->
+    <!-- 1. Pan-African Summit Hero Stage + WorldSkills Style Layout -->
     <div class="relative w-full !mt-0 p-0">
-        <section class="relative bg-gradient-to-b from-[#052D48] via-[#031826] to-[#052D48] text-white pt-16 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden shadow-2xl"
+        <section class="relative bg-gradient-to-b from-[#052D48] via-[#031826] to-[#052D48] text-white pt-12 sm:pt-16 pb-10 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden shadow-2xl min-h-[82vh] sm:min-h-[88vh] flex flex-col justify-center"
              x-data="{
                  activeSlide: 0,
                  slides: {{ $heroSlidesJson }},
                  heroMode: '{{ $heroMode }}',
+                 isPlaying: true,
+                 interval: null,
                  init() {
                      if (this.slides.length > 1) {
-                         setInterval(() => {
-                             this.activeSlide = (this.activeSlide + 1) % this.slides.length;
-                         }, 5000);
+                         this.startTimer();
                      }
+                 },
+                 startTimer() {
+                     this.interval = setInterval(() => {
+                         if (this.isPlaying) {
+                             this.activeSlide = (this.activeSlide + 1) % this.slides.length;
+                         }
+                     }, 5000);
+                 },
+                 togglePlay() {
+                     this.isPlaying = !this.isPlaying;
+                 },
+                 nextSlide() {
+                     this.activeSlide = (this.activeSlide + 1) % this.slides.length;
+                 },
+                 prevSlide() {
+                     this.activeSlide = (this.activeSlide - 1 + this.slides.length) % this.slides.length;
                  }
              }">
         
-        <!-- Background Layer: Multi-Image Dynamic Auto-Slider (Controlled by Admin via GlobalSettings) -->
+        <!-- Background Layer: Multi-Image Dynamic Auto-Slider -->
         <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <template x-for="(slide, index) in slides" :key="index">
                 <div class="absolute inset-0 transition-all duration-1000 ease-in-out"
@@ -29,33 +45,33 @@
             <div class="absolute inset-0 z-0 opacity-90 scale-105" x-show="!slides || slides.length === 0">
                 <img src="{{ asset('/images/hero_slide_1.png') }}" alt="Africa Skills Policy Forum 2026" class="w-full h-full object-cover object-center filter brightness-90">
             </div>
-            <!-- Elegant Cinematic Gradient Overlay for Maximum Text Readability -->
-            <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#052D48] via-[#052D48]/75 to-black/40"></div>
+            <!-- WorldSkills Cinematic Dark Overlay -->
+            <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#052D48] via-[#052D48]/75 to-black/50"></div>
         </div>
 
-        <!-- Slide Navigation Indicators (Bottom Left, matching official artwork) -->
-        <div class="absolute bottom-12 sm:bottom-14 left-6 sm:left-10 z-20 flex items-center gap-2" x-show="slides.length > 1">
-            <template x-for="(slide, index) in slides" :key="index">
-                <button @click="activeSlide = index" 
-                        class="h-2 rounded-full transition-all duration-500 cursor-pointer"
-                        :class="activeSlide === index ? 'w-8 bg-[#24BDC3] shadow-md shadow-[#24BDC3]/50' : 'w-2.5 bg-white/40 hover:bg-white/70'"></button>
-            </template>
-        </div>
-
-        <!-- Dynamic Ambient Beams in Bright Teal (#24BDC3) & Deep Petrol Blue (#052D48) -->
+        <!-- Dynamic Ambient Beams -->
         <div class="hidden sm:block absolute -top-24 -left-24 w-[32rem] h-[32rem] bg-[#24BDC3]/20 rounded-full blur-2xl pointer-events-none"></div>
         <div class="hidden sm:block absolute -bottom-24 -right-24 w-[32rem] h-[32rem] bg-[#052D48]/40 rounded-full blur-2xl pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto relative z-10 space-y-8 text-right">
 
-            <!-- Title & Subtitle Card with Glass Text Effect -->
-            <div class="space-y-4 max-w-4xl">
+        <div class="max-w-7xl mx-auto relative z-30 space-y-8 text-center sm:text-start w-full my-auto py-6">
 
+            <!-- Event Category Tag Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-black shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-[#24BDC3] animate-pulse"></span>
+                <span>{{ polyTrans('حفل الافتتاح الرسمي لأولمبياد المهن 2026', 'Cérémonie Officielle d'Ouverture — Olympiade des Métiers 2026', 'Official Opening Ceremony — WorldSkills Africa 2026') }}</span>
+            </div>
+
+            <!-- Title & Subtitle Section -->
+            <div class="space-y-4 max-w-4xl mx-auto sm:mx-0">
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-white drop-shadow-[0_4px_25px_rgba(0,0,0,0.9)]">
                     {{ polyTrans('منتدى السياسات الأفريقية للمهارات 2026', 'Forum des Politiques Africaines des Compétences 2026', 'Africa Skills Policy Forum 2026', 'Fórum de Políticas Africanas de Competências 2026') }}
-                    <span class="text-[#24BDC3] block mt-2 text-xl sm:text-3xl lg:text-4xl font-black">
-                        "{{ polyTrans("صياغة مستقبل المهارات، تمكين الشباب الأفريقي", "Façonner l'avenir des compétences, autonomiser la jeunesse africaine", "Shaping the Future of Skills, Empowering Africa's Youth", "Moldar o Futuro das Competências, Capacitar a Juventude Africana") }}"
-                    </span>
                 </h1>
+
+                <!-- Subtitle with Cyan Highlight Accent line matching Image 2 -->
+                <div class="text-[#24BDC3] text-xl sm:text-3xl lg:text-4xl font-black flex items-center justify-center sm:justify-start gap-2 sm:gap-3 drop-shadow-md">
+                    <span class="hidden sm:inline-block w-8 h-1 bg-[#24BDC3] rounded-full"></span>
+                    <span>{{ polyTrans('نحو: التميز المهني والحرفي', 'Vers : L'Excellence Professionnelle et Artisanale', 'Towards: Professional & Vocational Excellence') }}</span>
+                </div>
 
                 <p class="text-sm sm:text-base text-slate-100 font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
                     @if(app()->getLocale() === 'fr')
@@ -65,30 +81,59 @@
                     @elseif(app()->getLocale() === 'pt')
                         A principal cimeira política de alto nível que reúne ministros africanos, peritos técnicos e parceiros institucionais e internacionais em torno do princípio fundamental: o futuro das competências em África deve ser moldado pelos próprios africanos.
                     @else
-                        الحدث السياسي الرفيع المستوى الرئيسي الذي يجمع الوزراء الأفارقة والخبراء التقنيين والشركاء المؤسساتيين والدوليين، تجسيدًا لمبدأ أساسي: مستقبل المهارات في إفريقيا يجب أن يُصاغ من قِبل الأفارقة أنفسهم.
+                        افتتاح أولمبياد المهن 2026 وتجمع الوفود الوطنية والدولية بمركز المؤتمرات محمد بن أحمد بمدينة وهران. الحدث السياسي الرفيع المستوى الذي يجمع الوزراء الأفارقة والخبراء لتمكين الشباب.
                     @endif
                 </p>
-
             </div>
 
-            <!-- Action Buttons with Smooth Hover Animations -->
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-                <a href="{{ route('official.registration') }}" class="px-8 py-4 rounded-2xl btn-teal-gradient font-black text-sm flex items-center gap-2.5 group">
-                    <svg class="w-5 h-5 text-white group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                    <span>{{ __('messages.register_now') }}</span>
+            <!-- Main Action Buttons matching WorldSkills Pill styling -->
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 pt-2">
+                <!-- Discover More Button -->
+                <a href="{{ route('guide') }}" class="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#0084ff] hover:bg-blue-600 text-white font-black text-xs sm:text-sm shadow-xl shadow-blue-500/25 transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-105 flex items-center gap-2 group">
+                    <span>{{ polyTrans('اكتشف المزيد', 'Découvrir Plus', 'Discover More') }}</span>
+                    <svg class="w-4 h-4 text-white group-hover:translate-x-1 transition-transform rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>
-                <a href="{{ route('guide') }}" class="px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-extrabold text-sm border border-white/30 shadow-xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 flex items-center gap-2.5 group">
-                    <svg class="w-5 h-5 text-[#24BDC3] group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span>{{ polyTrans('رؤية ودليل المنتدى', 'Découvrir la Vision & Guide', 'Explore Forum Vision & Guide') }}</span>
+
+                <!-- Register Now Button -->
+                <a href="{{ route('official.registration') }}" class="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-black text-xs sm:text-sm shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-105 flex items-center gap-2 group">
+                    <svg class="w-4 h-4 text-slate-950 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                    <span>{{ polyTrans('تسجيل الآن', 'S'inscrire Maintenant', 'Register Now') }}</span>
                 </a>
-                <button @click="$dispatch('open-schedule'); showScheduleModal = true" class="px-8 py-4 rounded-2xl btn-petrol-gradient font-black text-sm shadow-xl flex items-center gap-2.5 group cursor-pointer">
-                    <svg class="w-5 h-5 text-[#24BDC3] group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+
+                <!-- Schedule / Agenda Button -->
+                <button @click="$dispatch('open-schedule'); showScheduleModal = true" class="px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-black text-xs sm:text-sm border border-white/30 shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-105 flex items-center gap-2 group cursor-pointer">
+                    <svg class="w-4 h-4 text-[#24BDC3] group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <span>{{ polyTrans('جدول أعمال المنتدى', 'Programme Officiel', 'Official Event Schedule') }}</span>
                 </button>
             </div>
 
-            <!-- Embedded Hero Stat Badges with Pure Vector SVG Icons -->
-            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8 max-w-6xl">
+            <!-- Media Carousel Control Bar in Center matching Image 2 (< || >) -->
+            <div class="flex items-center justify-center sm:justify-start gap-3 pt-2" x-show="slides.length > 1">
+                <button @click="prevSlide()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md text-white flex items-center justify-center border border-white/30 transition shadow-md cursor-pointer" title="Previous Slide">
+                    <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <button @click="togglePlay()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md text-white flex items-center justify-center border border-white/30 transition shadow-md cursor-pointer" title="Pause / Play">
+                    <svg x-show="isPlaying" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 9v6m4-6v6"/></svg>
+                    <svg x-show="!isPlaying" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
+                </button>
+
+                <button @click="nextSlide()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md text-white flex items-center justify-center border border-white/30 transition shadow-md cursor-pointer" title="Next Slide">
+                    <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+                <!-- Indicator dots -->
+                <div class="flex items-center gap-1.5 ms-2">
+                    <template x-for="(slide, index) in slides" :key="index">
+                        <button @click="activeSlide = index" 
+                                class="h-2 rounded-full transition-all duration-300 cursor-pointer"
+                                :class="activeSlide === index ? 'w-6 bg-[#24BDC3]' : 'w-2 bg-white/40'"></button>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Embedded Hero Stat Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 max-w-6xl">
                 <!-- Stat 1: +30 Nations -->
                 <div class="p-4 sm:p-5 rounded-2xl bg-white/10 dark:bg-[#031826]/80 backdrop-blur-md border border-white/20 dark:border-[#24BDC3]/30 flex items-center justify-between gap-3 shadow-xl hover:-translate-y-1 hover:border-[#24BDC3] hover:shadow-[0_0_25px_rgba(36,189,195,0.3)] transition-all duration-300 group">
                     <div class="space-y-1">
@@ -135,7 +180,7 @@
             </div>
 
         </div>
-                </section>
+        </section>
 
     <!-- Pan-African Cultural Animated Wavy Transition Divider (Hero to Content Stage - 100% Transparent to Wallpaper) -->
     <div class="relative w-full overflow-hidden leading-none pointer-events-none z-20" style="margin-top: -3px !important; margin-bottom: 0px !important;">
