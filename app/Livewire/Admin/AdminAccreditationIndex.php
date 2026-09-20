@@ -53,6 +53,16 @@ class AdminAccreditationIndex extends Component
         $this->formOpen   = true;
     }
 
+    public function openCreateModal(): void
+    {
+        $this->openCreate();
+    }
+
+    public function saveBadge(): void
+    {
+        $this->issue();
+    }
+
     public function resetFilters(): void
     {
         $this->reset(['search', 'filterRole', 'filterCountry', 'selectedUsers', 'selectAll']);
