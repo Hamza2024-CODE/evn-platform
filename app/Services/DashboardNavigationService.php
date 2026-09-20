@@ -17,32 +17,27 @@ class DashboardNavigationService
                 ['key' => 'registrations',         'section' => 1, 'label' => $this->t('إدارة طلبات التسجيل والاعتماد الموحدة', 'Gestion des Inscriptions & Accréditations', 'Master Registrations & Accreditations Hub'), 'icon' => 'clipboard-document-check', 'route' => 'admin.registrations'],
                 ['key' => 'editions',              'section' => 1, 'label' => $this->t('الدورة والفعالية الحالية', 'Édition Active', 'Active Forum Edition'), 'icon' => 'calendar', 'route' => 'admin.editions'],
 
-                // SECTION 2: DELEGATIONS & INSTITUTES (إدارة الحسابات والوفود والمؤسسات)
+                // SECTION 2: DELEGATIONS & NATIONS (إدارة الحسابات والوفود والدول)
                 ['key' => 'users',                 'section' => 2, 'label' => $this->t('مركز إدارة الحسابات والأدوار', 'Gestion des Rôles & Accès', 'Users & Roles Command Center'), 'icon' => 'user-group', 'route' => 'admin.users'],
                 ['key' => 'countries',             'section' => 2, 'label' => $this->t('الوفود الرسمية والدول', 'Délégations & Pays', 'Delegations & Nations'), 'icon' => 'globe-alt', 'route' => 'admin.countries'],
 
-                // SECTION 3: MEDIA, CMS & COMMUNICATIONS (الإعلام والمحتوى والـ CMS)
-                ['key' => 'cms_homepage',          'section' => 3, 'label' => $this->t('إدارة الواجهة والبانر الرئيسي (CMS)', 'CMS Page d\'Accueil', 'CMS Homepage Manager'), 'icon' => 'layout', 'route' => 'admin.cms.homepage'],
+                // SECTION 3: MEDIA, CMS & PLATFORM CONTROL (إعدادات المنصة والإعلام)
+                ['key' => 'platform_settings',     'section' => 3, 'label' => $this->t('إعدادات المنصة', 'Paramètres de la Plateforme', 'Platform Settings'), 'icon' => 'adjustments-horizontal', 'route' => 'admin.cms.homepage'],
                 ['key' => 'live_tv',               'section' => 3, 'label' => $this->t('إعداد البث المباشر والشاشات (Live TV)', 'Live TV & Écrans', 'Live TV & Screen Stage'), 'icon' => 'tv', 'route' => 'admin.live-tv'],
                 ['key' => 'cms_news',              'section' => 3, 'label' => $this->t('الأخبار والمقالات الصحفية', 'Actualités & Presse', 'News & Articles'), 'icon' => 'newspaper', 'route' => 'admin.cms.news'],
-                ['key' => 'cms_gallery',           'section' => 3, 'label' => $this->t('معرض الصور والتغطية', 'Galerie Photos', 'Photo Gallery'), 'icon' => 'photo', 'route' => 'admin.cms.gallery'],
-                ['key' => 'cms_videos',            'section' => 3, 'label' => $this->t('مكتبة الفيديو والتغطيات', 'Vidéothèque', 'Video Library'), 'icon' => 'film', 'route' => 'admin.cms.videos'],
-                ['key' => 'appearance',            'section' => 3, 'label' => $this->t('استوديو المظهر والهوية', 'Apparence & Thème', 'Visual Identity & Theme'), 'icon' => 'paint-brush', 'route' => 'admin.appearance'],
 
                 // SECTION 4: ACCREDITATIONS, SECURITY & GOVERNANCE (الاعتمادات والأمان والحوكمة)
                 ['key' => 'accreditations',        'section' => 4, 'label' => $this->t('بطاقات الاعتماد والمناطق الأمنية', 'Accréditations & Zones', 'Accreditations & Badges'), 'icon' => 'identification', 'route' => 'admin.accreditations'],
                 ['key' => 'scanner',               'section' => 4, 'label' => $this->t('ماسح الـ QR الأمني المباشر', 'Scanner QR Sécurisé', 'Security QR Scanner'), 'icon' => 'qr-code', 'route' => 'admin.scanner'],
                 ['key' => 'skills',                'section' => 4, 'label' => $this->t('مجالات الفعالية والتخصصات', 'Compétences & Métiers', 'Skills & Disciplines'), 'icon' => 'trophy', 'route' => 'admin.skills'],
-                ['key' => 'partners',              'section' => 4, 'label' => $this->t('الرعاة والشركاء', 'Partenaires & Sponsors', 'Sponsors & Partners'), 'icon' => 'sparkles', 'route' => 'admin.partners'],
-                ['key' => 'legal',                 'section' => 4, 'label' => $this->t('الشروط القانونية', 'Mentions Légales', 'Legal & Policy'), 'icon' => 'scale', 'route' => 'admin.cms.legal'],
                 ['key' => 'security',              'section' => 4, 'label' => $this->t('الأمان وسجلات الرقابة الحية', 'Sécurité & Audit', 'Security & Audit Logs'), 'icon' => 'shield-check', 'route' => 'admin.audit'],
             ];
         }
 
         if ($user->hasRole(RoleEnum::MEDIA_MANAGER->value)) {
             return [
-                ['key' => 'media_dash', 'label' => $this->t('مركز الصحافة والإعلام', 'Centre Presse & Média', 'Press & Media Center'), 'icon' => 'tv', 'route' => 'admin.media.dashboard'],
-                ['key' => 'cms_master', 'label' => $this->t('إعدادات ومحتوى المنظومة', 'Gestion CMS & Contenu', 'Master CMS & Platform Control'), 'icon' => 'layout', 'route' => 'admin.cms.index'],
+                ['key' => 'media_dash',        'label' => $this->t('مركز الصحافة والإعلام', 'Centre Presse & Média', 'Press & Media Center'), 'icon' => 'tv', 'route' => 'admin.media.dashboard'],
+                ['key' => 'platform_settings', 'label' => $this->t('إعدادات المنصة', 'Paramètres de la Plateforme', 'Platform Settings'), 'icon' => 'adjustments-horizontal', 'route' => 'admin.cms.homepage'],
             ];
         }
 
@@ -88,7 +83,7 @@ class DashboardNavigationService
 
         if ($user->hasRole(RoleEnum::SPONSOR->value)) {
             return [
-                ['key' => 'sponsor',    'label' => $this->t('فضاء الراعي',   'Espace Partenaire', 'Sponsor Space'),  'icon' => 'sparkles',      'route' => 'partners'],
+                ['key' => 'sponsor',    'label' => $this->t('فضاء الراعي',   'Espace Partenaire', 'Sponsor Space'),  'icon' => 'sparkles',      'route' => 'admin.dashboard'],
             ];
         }
 
