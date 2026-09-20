@@ -45,7 +45,7 @@
             <div class="absolute inset-0 z-0 opacity-90 scale-105" x-show="!slides || slides.length === 0">
                 <img src="{{ asset('/images/hero_slide_1.png') }}" alt="Africa Skills Policy Forum 2026" class="w-full h-full object-cover object-center filter brightness-90">
             </div>
-            <!-- WorldSkills Cinematic Dark Overlay -->
+            <!-- WorldSkills Style Dark Cinematic Overlay -->
             <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#052D48] via-[#052D48]/75 to-black/50"></div>
         </div>
 
@@ -55,22 +55,22 @@
 
         <div class="max-w-7xl mx-auto relative z-30 space-y-8 text-center sm:text-start w-full my-auto py-6">
 
-            <!-- Event Category Tag Badge -->
+            <!-- Official Forum Category Tag Badge -->
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-black shadow-lg">
                 <span class="w-2 h-2 rounded-full bg-[#24BDC3] animate-pulse"></span>
-                <span>{{ polyTrans('حفل الافتتاح الرسمي لأولمبياد المهن 2026', 'Cérémonie Officielle d'Ouverture — Olympiade des Métiers 2026', 'Official Opening Ceremony — WorldSkills Africa 2026') }}</span>
+                <span>{{ polyTrans("الحدث السياسي القاري البارز 2026", "Sommet Politique de Haut Niveau 2026", "Continental High-Level Summit 2026") }}</span>
             </div>
 
-            <!-- Title & Subtitle Section -->
+            <!-- Main Title & Subtitle Section (Preserving Forum Name & Slogan) -->
             <div class="space-y-4 max-w-4xl mx-auto sm:mx-0">
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-white drop-shadow-[0_4px_25px_rgba(0,0,0,0.9)]">
-                    {{ polyTrans('منتدى السياسات الأفريقية للمهارات 2026', 'Forum des Politiques Africaines des Compétences 2026', 'Africa Skills Policy Forum 2026', 'Fórum de Políticas Africanas de Competências 2026') }}
+                    {{ polyTrans("منتدى السياسات الأفريقية للمهارات 2026", "Forum des Politiques Africaines des Compétences 2026", "Africa Skills Policy Forum 2026", "Fórum de Políticas Africanas de Competências 2026") }}
                 </h1>
 
-                <!-- Subtitle with Cyan Highlight Accent line matching Image 2 -->
+                <!-- Subtitle Slogan with Cyan Highlight Accent line -->
                 <div class="text-[#24BDC3] text-xl sm:text-3xl lg:text-4xl font-black flex items-center justify-center sm:justify-start gap-2 sm:gap-3 drop-shadow-md">
                     <span class="hidden sm:inline-block w-8 h-1 bg-[#24BDC3] rounded-full"></span>
-                    <span>{{ polyTrans('نحو: التميز المهني والحرفي', 'Vers : L'Excellence Professionnelle et Artisanale', 'Towards: Professional & Vocational Excellence') }}</span>
+                    <span>"{{ polyTrans("صياغة مستقبل المهارات، تمكين الشباب الأفريقي", "Façonner l'avenir des compétences, autonomiser la jeunesse africaine", "Shaping the Future of Skills, Empowering Africa's Youth", "Moldar o Futuro das Competências, Capacitar a Juventude Africana") }}"</span>
                 </div>
 
                 <p class="text-sm sm:text-base text-slate-100 font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
@@ -81,33 +81,33 @@
                     @elseif(app()->getLocale() === 'pt')
                         A principal cimeira política de alto nível que reúne ministros africanos, peritos técnicos e parceiros institucionais e internacionais em torno do princípio fundamental: o futuro das competências em África deve ser moldado pelos próprios africanos.
                     @else
-                        افتتاح أولمبياد المهن 2026 وتجمع الوفود الوطنية والدولية بمركز المؤتمرات محمد بن أحمد بمدينة وهران. الحدث السياسي الرفيع المستوى الذي يجمع الوزراء الأفارقة والخبراء لتمكين الشباب.
+                        الحدث السياسي الرفيع المستوى الرئيسي الذي يجمع الوزراء الأفارقة والخبراء التقنيين والشركاء المؤسساتيين والدوليين، تجسيدًا لمبدأ أساسي: مستقبل المهارات في إفريقيا يجب أن يُصاغ من قِبل الأفارقة أنفسهم.
                     @endif
                 </p>
             </div>
 
             <!-- Main Action Buttons matching WorldSkills Pill styling -->
             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 pt-2">
-                <!-- Discover More Button -->
+                <!-- Discover Forum Vision Button -->
                 <a href="{{ route('guide') }}" class="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#0084ff] hover:bg-blue-600 text-white font-black text-xs sm:text-sm shadow-xl shadow-blue-500/25 transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-105 flex items-center gap-2 group">
-                    <span>{{ polyTrans('اكتشف المزيد', 'Découvrir Plus', 'Discover More') }}</span>
+                    <span>{{ polyTrans("رؤية ودليل المنتدى", "Découvrir la Vision & Guide", "Explore Forum Vision & Guide") }}</span>
                     <svg class="w-4 h-4 text-white group-hover:translate-x-1 transition-transform rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>
 
                 <!-- Register Now Button -->
                 <a href="{{ route('official.registration') }}" class="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-black text-xs sm:text-sm shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-105 flex items-center gap-2 group">
                     <svg class="w-4 h-4 text-slate-950 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                    <span>{{ polyTrans('تسجيل الآن', 'S'inscrire Maintenant', 'Register Now') }}</span>
+                    <span>{{ __('messages.register_now') }}</span>
                 </a>
 
-                <!-- Schedule / Agenda Button -->
+                <!-- Forum Agenda Button -->
                 <button @click="$dispatch('open-schedule'); showScheduleModal = true" class="px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-black text-xs sm:text-sm border border-white/30 shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-105 flex items-center gap-2 group cursor-pointer">
                     <svg class="w-4 h-4 text-[#24BDC3] group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <span>{{ polyTrans('جدول أعمال المنتدى', 'Programme Officiel', 'Official Event Schedule') }}</span>
+                    <span>{{ polyTrans("جدول أعمال المنتدى", "Programme Officiel", "Official Event Schedule") }}</span>
                 </button>
             </div>
 
-            <!-- Media Carousel Control Bar in Center matching Image 2 (< || >) -->
+            <!-- Media Carousel Control Bar in Center (< || >) -->
             <div class="flex items-center justify-center sm:justify-start gap-3 pt-2" x-show="slides.length > 1">
                 <button @click="prevSlide()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md text-white flex items-center justify-center border border-white/30 transition shadow-md cursor-pointer" title="Previous Slide">
                     <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
@@ -138,7 +138,7 @@
                 <div class="p-4 sm:p-5 rounded-2xl bg-white/10 dark:bg-[#031826]/80 backdrop-blur-md border border-white/20 dark:border-[#24BDC3]/30 flex items-center justify-between gap-3 shadow-xl hover:-translate-y-1 hover:border-[#24BDC3] hover:shadow-[0_0_25px_rgba(36,189,195,0.3)] transition-all duration-300 group">
                     <div class="space-y-1">
                         <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight drop-shadow-sm">+30</div>
-                        <div class="text-xs text-teal-100 font-bold leading-snug">{{ polyTrans('دولة مشاركة', 'Pays africains', 'African countries') }}</div>
+                        <div class="text-xs text-teal-100 font-bold leading-snug">{{ polyTrans("دولة مشاركة", "Pays africains", "African countries") }}</div>
                     </div>
                     <div class="w-11 h-11 rounded-2xl bg-[#24BDC3]/20 border border-[#24BDC3]/50 text-[#24BDC3] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#24BDC3] group-hover:text-[#02101b] transition-all duration-300 shadow-md">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 012 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 002.5-2.5V14m-3 7c9 0 9-9 9-9s-9 0-9 9z"/></svg>
@@ -149,7 +149,7 @@
                 <div class="p-4 sm:p-5 rounded-2xl bg-white/10 dark:bg-[#031826]/80 backdrop-blur-md border border-white/20 dark:border-[#24BDC3]/30 flex items-center justify-between gap-3 shadow-xl hover:-translate-y-1 hover:border-[#24BDC3] hover:shadow-[0_0_25px_rgba(36,189,195,0.3)] transition-all duration-300 group">
                     <div class="space-y-1">
                         <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight drop-shadow-sm">+20</div>
-                        <div class="text-xs text-teal-100 font-bold leading-snug">{{ polyTrans('وزيراً متوقعاً', 'Ministres attendus', 'Ministers expected') }}</div>
+                        <div class="text-xs text-teal-100 font-bold leading-snug">{{ polyTrans("وزيراً متوقعاً", "Ministres attendus", "Ministers expected") }}</div>
                     </div>
                     <div class="w-11 h-11 rounded-2xl bg-[#24BDC3]/20 border border-[#24BDC3]/50 text-[#24BDC3] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#24BDC3] group-hover:text-[#02101b] transition-all duration-300 shadow-md">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
@@ -160,7 +160,7 @@
                 <div class="p-4 sm:p-5 rounded-2xl bg-white/10 dark:bg-[#031826]/80 backdrop-blur-md border border-white/20 dark:border-[#24BDC3]/30 flex items-center justify-between gap-3 shadow-xl hover:-translate-y-1 hover:border-[#24BDC3] hover:shadow-[0_0_25px_rgba(36,189,195,0.3)] transition-all duration-300 group">
                     <div class="space-y-1">
                         <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight drop-shadow-sm">2</div>
-                        <div class="text-xs text-teal-100 font-bold leading-snug">{{ polyTrans('موائد مستديرة وزارية', 'Tables rondes ministérielles', 'Ministerial Roundtables') }}</div>
+                        <div class="text-xs text-teal-100 font-bold leading-snug">{{ polyTrans("موائد مستديرة وزارية", "Tables rondes ministérielles", "Ministerial Roundtables") }}</div>
                     </div>
                     <div class="w-11 h-11 rounded-2xl bg-[#24BDC3]/20 border border-[#24BDC3]/50 text-[#24BDC3] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#24BDC3] group-hover:text-[#02101b] transition-all duration-300 shadow-md">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
@@ -171,7 +171,7 @@
                 <div class="p-4 sm:p-5 rounded-2xl bg-white/10 dark:bg-[#031826]/80 backdrop-blur-md border border-white/20 dark:border-[#24BDC3]/30 flex items-center justify-between gap-3 shadow-xl hover:-translate-y-1 hover:border-[#24BDC3] hover:shadow-[0_0_25px_rgba(36,189,195,0.3)] transition-all duration-300 group">
                     <div class="space-y-1">
                         <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight drop-shadow-sm">7</div>
-                        <div class="text-xs text-teal-100 font-bold leading-snug">{{ polyTrans('ورشات تخصصية', 'Axes thématiques', 'Thematic workshops') }}</div>
+                        <div class="text-xs text-teal-100 font-bold leading-snug">{{ polyTrans("ورشات تخصصية", "Axes thématiques", "Thematic workshops") }}</div>
                     </div>
                     <div class="w-11 h-11 rounded-2xl bg-[#24BDC3]/20 border border-[#24BDC3]/50 text-[#24BDC3] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#24BDC3] group-hover:text-[#02101b] transition-all duration-300 shadow-md">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v7M5 11.5v5.5a2.5 2.5 0 005 0v-5.5"/></svg>
