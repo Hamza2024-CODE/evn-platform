@@ -1,11 +1,4 @@
-<div class="min-h-screen w-full relative flex flex-col justify-center items-center py-10 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-100 dark:bg-[#031424]" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
-
-    <!-- Authentic Platform Light African Pattern Background (Same as main portal) -->
-    <div class="absolute inset-0 z-0 bg-repeat bg-[length:400px_400px] opacity-70 dark:opacity-25 pointer-events-none" style="background-image: url('{{ asset('images/african_pattern_bg.jpg') }}');"></div>
-
-    <!-- Soft Ambient Teal Glows for Depth -->
-    <div class="absolute -top-32 -start-32 w-[35rem] h-[35rem] bg-[#24BDC3]/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -end-32 w-[35rem] h-[35rem] bg-[#052D48]/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="w-full min-h-[calc(100vh-16rem)] flex flex-col justify-center items-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 relative z-10" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 
     <!-- Executive Glassmorphism Central Login Card -->
     <div class="max-w-5xl w-full mx-auto bg-white/95 dark:bg-[#031424]/95 backdrop-blur-2xl rounded-3xl sm:rounded-[2.5rem] shadow-[0_25px_60px_rgba(5,45,72,0.18)] border border-slate-200/80 dark:border-[#24BDC3]/30 overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-20">
