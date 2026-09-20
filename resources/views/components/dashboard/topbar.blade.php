@@ -126,7 +126,7 @@ $dashboardRoute = match($rawRole) {
                 ->whereIn('status', ['PENDING', 'DELIVERED'])
                 ->count() : 0;
         @endphp
-        <a href="{{ route('user.notifications') }}"
+        <a href="{{ route('my.notifications') }}"
            class="relative p-2 rounded-xl transition touch-target shrink-0 flex items-center justify-center"
            :style="dark ? 'color:#64748B;' : 'color:#94A3B8;'"
            aria-label="{{ $locale === 'fr' ? 'Notifications' : ($locale === 'en' ? 'Notifications' : 'الإشعارات') }}"
