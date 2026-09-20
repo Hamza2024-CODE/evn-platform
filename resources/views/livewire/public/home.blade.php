@@ -630,7 +630,7 @@
                         {{ polyTrans('المحاور والأجندة التخصصية السبعة للمنتدى', 'Les 7 Axes Thématiques du Forum', 'The 7 Core Thematic Panels') }}
                     </h3>
                     <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-bold max-w-xl mx-auto leading-relaxed">
-                        {{ polyTrans('محاور استراتيجية تناقش التحولات الكبرى وإصلاح المناهج وصناعة مهارات الغد.', 'Orientations stratégiques pour relever les défis des compétences et façonner l'avenir du travail en Afrique.', 'Strategic directions addressing key skills challenges and shaping the future of work in Africa.') }}
+                        {{ polyTrans("محاور استراتيجية تناقش التحولات الكبرى وإصلاح المناهج وصناعة مهارات الغد.", "Orientations stratégiques pour relever les défis des compétences et façonner l'avenir du travail en Afrique.", "Strategic directions addressing key skills challenges and shaping the future of work in Africa.") }}
                     </p>
                 </div>
             </div>
