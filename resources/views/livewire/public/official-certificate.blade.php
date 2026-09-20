@@ -2,7 +2,7 @@
     
     <!-- Top Action Bar (Hidden when printing) -->
     <div class="w-full max-w-[297mm] mb-4 flex items-center justify-between text-white print:hidden">
-        <a href="{{ route('admin.certificates') }}" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold transition flex items-center gap-1.5 shadow-md">
+        <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold transition flex items-center gap-1.5 shadow-md">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             <span>رجوع لمركز الشهادات</span>
         </a>

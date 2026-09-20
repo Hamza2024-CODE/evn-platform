@@ -75,7 +75,6 @@ Route::post('/logout', function () {
     return redirect('/login');
 })->name('logout');
 Route::get('/profile', UserProfile::class)->middleware('auth')->name('profile');
-Route::get('/notifications', \App\Livewire\User\UserNotifications::class)->middleware('auth')->name('user.notifications');
 
 // Legal & CMS Public Routes
 Route::get('/privacy', Privacy::class)->name('privacy');
@@ -215,30 +214,20 @@ Route::get('/au/dashboard', \App\Livewire\AfricanUnion\AfricanUnionDashboard::cl
 Route::prefix('panel')->middleware(['auth', 'role:' . RoleEnum::SUPER_ADMIN->value])->name('admin.')->group(function () {
     Route::get('/users', AdminUserIndex::class)->name('users');
     Route::get('/participants', function () { return redirect()->route('admin.registrations'); })->name('participants');
-    Route::get('/organizations', AdminOrganizationIndex::class)->name('organizations');
-    Route::get('/countries', AdminCountryIndex::class)->name('countries');
-    Route::get('/delegation-invitations', \App\Livewire\Admin\DelegationInvitationsIndex::class)->name('delegation.invitations');
-    Route::get('/delegation-invitations/print/{countryId}', [\App\Http\Controllers\Admin\DelegationInvitationPrintController::class, 'printSingle'])->name('delegation.invitations.print.single');
-    Route::get('/partners', AdminPartnerIndex::class)->name('partners');
+        Route::get('/countries', AdminCountryIndex::class)->name('countries');
+            Route::get('/partners', AdminPartnerIndex::class)->name('partners');
     Route::get('/skills',          AdminSkillIndex::class)->name('skills');
-    Route::get('/wilayas',         AdminWilayaIndex::class)->name('wilayas');
-    Route::get('/editions',        AdminEditionIndex::class)->name('editions');
+        Route::get('/editions',        AdminEditionIndex::class)->name('editions');
     Route::get('/registrations',   AdminRegistrationIndex::class)->name('registrations');
     Route::get('/judges',          function () { return redirect()->route('admin.registrations', ['filterRole' => 'EXPERT']); })->name('judges');
-    Route::get('/diplomatic',      DiplomaticCenter::class)->name('diplomatic');
-    Route::get('/audit',           AdminAuditLogIndex::class)->name('audit');
-    Route::get('/reports',         AdminReportsIndex::class)->name('reports');
-    Route::get('/events', AdminEventCenter::class)->name('events');
+        Route::get('/audit',           AdminAuditLogIndex::class)->name('audit');
+        Route::get('/events', AdminEventCenter::class)->name('events');
     Route::get('/cms/legal', \App\Livewire\Admin\LegalCmsManager::class)->name('cms.legal');
 
-    Route::get('/notifications', \App\Livewire\Admin\Notifications\NotificationIndex::class)->name('notifications.index');
-    Route::get('/notifications/create', \App\Livewire\Admin\Notifications\NotificationCreate::class)->name('notifications.create');
-    Route::get('/operations', \App\Livewire\Admin\FieldOperationsDashboard::class)->name('operations');
-    Route::get('/arrivals', \App\Livewire\Admin\AdminArrivalsCenter::class)->name('arrivals');
-
+            Route::get('/operations', \App\Livewire\Admin\FieldOperationsDashboard::class)->name('operations');
+    
     // Accreditation & Security Layer
-    Route::get('/certificates',     AdminCertificateIndex::class)->name('certificates');
-    Route::get('/accreditations',   AdminAccreditationIndex::class)->name('accreditations');
+        Route::get('/accreditations',   AdminAccreditationIndex::class)->name('accreditations');
     Route::get('/accreditations/print', \App\Livewire\Admin\BulkAccreditationBadgesPrint::class)->name('accreditations.print');
     Route::get('/accreditations/batch-print', \App\Livewire\Public\AccreditationBatchPrint::class)->name('accreditations.batch-print');
     Route::get('/scanner',          \App\Livewire\Admin\AdminQrScanner::class)->name('scanner');
@@ -260,8 +249,7 @@ Route::prefix('country')->middleware(['auth', 'role:' . RoleEnum::COUNTRY_ADMIN-
     Route::get('/supervisors', function() { return redirect()->route('country.dashboard', ['filterRole' => 'SUPERVISOR']); })->name('supervisors');
     Route::get('/vips', function() { return redirect()->route('country.dashboard', ['filterRole' => 'VIP']); })->name('vips');
     Route::get('/dietary', DietaryManager::class)->name('dietary');
-    Route::get('/arrivals', \App\Livewire\Country\DelegationArrivals::class)->name('arrivals');
-});
+    });
 
 // Public: Universal PDF Streaming Route for Mobile Compatibility
 Route::get('/view-pdf/{file}', function ($file) {
