@@ -220,41 +220,4 @@
             </div>
         @endforelse
     </div>
-                    </div>
-
-
-
-
-                    <div class="w-full flex justify-center items-center my-1 z-30">
-                        <div class="relative w-[180px] h-[180px] bg-white rounded-2xl p-2 flex flex-col items-center justify-between border border-slate-200 shadow-md">
-                            <div class="w-[145px] h-[145px] flex items-center justify-center bg-white rounded-lg">
-                                <img src="{{ $item['qrCodeUrl'] }}" alt="QR Code" class="w-full h-full object-contain">
-                            </div>
-                            <div class="text-[7px] font-mono font-black text-slate-500 uppercase tracking-wider">WSAP ZERO-TRUST</div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between w-full px-2 mt-1 gap-2">
-                        <div class="text-right flex-1 min-w-0 flex flex-col justify-center">
-                            <div class="text-white text-[13px] font-black leading-tight text-right truncate">{{ $item['nameAr'] }}</div>
-                            <div class="text-slate-300 text-[7.5px] font-sans uppercase tracking-wider font-bold text-right truncate" dir="ltr" style="color: {{ $theme['text_accent'] }}">{{ $item['nameLatin'] }}</div>
-                        </div>
-                        <div class="flex items-center justify-center shrink-0" dir="ltr">
-                            <img src="/AFRICA.png" alt="Logo" class="h-8 w-auto object-contain">
-                        </div>
-                    </div>
-
-                    <div class="w-full text-center mt-1.5 mb-1 px-2 py-1 rounded-xl shadow border"
-                         style="background: {{ $theme['badge_bar_bg'] }}; border-color: {{ $theme['bar_border'] }};">
-                        <h3 class="text-white text-[11px] font-black tracking-wide uppercase truncate" dir="ltr">{{ $theme['badge'] }}</h3>
-                    </div>
-                </div>
-            </div>
-
-        @empty
-            <div class="col-span-full p-12 bg-white rounded-3xl text-center text-slate-400 font-bold text-sm border border-slate-200">
-                لا توجد بطاقات مطابقة لخيارات التصفية المحددة.
-            </div>
-        @endforelse
-    </div>
 </div>
