@@ -116,7 +116,7 @@
         </nav>
 
         <!-- Utility Controls & User Actions Area (Left Side in RTL, 100% Contained) -->
-        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 bg-white/95 dark:bg-[#052D48]/95 backdrop-blur-xl p-1 sm:p-1.5 px-3 sm:px-4 rounded-full border border-slate-200/80 dark:border-white/15 shadow-lg">
             
             <!-- Global Search Button -->
             <a href="{{ route('search') }}" 
