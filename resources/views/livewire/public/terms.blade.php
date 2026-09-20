@@ -6,10 +6,10 @@
             <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="relative z-10 space-y-3">
                 <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-                    {{ polyTrans('شروط وأحكام الاستخدام الرسمية', 'Conditions Générales d\'Utilisation', 'Terms & Conditions') }}
+                    {{ polyTrans("شروط وأحكام الاستخدام الرسمية", "Conditions Générales d'Utilisation", "Terms & Conditions") }}
                 </h1>
                 <p class="text-xs sm:text-sm text-slate-200 font-medium max-w-2xl">
-                    {{ polyTrans('القواعد الرسمية المحددة لضوابط التسجيل، والاعتماد، والمشاركة بالمنتدى.', 'Règles d\'utilisation de la plateforme officielle du Forum des Politiques Africaines des Compétences.', 'Official terms governing platform registration, accreditation, and participation.') }}
+                    {{ polyTrans("القواعد الرسمية المحددة لضوابط التسجيل، والاعتماد، والمشاركة بالمنتدى.", "Règles d'utilisation de la plateforme officielle du Forum des Politiques Africaines des Compétences.", "Official terms governing platform registration, accreditation, and participation.") }}
                 </p>
             </div>
         </div>
@@ -24,7 +24,7 @@
                 </div>
                 <div class="space-y-1">
                     <h3 class="text-sm font-black text-[#0B2A6F]">
-                        {{ polyTrans('شروط وضوابط الاستخدام', 'Conditions & Règles D\'Utilisation', 'Terms of Service') }}
+                        {{ polyTrans("شروط وضوابط الاستخدام", "Conditions & Règles D'Utilisation", "Terms of Service") }}
                     </h3>
                     <p class="text-xs text-slate-700 leading-relaxed font-medium">
                         {{ $content }}
@@ -35,7 +35,7 @@
             <!-- Meta Details -->
             <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
                 <span class="font-bold">Version {{ $version }}</span>
-                <span>{{ app()->getLocale() === 'pt' ? (__('آخر تحديث:') !== 'آخر تحديث:' ? __('آخر تحديث:') : 'Last Updated:') : (polyTrans('آخر تحديث:', 'Dernière mise à jour:', 'Last Updated:')) }} {{ $updatedAt }}</span>
+                <span>{{ app()->getLocale() === 'pt' ? (__('آخر تحديث:') !== 'آخر تحديث:' ? __('آخر تحديث:') : 'Last Updated:') : (polyTrans("آخر تحديث:", "Dernière mise à jour:", "Last Updated:")) }} {{ $updatedAt }}</span>
             </div>
 
         </div>

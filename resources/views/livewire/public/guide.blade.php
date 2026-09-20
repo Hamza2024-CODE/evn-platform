@@ -34,7 +34,7 @@
                 </h1>
 
                 <p class="text-lg sm:text-xl font-extrabold text-[#F5A800] italic">
-                    "{{ polyTrans('صياغة مستقبل المهارات، تمكين الشباب الأفريقي', 'Façonner l\'avenir des compétences, autonomiser la jeunesse africaine', 'Shaping the Future of Skills, Empowering Africa\'s Youth', 'Moldar o Futuro das Competências, Capacitar a Juventude Africana') }}"
+                    "{{ polyTrans("صياغة مستقبل المهارات، تمكين الشباب الأفريقي", "Façonner l'avenir des compétences, autonomiser la jeunesse africaine", "Shaping the Future of Skills, Empowering Africa's Youth", "Moldar o Futuro das Competências, Capacitar a Juventude Africana") }}"
                 </p>
                 
                 <p class="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed max-w-3xl mx-auto pt-2">

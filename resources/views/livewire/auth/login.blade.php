@@ -38,26 +38,26 @@
                 <!-- 2. Republic Official Title -->
                 <div>
                     <p class="text-[11px] sm:text-xs font-black text-[#24BDC3] uppercase tracking-wider leading-relaxed">
-                        {{ polyTrans('الجمهورية الجزائرية الديمقراطية الشعبية', 'République Algérienne Démocratique et Populaire', 'People's Democratic Republic of Algeria') }}
+                        {{ polyTrans("الجمهورية الجزائرية الديمقراطية الشعبية", "République Algérienne Démocratique et Populaire", "People's Democratic Republic of Algeria") }}
                     </p>
                     <p class="text-[10px] font-bold text-slate-300 mt-0.5">
-                        {{ polyTrans('وزارة التكوين والتعليم المهنيين & مفوضية الاتحاد الأفريقي', 'Ministère de la Formation et de l'Enseignement Professionnels', 'Ministry of Vocational Training & African Union Commission') }}
+                        {{ polyTrans("وزارة التكوين والتعليم المهنيين & مفوضية الاتحاد الأفريقي", "Ministère de la Formation et de l'Enseignement Professionnels", "Ministry of Vocational Training & African Union Commission") }}
                     </p>
                 </div>
 
                 <!-- 3. Forum Event Title & Slogan -->
                 <div class="space-y-2 pt-2">
                     <h1 class="font-black text-xl sm:text-2xl text-white leading-snug drop-shadow-md">
-                        {{ polyTrans('منتدى السياسات الأفريقية للمهارات 2026', 'Forum des Politiques Africaines des Compétences 2026', 'Africa Skills Policy Forum 2026') }}
+                        {{ polyTrans("منتدى السياسات الأفريقية للمهارات 2026", "Forum des Politiques Africaines des Compétences 2026", "Africa Skills Policy Forum 2026") }}
                     </h1>
                     <p class="text-xs font-bold text-[#24BDC3] leading-relaxed">
-                        "{{ polyTrans('صياغة مستقبل المهارات، تمكين الشباب الأفريقي', 'Façonner l'avenir des compétences, autonomiser la jeunesse africaine', 'Shaping the Future of Skills, Empowering Africa's Youth') }}"
+                        "{{ polyTrans("صياغة مستقبل المهارات، تمكين الشباب الأفريقي", "Façonner l'avenir des compétences, autonomiser la jeunesse africaine", "Shaping the Future of Skills, Empowering Africa's Youth") }}"
                     </p>
                 </div>
 
                 <!-- 4. Portal Description -->
                 <p class="text-xs text-blue-100/80 leading-relaxed font-medium pt-1">
-                    {{ polyTrans('بوابة الوصول الآمن لمركز القيادة المخصص لمدراء النظام، الوفود الوطنية والدولية، والمركز الإعلامي.', 'Portail sécurisé pour le Centre de Commandement, la Présidence du Forum, les Délégations et le Centre des Médias.', 'Secure portal access for Command Center, Forum Directorate, Official Delegations, and Media Center.') }}
+                    {{ polyTrans("بوابة الوصول الآمن لمركز القيادة المخصص لمدراء النظام، الوفود الوطنية والدولية، والمركز الإعلامي.", "Portail sécurisé pour le Centre de Commandement, la Présidence du Forum, les Délégations et le Centre des Médias.", "Secure portal access for Command Center, Forum Directorate, Official Delegations, and Media Center.") }}
                 </p>
 
             </div>
@@ -66,7 +66,7 @@
             <div class="pt-6 relative z-10 border-t border-white/15 mt-8 flex items-center justify-between">
                 <span class="text-[11px] font-bold text-blue-100/90 flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-[#24BDC3] animate-ping"></span>
-                    <span>{{ polyTrans('البوابة الرسمية للاعتماد والدخول', 'Portail Officiel d'Accréditation', 'Official Accreditation & Login Portal') }}</span>
+                    <span>{{ polyTrans("البوابة الرسمية للاعتماد والدخول", "Portail Officiel d'Accréditation", "Official Accreditation & Login Portal") }}</span>
                 </span>
                 <span class="text-[10px] font-mono font-bold text-slate-400">16-18 NOV 2026</span>
             </div>
@@ -77,10 +77,10 @@
             
             <div class="space-y-2">
                 <h2 class="text-2xl font-black text-[#052D48] dark:text-white">
-                    {{ polyTrans('تسجيل الدخول إلى المنصة الرسمية', 'Connexion au Portail Officiel', 'Official Portal Login') }}
+                    {{ polyTrans("تسجيل الدخول إلى المنصة الرسمية", "Connexion au Portail Officiel", "Official Portal Login") }}
                 </h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 font-bold">
-                    {{ polyTrans('يرجى إدخال اسم المستخدم أو البريد الإلكتروني وكلمة المرور للدخول.', 'Veuillez saisir votre identifiant et votre mot de passe.', 'Please enter your username/email and password to continue.') }}
+                    {{ polyTrans("يرجى إدخال اسم المستخدم أو البريد الإلكتروني وكلمة المرور للدخول.", "Veuillez saisir votre identifiant et votre mot de passe.", "Please enter your username/email and password to continue.") }}
                 </p>
             </div>
 
@@ -120,7 +120,7 @@
                     </label>
 
                     <a href="{{ route('password.request') }}" class="text-xs font-bold text-[#052D48] dark:text-[#24BDC3] hover:underline transition">
-                        {{ polyTrans('نسيت كلمة المرور / الحساب؟', 'Mot de passe oublié ?', 'Forgot password?') }}
+                        {{ polyTrans("نسيت كلمة المرور / الحساب؟", "Mot de passe oublié ?", "Forgot password?") }}
                     </a>
                 </div>
 
@@ -136,7 +136,7 @@
                     <span>{{ __('messages.back_to_main_portal') }}</span>
                 </a>
                 <a href="{{ route('official.registration') }}" class="font-black text-[#24BDC3] hover:underline">
-                    {{ polyTrans('اعتماد الوفود الرسمية →', 'Accréditation Officielle →', 'Official Accreditation →') }}
+                    {{ polyTrans("اعتماد الوفود الرسمية →", "Accréditation Officielle →", "Official Accreditation →") }}
                 </a>
             </div>
         </div>
