@@ -176,12 +176,13 @@ Route::match(['get', 'post'], '/lang/{locale}', function (string $locale, \Illum
 // Shared CMS & Media Routes (Accessible by Super Admin & Media Manager)
 Route::prefix('panel')->middleware(['auth', 'role:' . RoleEnum::SUPER_ADMIN->value . '|' . RoleEnum::MEDIA_MANAGER->value])->name('admin.')->group(function () {
     Route::get('/media/dashboard', MediaManagerDashboard::class)->name('media.dashboard');
-    Route::get('/cms/news',        AdminNewsIndex::class)->name('cms.news');
-    Route::get('/cms/gallery',     AdminGalleryIndex::class)->name('cms.gallery');
-    Route::get('/cms/videos',      AdminVideoIndex::class)->name('cms.videos');
-    Route::get('/cms/homepage',    CmsHomepageManager::class)->name('cms.homepage');
-    Route::get('/live-tv',   \App\Livewire\Admin\AdminLiveTvManager::class)->name('live-tv');
-    Route::get('/appearance',      \App\Livewire\Admin\PlatformAppearanceManager::class)->name('appearance');
+    Route::get('/cms',             \App\Livewire\Admin\PlatformCmsControlCenter::class)->name('cms.index');
+    Route::get('/cms/news',        \App\Livewire\Admin\PlatformCmsControlCenter::class)->name('cms.news');
+    Route::get('/cms/gallery',     \App\Livewire\Admin\PlatformCmsControlCenter::class)->name('cms.gallery');
+    Route::get('/cms/videos',      \App\Livewire\Admin\PlatformCmsControlCenter::class)->name('cms.videos');
+    Route::get('/cms/homepage',    \App\Livewire\Admin\PlatformCmsControlCenter::class)->name('cms.homepage');
+    Route::get('/live-tv',   \App\Livewire\Admin\PlatformCmsControlCenter::class)->name('live-tv');
+    Route::get('/appearance',      \App\Livewire\Admin\PlatformCmsControlCenter::class)->name('appearance');
 });
 
 // Smart Admin Dashboard Route — Handles all admin and country admin roles seamlessly
@@ -215,14 +216,14 @@ Route::prefix('panel')->middleware(['auth', 'role:' . RoleEnum::SUPER_ADMIN->val
     Route::get('/users', AdminUserIndex::class)->name('users');
     Route::get('/participants', function () { return redirect()->route('admin.registrations'); })->name('participants');
         Route::get('/countries', AdminCountryIndex::class)->name('countries');
-            Route::get('/partners', AdminPartnerIndex::class)->name('partners');
+            Route::get('/partners', \App\Livewire\Admin\PlatformCmsControlCenter::class)->name('partners');
     Route::get('/skills',          AdminSkillIndex::class)->name('skills');
         Route::get('/editions',        AdminEditionIndex::class)->name('editions');
     Route::get('/registrations',   AdminRegistrationIndex::class)->name('registrations');
     Route::get('/judges',          function () { return redirect()->route('admin.registrations', ['filterRole' => 'EXPERT']); })->name('judges');
         Route::get('/audit',           AdminAuditLogIndex::class)->name('audit');
         Route::get('/events', AdminEventCenter::class)->name('events');
-    Route::get('/cms/legal', \App\Livewire\Admin\LegalCmsManager::class)->name('cms.legal');
+    Route::get('/cms/legal', \App\Livewire\Admin\PlatformCmsControlCenter::class)->name('cms.legal');
 
             Route::get('/operations', \App\Livewire\Admin\FieldOperationsDashboard::class)->name('operations');
     
