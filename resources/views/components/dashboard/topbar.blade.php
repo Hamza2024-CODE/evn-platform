@@ -30,18 +30,7 @@
             <img src="{{ asset('africa-logo-trimmed.png') }}" alt="African Union" class="h-7 sm:h-8 w-auto object-contain shrink-0 filter dark:brightness-150">
         </a>
 
-        {{-- Platform Title Badge --}}
-        <div class="hidden md:flex flex-col ms-2 shrink-0 select-none">
-            <div class="flex items-center gap-1.5 whitespace-nowrap">
-                <span class="text-xs font-black text-[#052D48] dark:text-white tracking-tight">Africa Skills Forum</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#24BDC3]/15 text-[#24BDC3] text-[9px] font-black uppercase border border-[#24BDC3]/30 shrink-0">
-                    2026
-                </span>
-            </div>
-            <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold whitespace-nowrap">
-                {{ $locale === 'fr' ? 'Espace Administration Nationale' : ($locale === 'en' ? 'National Executive Portal' : 'مساحة الإدارة الوطنية والعليا') }}
-            </span>
-        </div>
+
     </div>
 
     {{-- END SIDE: CONTROLS, NOTIFICATIONS & USER DROPDOWN --}}
