@@ -30,7 +30,7 @@
     {{-- ══════════════════════════════════════
          SECTION 1 — EXECUTIVE HERO BANNER
     ══════════════════════════════════════ --}}
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#052D48] via-[#042238] to-[#031424] p-6 sm:p-10 text-white shadow-2xl border border-white/10">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#052D48] via-[#042238] to-[#031424] p-6 sm:p-10 text-white shadow-2xl border border-white/10">
         
         {{-- Ambient Teal Light Glow Overlay --}}
         <div class="absolute -top-24 -end-24 w-96 h-96 bg-[#24BDC3]/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -38,47 +38,23 @@
 
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
 
-            {{-- Brand & Welcome Header --}}
-            <div class="space-y-4 max-w-4xl">
+            {{-- Forum Title & Personal User Welcome --}}
+            <div class="space-y-3 max-w-4xl">
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
+                    {{ $t('منتدى السياسات الأفريقية للمهارات 2026', 'Forum des Politiques Africaines des Compétences 2026', 'Africa Skills Policy Forum 2026') }}
+                </h1>
                 
-                {{-- Dual Official Brand Logo Pill Container --}}
-                <div class="inline-flex items-center gap-3 bg-white/95 backdrop-blur-md p-2 px-4 rounded-2xl shadow-lg border border-white/40 shrink-0">
-                    <img src="{{ asset('images/republic_logo.png') }}" alt="وزارة التكوين والتعليم المهنيين" class="h-8 sm:h-9 w-auto object-contain shrink-0">
-                    <div class="h-6 w-px bg-slate-300 shrink-0"></div>
-                    <img src="{{ asset('images/au_logo.png') }}" alt="African Union" class="h-8 sm:h-9 w-auto object-contain shrink-0">
-                </div>
-
-                {{-- Forum Title & Personal User Welcome --}}
-                <div class="space-y-1.5 pt-1">
-                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
-                        {{ $t('منتدى السياسات الأفريقية للمهارات 2026', 'Forum des Politiques Africaines des Compétences 2026', 'Africa Skills Policy Forum 2026') }}
-                    </h1>
-                    
-                    <p class="text-base sm:text-lg font-bold text-[#24BDC3] flex items-center gap-2 pt-0.5">
-                        <span>👋 {{ $t('مرحباً بك،', 'Bienvenue,', 'Welcome,') }} {{ auth()->user()->name ?? 'مدير النظام' }}</span>
-                    </p>
-
-                    <p class="text-xs sm:text-sm font-medium text-blue-100/90 leading-relaxed pt-1">
-                        {{ $t(
-                            'لوحة التحكم التنفيذية والإحصائية الرسمية لمتابعة الوفود، طلبات الاعتماد، والتحليلات البيانية القارية.',
-                            'Tableau de bord exécutif et analytique pour le suivi des délégations, accréditations et statistiques.',
-                            'Executive & Analytical Dashboard for monitoring delegations, accreditation requests, and continental metrics.'
-                        ) }}
-                    </p>
-                </div>
-
-            </div>
-
-            {{-- Quick Stats Pill --}}
-            <div class="shrink-0 bg-white/10 backdrop-blur-md text-white rounded-3xl p-5 border border-white/15 min-w-[220px] space-y-2 shadow-xl text-center">
-                <span class="text-[10px] font-black text-[#24BDC3] uppercase tracking-widest block">
-                    {{ $t('الحدث القاري 2026', 'ÉVÉNEMENT CONTINENTAL', 'CONTINENTAL SUMMIT') }}
-                </span>
-                <p class="text-lg font-black text-white leading-tight">
-                    16 – 18 NOV 2026
+                <p class="text-base sm:text-lg font-bold text-[#24BDC3] flex items-center gap-2 pt-0.5">
+                    <svg class="w-5 h-5 text-[#24BDC3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span>{{ $t('مرحباً بك،', 'Bienvenue,', 'Welcome,') }} {{ auth()->user()->name ?? 'مدير النظام' }}</span>
                 </p>
-                <p class="text-[11px] font-bold text-slate-300">
-                    📍 Oran, Algeria
+
+                <p class="text-xs sm:text-sm font-medium text-blue-100/90 leading-relaxed pt-1">
+                    {{ $t(
+                        'لوحة التحكم التنفيذية والإحصائية الرسمية لمتابعة الوفود، طلبات الاعتماد، والتحليلات البيانية القارية.',
+                        'Tableau de bord exécutif et analytique pour le suivi des délégations, accréditations et statistiques.',
+                        'Executive & Analytical Dashboard for monitoring delegations, accreditation requests, and continental metrics.'
+                    ) }}
                 </p>
             </div>
 
@@ -193,11 +169,11 @@
 
                 <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-white/10 text-center">
                     <div class="p-2.5 rounded-2xl bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/40">
-                        <span class="text-xs font-bold text-blue-700 dark:text-blue-300 block">♂ {{ $t('ذكور', 'Hommes', 'Male') }}</span>
+                        <span class="text-xs font-bold text-blue-700 dark:text-blue-300 block">{{ $t('ذكور', 'Hommes', 'Male') }}</span>
                         <span class="text-lg font-black text-[#052D48] dark:text-white font-mono">{{ number_format($genderStats['male']) }}</span>
                     </div>
                     <div class="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800/40">
-                        <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 block">♀ {{ $t('إناث', 'Femmes', 'Female') }}</span>
+                        <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 block">{{ $t('إناث', 'Femmes', 'Female') }}</span>
                         <span class="text-lg font-black text-[#052D48] dark:text-white font-mono">{{ number_format($genderStats['female']) }}</span>
                     </div>
                 </div>
