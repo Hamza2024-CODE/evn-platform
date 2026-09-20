@@ -619,112 +619,20 @@
 
         <!-- 7 Thematic Tracks Section -->
         <div class="space-y-6">
-            <div class="text-center max-w-3xl mx-auto space-y-2">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-[#35A536] border border-emerald-200 text-xs font-black">
-                    <svg class="w-4 h-4 text-[#35A536]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                    <span>{{ polyTrans('المحاور التخصصية السبعة', '7 Axes Thématiques', '7 Thematic Panels & Tracks') }}</span>
-                </div>
-                <h3 class="text-2xl sm:text-4xl font-black text-[#0B2A6F]">
-                    {{ polyTrans('المحاور والأجندة التخصصية السبعة للمنتدى', 'Les 7 Axes Thématiques du Forum', 'The 7 Core Thematic Panels') }}
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-500 font-medium max-w-xl mx-auto">
-                    {{ polyTrans('محاور استراتيجية تناقش التحولات الكبرى وإصلاح المناهج وصناعة مهارات الغد.', 'Orientations stratégiques pour relever les défis des compétences et façonner l\'avenir du travail en Afrique.', 'Strategic directions addressing key skills challenges and shaping the future of work in Africa.') }}
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                
-                <!-- Track 1 -->
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md hover:shadow-xl hover:border-[#0B2A6F] transition-all duration-300 space-y-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-[#0B2A6F] flex items-center justify-center font-black group-hover:scale-110 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <div class="relative bg-white/95 dark:bg-[#031420]/95 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-slate-200/90 dark:border-white/15 shadow-xl hover:shadow-2xl transition-all duration-500 ease-out group/mac-card hover:-translate-y-1.5 hover:scale-[1.01] hover:border-[#24BDC3]/50 text-center max-w-4xl mx-auto overflow-hidden cursor-pointer">
+                <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-[#24BDC3]/15 to-[#052D48]/10 opacity-0 group-hover/mac-card:opacity-100 transition-opacity duration-500 pointer-events-none blur-xl"></div>
+                <div class="relative z-10 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-[#35A536] dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/40 text-xs font-black shadow-xs transform group-hover/mac-card:scale-105 transition-transform duration-300">
+                        <svg class="w-4 h-4 text-[#35A536] dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 012 2H5a2 2 0 01-2-2v-6a2 2 0 01-2-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 00-2-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        <span>{{ polyTrans('المحاور التخصصية السبعة', '7 Axes Thématiques', '7 Thematic Panels & Tracks') }}</span>
                     </div>
-                    <h4 class="text-base font-black text-[#0B2A6F] group-hover:text-[#35A536] transition">
-                        1. {{ polyTrans('إصلاح سياسات التكوين والتعليم المهني', 'Réforme des Politiques d\'EFTP', 'TVET Policy Reform') }}
-                    </h4>
-                    <p class="text-xs text-slate-600 font-medium leading-relaxed">
-                        {{ polyTrans('تحديث الأطر الوطنية، توحيد مؤهلات التكوين، وتطوير المناهج لتتوافق مع معايير الجودة القارية.', 'Modernisation des cadres nationaux, harmonisation des certifications et politiques inclusives pour la jeunesse.', 'Modernizing national frameworks, aligning qualifications, and implementing inclusive skills policies.') }}
+                    <h3 class="text-2xl sm:text-4xl font-black text-[#052D48] dark:text-white transition-colors duration-300 group-hover/mac-card:text-[#24BDC3]">
+                        {{ polyTrans('المحاور والأجندة التخصصية السبعة للمنتدى', 'Les 7 Axes Thématiques du Forum', 'The 7 Core Thematic Panels') }}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-bold max-w-xl mx-auto leading-relaxed">
+                        {{ polyTrans('محاور استراتيجية تناقش التحولات الكبرى وإصلاح المناهج وصناعة مهارات الغد.', 'Orientations stratégiques pour relever les défis des compétences et façonner l'avenir du travail en Afrique.', 'Strategic directions addressing key skills challenges and shaping the future of work in Africa.') }}
                     </p>
                 </div>
-
-                <!-- Track 2 -->
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md hover:shadow-xl hover:border-[#35A536] transition-all duration-300 space-y-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#35A536] flex items-center justify-center font-black group-hover:scale-110 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h6m-6 0V10m6 11V10m-6 0a2 2 0 012-2h2a2 2 0 012 2m-6 0V6a2 2 0 012-2h2a2 2 0 012 2v4"/></svg>
-                    </div>
-                    <h4 class="text-base font-black text-[#0B2A6F] group-hover:text-[#35A536] transition">
-                        2. {{ polyTrans('المهارات للتصنيع', 'Compétences pour l\'Industrialisation', 'Skills for Industrialization') }}
-                    </h4>
-                    <p class="text-xs text-slate-600 font-medium leading-relaxed">
-                        {{ polyTrans('ربط برامج التكوين بااحتياجات القطاع الصناعي والتصنيعي والتكنولوجي لبناء اقتصاد قوي.', 'Aligner la formation professionnelle sur les priorités industrielles continentales et le secteur manufacturier.', 'Aligning vocational training with continental manufacturing goals and industrial infrastructure development.') }}
-                    </p>
-                </div>
-
-                <!-- Track 3 -->
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md hover:shadow-xl hover:border-[#F5A800] transition-all duration-300 space-y-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-[#F5A800] flex items-center justify-center font-black group-hover:scale-110 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <h4 class="text-base font-black text-[#0B2A6F] group-hover:text-[#F5A800] transition">
-                        3. {{ polyTrans('تمويل تطوير المهارات', 'Financement du Développement des Compétences', 'Financing Skills Development') }}
-                    </h4>
-                    <p class="text-xs text-slate-600 font-medium leading-relaxed">
-                        {{ polyTrans('ابتكار نماذج تمويل مستدامة، الشراكة بين القطاعين العام والخاص، واستثمار الموارد لبناء الكفاءات.', 'Explorer des modèles de financement durables, partenariats public-privé et fonds d\'investissement.', 'Exploring sustainable financing models, public-private partnerships, and innovative skills funds.') }}
-                    </p>
-                </div>
-
-                <!-- Track 4 -->
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md hover:shadow-xl hover:border-purple-500 transition-all duration-300 space-y-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center font-black group-hover:scale-110 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    </div>
-                    <h4 class="text-base font-black text-[#0B2A6F] group-hover:text-purple-600 transition">
-                        4. {{ polyTrans('الذكاء الاصطناعي ومستقبل التكوين المهني', 'IA & l\'Avenir de l\'EFTP', 'Artificial Intelligence & Future of TVET') }}
-                    </h4>
-                    <p class="text-xs text-slate-600 font-medium leading-relaxed">
-                        {{ polyTrans('دمج الذكاء الاصطناعي، التحول الرقمي، والمؤهلات التكنولوجية الحديثة في التكوين والتعليم المهني.', 'Intégrer les technologies émergentes, la numérisation et l\'intelligence artificielle dans la formation.', 'Integrating artificial intelligence, digital learning tools, and future-proof tech in vocational curricula.') }}
-                    </p>
-                </div>
-
-                <!-- Track 5 -->
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md hover:shadow-xl hover:border-emerald-600 transition-all duration-300 space-y-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center font-black group-hover:scale-110 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 012 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 002.5-2.5V14m-3 7c9 0 9-9 9-9s-9 0-9 9z"/></svg>
-                    </div>
-                    <h4 class="text-base font-black text-[#0B2A6F] group-hover:text-teal-700 transition">
-                        5. {{ polyTrans('المهارات الخضراء والانتقال العادل', 'Compétences Vertes & Transition Juste', 'Green Skills & Just Transition') }}
-                    </h4>
-                    <p class="text-xs text-slate-600 font-medium leading-relaxed">
-                        {{ polyTrans('تأهيل اليد العاملة والشباب في مجالات الطاقة المتجددة، الاقتصاد الأخضر، والاستدامة البيئية.', 'Préparer la main-d\'œuvre aux énergies renouvelables, l\'économie circulaire et la durabilité.', 'Preparing the workforce for renewable energy, circular economies, and sustainable green transition.') }}
-                    </p>
-                </div>
-
-                <!-- Track 6 -->
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md hover:shadow-xl hover:border-sky-600 transition-all duration-300 space-y-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-black group-hover:scale-110 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                    </div>
-                    <h4 class="text-base font-black text-[#0B2A6F] group-hover:text-sky-700 transition">
-                        6. {{ polyTrans('التعاون القاري والحوكمة', 'Coopération Continentale & Gouvernance', 'Continental Cooperation & Governance') }}
-                    </h4>
-                    <p class="text-xs text-slate-600 font-medium leading-relaxed">
-                        {{ polyTrans('تعزيز الشراكات الدبلوماسية والقارية بين الدول الأعضاء والتأطير المؤسساتي المشترك.', 'Renforcer les alliances bilatérales et multilatérales et la gouvernance conjointe inter-états.', 'Strengthening bilateral and multilateral TVET partnerships across African Member States.') }}
-                    </p>
-                </div>
-
-                <!-- Track 7: Digital Skills & Inclusion -->
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md hover:shadow-xl hover:border-indigo-600 transition-all duration-300 space-y-4 group sm:col-span-2 lg:col-span-3 xl:col-span-1">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-black group-hover:scale-110 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                    </div>
-                    <h4 class="text-base font-black text-[#0B2A6F] group-hover:text-indigo-700 transition">
-                        7. {{ polyTrans('المهارات الرقمية والشمول الاجتماعي', 'Compétences Numériques & Inclusion', 'Digital Skills & Inclusion') }}
-                    </h4>
-                    <p class="text-xs text-slate-600 font-medium leading-relaxed">
-                        {{ polyTrans('تيسير الوصول للتربية الرقمية والتكنولوجية، ردم الفجوة الرقمية، وتمكين الشباب والمرأة في إفريقيا.', 'Démocratiser l\'accès aux compétences numériques, réduire la fracture numérique et autonomiser la jeunesse et les femmes.', 'Democratizing digital skills access, bridging the digital divide, and empowering youth and women.') }}
-                    </p>
-                </div>
-
             </div>
         </div>
 
@@ -819,14 +727,17 @@
 
         <!-- 5 Core Forum Objectives Grid -->
         <div class="space-y-6">
-            <div class="text-center max-w-3xl mx-auto space-y-2">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0B2A6F] border border-blue-200 text-xs font-black">
-                    <svg class="w-4 h-4 text-[#F5A800]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span>{{ polyTrans('الأهداف الاستراتيجية الـ 5 للمنتدى', 'Objectifs Stratégiques', 'Core Forum Objectives') }}</span>
+            <div class="relative bg-white/95 dark:bg-[#031420]/95 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-slate-200/90 dark:border-white/15 shadow-xl hover:shadow-2xl transition-all duration-500 ease-out group/mac-card hover:-translate-y-1.5 hover:scale-[1.01] hover:border-[#24BDC3]/50 text-center max-w-4xl mx-auto overflow-hidden cursor-pointer">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-sky-500/15 to-[#052D48]/10 opacity-0 group-hover/mac-card:opacity-100 transition-opacity duration-500 pointer-events-none blur-xl"></div>
+                <div class="relative z-10 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-[#052D48] dark:text-sky-300 border border-blue-200/80 dark:border-blue-800/40 text-xs font-black shadow-xs transform group-hover/mac-card:scale-105 transition-transform duration-300">
+                        <svg class="w-4 h-4 text-[#F5A800]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>{{ polyTrans('الأهداف الاستراتيجية الـ 5 للمنتدى', 'Objectifs Stratégiques', 'Core Forum Objectives') }}</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-4xl font-black text-[#052D48] dark:text-white transition-colors duration-300 group-hover/mac-card:text-[#24BDC3]">
+                        {{ polyTrans('الأهداف الـ 5 الرئيسية لمنتدى المهارات', 'Les 5 Objectifs Majeurs du Forum', 'The 5 Core Strategic Objectives') }}
+                    </h3>
                 </div>
-                <h3 class="text-2xl sm:text-4xl font-black text-[#0B2A6F]">
-                    {{ polyTrans('الأهداف الـ 5 الرئيسية لمنتدى المهارات', 'Les 5 Objectifs Majeurs du Forum', 'The 5 Core Strategic Objectives') }}
-                </h3>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -928,37 +839,25 @@
     <!-- 4. Featured Skills Showcase -->
     @if(filter_var(platform()->get('show_skills_section', 'true'), FILTER_VALIDATE_BOOLEAN))
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-slate-100/80 relative group/head cursor-default">
-            {{-- Dynamic Ambient Light Glow with Hover Shimmer --}}
-            <div class="absolute -top-12 start-0 w-64 h-24 bg-gradient-to-r from-blue-600/10 via-cyan-500/15 to-indigo-600/10 rounded-full blur-3xl pointer-events-none group-hover/head:scale-125 group-hover/head:from-blue-600/25 group-hover/head:to-cyan-400/25 transition-all duration-700"></div>
-
-            <div class="space-y-2 relative z-10">
-
-
-                {{-- Luxury Dynamic Title with Interactive Color Shift --}}
-                <h2 class="text-3xl sm:text-4xl font-black tracking-tight flex items-center gap-3">
-                    <span class="p-3 rounded-2xl bg-gradient-to-tr from-[#06205C] via-[#0066FF] to-[#00A3FF] text-white shadow-lg shadow-blue-500/20 transform group-hover/head:rotate-6 group-hover/head:scale-110 transition-all duration-300">
+        <div class="relative bg-white/95 dark:bg-[#031420]/95 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-slate-200/90 dark:border-white/15 shadow-xl hover:shadow-2xl transition-all duration-500 ease-out group/mac-card hover:-translate-y-1.5 hover:scale-[1.01] hover:border-[#24BDC3]/50 flex flex-col md:flex-row md:items-center justify-between gap-6 overflow-hidden cursor-pointer">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-cyan-500/15 to-emerald-600/10 opacity-0 group-hover/mac-card:opacity-100 transition-opacity duration-500 pointer-events-none blur-xl"></div>
+            
+            <div class="space-y-3 relative z-10">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight flex items-center gap-3">
+                    <span class="p-3 rounded-2xl bg-gradient-to-tr from-[#052D48] via-[#0066FF] to-[#24BDC3] text-white shadow-lg shadow-blue-500/20 transform group-hover/mac-card:rotate-6 group-hover/mac-card:scale-110 transition-all duration-300">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L5.6 15.12a2 2 0 01-1.187-2.19l.732-4.393A2 2 0 017.11 6.814l3.176.635a6 6 0 003.86-.517l.318-.158a6 6 0 013.86-.517l2.387.477a2 2 0 011.642 1.964v6.22a2 2 0 01-.927 1.69z"/></svg>
                     </span>
-                    <span class="bg-gradient-to-r from-[#06205C] via-[#0038A8] to-[#0066FF] group-hover/head:from-[#0066FF] group-hover/head:via-[#00A3FF] group-hover/head:to-[#06205C] bg-clip-text text-transparent transition-all duration-500">
+                    <span class="text-[#052D48] dark:text-white transition-colors duration-300 group-hover/mac-card:text-[#24BDC3]">
                         {{ polyTrans('تخصصات المنافسة ودليل المهن', 'Métiers de la Compétition & Guide Technique', 'Competition Skills & Trade Guide') }}
                     </span>
                 </h2>
 
-                <p class="text-xs sm:text-sm text-slate-500 font-bold max-w-2xl group-hover/head:text-slate-700 transition-colors">
-                    @if(app()->getLocale() === 'fr')
-                        Explorez les métiers de la compétition: Nous vous invitons à consulter le guide des métiers pour découvrir tous les détails et normes techniques de chaque compétence.
-                    @elseif(app()->getLocale() === 'en')
-                        Explore competition skills: We invite you to visit the skills directory to review full details and technical standards for each trade.
-                    @elseif(app()->getLocale() === 'pt')
-                        Explore as competências da competição: Convidamo-lo a consultar o guia de profissões para conhecer todos os detalhes e normas técnicas de cada profissão.
-                    @else
-                        استكشف تخصصات المنافسة: ندعوك لزيارة دليل المهن للاطلاع على كافة التفاصيل والمعايير التقنية الخاصة بكل مهارة.
-                    @endif
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-bold max-w-2xl leading-relaxed">
+                    {{ polyTrans('استكشف تخصصات المنافسة: ندعوك لزيارة دليل المهن للاطلاع على كافة التفاصيل والمعايير التقنية الخاصة بكل مهارة.', 'Explorez les métiers de la compétition: Nous vous invitons à consulter le guide des métiers pour découvrir tous les détails et normes techniques de chaque compétence.', 'Explore competition skills: We invite you to visit the skills directory to review full details and technical standards for each trade.', 'Explore as competências da competição: Convidamo-lo a consultar o guia de profissões para conhecer todos os detalhes e normas técnicas de cada profissão.') }}
                 </p>
             </div>
 
-            <a href="{{ route('skills') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#0B2A6F] to-[#35A536] hover:from-[#35A536] hover:to-[#0B2A6F] text-white text-xs font-black shadow-lg hover:scale-105 transition-all duration-300 group/btn self-start md:self-auto border border-white/20">
+            <a href="{{ route('skills') }}" class="relative z-10 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#052D48] to-[#24BDC3] hover:from-[#24BDC3] hover:to-[#052D48] text-white text-xs font-black shadow-lg hover:scale-105 transition-all duration-300 group/btn shrink-0 border border-white/20">
                 <span>{{ polyTrans('دليل المهن والتخصصات', 'Guide des Métiers', 'Skills & Trades Directory') }}</span>
                 <svg class="w-4 h-4 text-white group-hover/btn:translate-x-1.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
@@ -1025,24 +924,20 @@
 
     <!-- 5. Media & Event Highlights Grid -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-slate-100/80 relative group/head cursor-default">
-            {{-- Dynamic Ambient Light Glow with Hover Shimmer --}}
-            <div class="absolute -top-12 start-0 w-64 h-24 bg-gradient-to-r from-amber-500/10 via-orange-500/15 to-rose-500/10 rounded-full blur-3xl pointer-events-none group-hover/head:scale-125 group-hover/head:from-amber-500/25 group-hover/head:to-orange-400/25 transition-all duration-700"></div>
-
-            <div class="space-y-2 relative z-10">
-
-
-                {{-- Luxury Dynamic Title with Interactive Color Shift --}}
-                <h2 class="text-3xl sm:text-4xl font-black tracking-tight flex items-center gap-3">
-                    <span class="p-3 rounded-2xl bg-gradient-to-tr from-amber-600 via-orange-500 to-amber-400 text-white shadow-lg shadow-amber-500/20 transform group-hover/head:-rotate-6 group-hover/head:scale-110 transition-all duration-300">
+        <div class="relative bg-white/95 dark:bg-[#031420]/95 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-slate-200/90 dark:border-white/15 shadow-xl hover:shadow-2xl transition-all duration-500 ease-out group/mac-card hover:-translate-y-1.5 hover:scale-[1.01] hover:border-amber-500/50 flex flex-col md:flex-row md:items-center justify-between gap-6 overflow-hidden cursor-pointer">
+            <div class="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-orange-500/15 to-rose-500/10 opacity-0 group-hover/mac-card:opacity-100 transition-opacity duration-500 pointer-events-none blur-xl"></div>
+            
+            <div class="space-y-3 relative z-10">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight flex items-center gap-3">
+                    <span class="p-3 rounded-2xl bg-gradient-to-tr from-amber-600 via-orange-500 to-amber-400 text-white shadow-lg shadow-amber-500/20 transform group-hover/mac-card:-rotate-6 group-hover/mac-card:scale-110 transition-all duration-300">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
                     </span>
-                    <span class="bg-gradient-to-r from-[#06205C] via-amber-900 to-orange-600 group-hover/head:from-orange-600 group-hover/head:via-amber-500 group-hover/head:to-[#06205C] bg-clip-text text-transparent transition-all duration-500">
+                    <span class="text-[#052D48] dark:text-white transition-colors duration-300 group-hover/mac-card:text-amber-500">
                         {{ polyTrans('المركز الإعلامي والتغطيات', 'Centre Média & Presse', 'Media & Press Center') }}
                     </span>
                 </h2>
 
-                <p class="text-xs sm:text-sm text-slate-500 font-bold max-w-xl group-hover/head:text-slate-700 transition-colors">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-bold max-w-xl leading-relaxed">
                     {{ polyTrans('متابعة حية لجميع المستجدات، الفعاليات، المعارض والتغطيات المصورة للأولمبياد', 'Actualités, événements, galeries photos et médias', 'Latest news, events, photos and video coverage') }}
                 </p>
             </div>
