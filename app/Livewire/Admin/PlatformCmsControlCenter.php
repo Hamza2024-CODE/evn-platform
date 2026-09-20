@@ -252,11 +252,13 @@ class PlatformCmsControlCenter extends Component
         $this->validate(['photo_title_ar' => 'required', 'photo_image_url' => 'required']);
 
         Media::create([
-            'title_ar'  => $this->photo_title_ar,
-            'title_fr'  => $this->photo_title_fr ?: $this->photo_title_ar,
-            'category'  => $this->photo_category,
-            'file_path' => $this->photo_image_url,
-            'media_type'=> 'PHOTO',
+            'title'             => $this->photo_title_ar,
+            'description'       => $this->photo_title_fr ?: $this->photo_title_ar,
+            'storage_path'      => $this->photo_image_url,
+            'filename'          => basename($this->photo_image_url),
+            'original_filename' => basename($this->photo_image_url),
+            'mime_type'         => 'image/jpeg',
+            'status'            => 'APPROVED',
         ]);
 
         $this->photoModalOpen = false;
@@ -343,7 +345,7 @@ class PlatformCmsControlCenter extends Component
     {
         return view('livewire.admin.platform-cms-control-center', [
             'newsArticles' => NewsArticle::latest()->paginate(8),
-            'photos'       => Media::where('media_type', 'PHOTO')->latest()->paginate(12),
+            'photos'       => Media::latest()->paginate(12),
             'videos'       => Video::latest()->paginate(9),
             'partners'     => Partner::latest()->get(),
         ]);

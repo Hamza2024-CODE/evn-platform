@@ -331,7 +331,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                 @forelse($photos as $p)
                     <div class="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 aspect-square shadow-md">
-                        <img src="{{ $p->file_path }}" alt="Gallery Photo" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <img src="{{ $p->url ?? $p->storage_path ?? asset('placeholder-gallery.jpg') }}" alt="Gallery Photo" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-3 flex flex-col justify-between">
                             <div class="flex justify-end">
                                 <button wire:click="confirmDelete('photo', {{ $p->id }})" class="p-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-white cursor-pointer">
@@ -339,8 +339,8 @@
                                 </button>
                             </div>
 
-                            <button wire:click="openMediaModal('{{ $p->file_path }}', '{{ $p->title_ar }}', 'image')" class="text-right text-white space-y-1 cursor-pointer">
-                                <p class="text-xs font-black truncate">{{ $p->title_ar }}</p>
+                            <button wire:click="openMediaModal('{{ $p->url ?? $p->storage_path }}', '{{ addslashes($p->title ?? $p->title_ar ?? 'صورة المعرض') }}', 'image')" class="text-right text-white space-y-1 cursor-pointer">
+                                <p class="text-xs font-black truncate">{{ $p->title ?? $p->title_ar ?? "صورة المعرض" }}</p>
                                 <span class="text-[10px] text-[#24BDC3] font-bold block">{{ $t('تكبير ومعاينة الصورة', 'Agrandir', 'Zoom') }}</span>
                             </button>
                         </div>
