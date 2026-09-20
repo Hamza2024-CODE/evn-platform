@@ -11,7 +11,7 @@
         class="sticky top-0 z-50 transition-all duration-300 py-2 sm:py-3 px-2 sm:px-4 print:hidden">
 
     <!-- Unified Single Glassmorphism Navbar Outer Pill Container (100% Contained) -->
-    <div class="w-full max-w-[99%] xl:max-w-[1400px] 2xl:max-w-[1480px] mx-auto rounded-full bg-white/95 dark:bg-[#031424]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/15 shadow-2xl shadow-slate-900/10 px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-1 xl:gap-2 transition-all duration-300">
+    <div class="w-full max-w-[99%] xl:max-w-[1400px] 2xl:max-w-[1480px] mx-auto rounded-full bg-white/95 dark:bg-[#031424]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/15 shadow-2xl shadow-slate-900/10 px-2.5 sm:px-4 py-1 sm:py-2 flex items-center justify-between gap-1 xl:gap-2 transition-all duration-300">
 
         <!-- Logo & Official Branding Header Area (RTL Right) -->
         <div class="flex items-center gap-2 shrink-0">
@@ -22,7 +22,7 @@
                     <div class="h-8 sm:h-9 w-auto flex items-center justify-center p-0.5 bg-white dark:bg-white/10 rounded-lg border border-slate-100 dark:border-white/10 shadow-2xs shrink-0">
                         <img src="{{ asset('images/republic_logo.png') }}" 
                              alt="وزارة التكوين والتعليم المهنيين" 
-                             class="h-7 sm:h-8 w-auto object-contain"
+                             class="h-6 sm:h-8 max-w-[85px] sm:max-w-none w-auto object-contain"
                              onerror="this.onerror=null; this.src='{{ asset('ministry-logo-trimmed.png') }}';">
                     </div>
 
@@ -33,7 +33,7 @@
                     <div class="flex items-center gap-1.5 shrink-0">
                         <img src="{{ asset('images/au_logo.png') }}" 
                              alt="Africa Skills Policy Forum Logo" 
-                             class="h-7 sm:h-8 w-auto object-contain"
+                             class="h-6 sm:h-8 max-w-[85px] sm:max-w-none w-auto object-contain"
                              onerror="this.onerror=null; this.src='{{ asset('africa-logo-trimmed.png') }}';">
                         <div class="hidden 2xl:flex flex-col text-start whitespace-nowrap">
                             <span class="text-[10px] font-black text-[#052D48] dark:text-white leading-none tracking-tight">
