@@ -55,11 +55,7 @@
 
         <div class="max-w-7xl mx-auto relative z-30 space-y-8 text-center sm:text-start w-full my-auto py-6">
 
-            <!-- Official Forum Category Tag Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-black shadow-lg">
-                <span class="w-2 h-2 rounded-full bg-[#24BDC3] animate-pulse"></span>
-                <span>{{ polyTrans("الحدث السياسي القاري البارز 2026", "Sommet Politique de Haut Niveau 2026", "Continental High-Level Summit 2026") }}</span>
-            </div>
+
 
             <!-- Main Title & Subtitle Section (Preserving Forum Name & Slogan) -->
             <div class="space-y-4 max-w-4xl mx-auto sm:mx-0">

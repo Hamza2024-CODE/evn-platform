@@ -116,18 +116,9 @@
         </nav>
 
         <!-- Utility Controls & User Actions Area (Left Side in RTL, 100% Contained) -->
-        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
             
-            <!-- Utility Capsule Wrapper (Contact, Search, Dark Mode, Language) -->
-            <div class="flex items-center gap-1.5 sm:gap-2 bg-slate-100/90 dark:bg-white/10 p-1 px-3 sm:px-4 rounded-full border border-slate-200/80 dark:border-white/10 shrink-0">
-                
-                <!-- Contact Link inside Utility Capsule -->
-                <a href="{{ route('contact') }}" 
-                   class="hidden xl:inline-flex px-2 py-1 text-xs font-extrabold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] transition whitespace-nowrap">
-                    <span>{{ __('messages.contact') }}</span>
-                </a>
-
-                <!-- Global Search Button -->
+            <!-- Global Search Button -->
             <a href="{{ route('search') }}" 
                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 shadow-2xs" 
                title="البحث العالمي">
@@ -151,9 +142,8 @@
             </button>
 
             <!-- Multi-lingual Language Switcher Component (AR / FR / EN / PT) -->
-                <div class="shrink-0">
-                    <x-language-switcher />
-                </div>
+            <div class="shrink-0">
+                <x-language-switcher />
             </div>
 
             <!-- Authenticated Dashboard vs Guest Buttons -->
