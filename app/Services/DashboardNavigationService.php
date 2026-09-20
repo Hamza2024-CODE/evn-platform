@@ -42,10 +42,7 @@ class DashboardNavigationService
         if ($user->hasRole(RoleEnum::MEDIA_MANAGER->value)) {
             return [
                 ['key' => 'media_dash', 'label' => $this->t('مركز الصحافة والإعلام', 'Centre Presse & Média', 'Press & Media Center'), 'icon' => 'video-camera', 'route' => 'admin.media.dashboard'],
-                ['key' => 'news',       'label' => $this->t('الأخبار والتغطيات الصحفية', 'Actualités & Presse', 'News & Press Releases'), 'icon' => 'newspaper', 'route' => 'admin.cms.news'],
-                ['key' => 'gallery',    'label' => $this->t('معرض الصور والتغطية الميدانية', 'Galerie Photos', 'Photo Gallery'), 'icon' => 'photo', 'route' => 'admin.cms.gallery'],
-                ['key' => 'videos',     'label' => $this->t('مكتبة التغطية الفيديو', 'Vidéothèque Presse', 'Video Coverage'), 'icon' => 'video-camera', 'route' => 'admin.cms.videos'],
-                ['key' => 'appearance', 'label' => $this->t('الهوية البصرية والهيدر', 'Identité Visuelle', 'Visual Identity'), 'icon' => 'paint-brush', 'route' => 'admin.appearance'],
+                ['key' => 'cms_master', 'label' => $this->t('إعدادات ومحتوى المنظومة', 'Gestion CMS & Contenu', 'Master CMS & Platform Control'), 'icon' => 'adjustments-horizontal', 'route' => 'admin.cms.index'],
             ];
         }
 
