@@ -30,6 +30,12 @@ class AdminRegistrationIndex extends Component
     public array $selectedIds = [];
     public bool $selectAll = false;
 
+    // In-App Document Preview Modal
+    public bool   $previewDocModalOpen = false;
+    public string $previewDocUrl       = "";
+    public string $previewDocTitle     = "";
+    public string $previewDocType      = "image";
+
     // Detail Drawer
     public bool          $drawerOpen          = false;
     public bool          $viewModalOpen       = false;
@@ -312,6 +318,30 @@ class AdminRegistrationIndex extends Component
     }
 
     
+    
+    /* ─── In-App Document Preview ─── */
+    public function openDocPreview(string $url, string $title): void
+    {
+        $this->previewDocUrl   = $url;
+        $this->previewDocTitle = $title;
+
+        $cleanUrl = strtolower(strtok($url, "?"));
+        if (str_ends_with($cleanUrl, ".pdf")) {
+            $this->previewDocType = "pdf";
+        } else {
+            $this->previewDocType = "image";
+        }
+
+        $this->previewDocModalOpen = true;
+    }
+
+    public function closeDocPreview(): void
+    {
+        $this->previewDocModalOpen = false;
+        $this->previewDocUrl       = "";
+        $this->previewDocTitle     = "";
+    }
+
     public function setViewMode(string $mode): void
     {
         if (in_array($mode, ['table', 'grid'], true)) {

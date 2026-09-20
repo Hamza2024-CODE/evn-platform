@@ -409,9 +409,9 @@
                     {{-- Personal Photo Avatar --}}
                     <div class="relative group shrink-0">
                         <img src="{{ $photoUrl }}" alt="Photo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shadow-lg border-2 border-white dark:border-[#24BDC3]">
-                        <a href="{{ $photoUrl }}" target="_blank" class="absolute inset-0 bg-slate-950/40 rounded-2xl opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
+                        <button wire:click="openDocPreview('{{ $photoUrl }}', '{{ $t("الصورة الشخصية الرسمية", "Photo Officielle", "Official Photo") }}')" class="absolute inset-0 bg-slate-950/40 rounded-2xl opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold cursor-pointer">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                        </a>
+                        </button>
                     </div>
 
                     {{-- Main Info --}}
@@ -516,10 +516,10 @@
                             </div>
 
                             @if($passportUrl)
-                                <a href="{{ $passportUrl }}" target="_blank" download class="w-full py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/30 font-bold text-xs flex items-center justify-center gap-2 transition">
+                                <button wire:click="openDocPreview('{{ $passportUrl }}', '{{ $t("وثيقة جواز السفر", "Passeport", "Passport Document") }} - {{ $selectedReg->participant?->first_name_ar }}')" class="w-full py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/30 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                    <span>{{ $t('معاينة / تحميل جواز السفر', 'Voir le Passeport', 'View Passport') }}</span>
-                                </a>
+                                    <span>{{ $t('معاينة جواز السفر داخل التطبيق', 'Aperçu du Passeport', 'In-App Passport Preview') }}</span>
+                                </button>
                             @endif
                         </div>
 
@@ -549,10 +549,10 @@
                             </div>
 
                             @if($nationalIdUrl)
-                                <a href="{{ $nationalIdUrl }}" target="_blank" download class="w-full py-2 px-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-400/30 font-bold text-xs flex items-center justify-center gap-2 transition">
+                                <button wire:click="openDocPreview('{{ $nationalIdUrl }}', '{{ $t("بطاقة التعريف الوطنية", "Carte d'Identité", "National ID Card") }} - {{ $selectedReg->participant?->first_name_ar }}')" class="w-full py-2 px-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-400/30 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                    <span>{{ $t('معاينة / تحميل بطاقة التعريف', 'Voir la CNI', 'View ID Card') }}</span>
-                                </a>
+                                    <span>{{ $t('معاينة بطاقة التعريف داخل التطبيق', 'Aperçu de la CNI', 'In-App ID Card Preview') }}</span>
+                                </button>
                             @endif
                         </div>
 
@@ -567,10 +567,10 @@
                                     @php
                                         $docUrl = \App\Models\Registration::resolveFileUrl($doc->file_path);
                                     @endphp
-                                    <a href="{{ $docUrl }}" target="_blank" download class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-200 dark:border-slate-700 transition">
+                                    <button wire:click="openDocPreview('{{ $docUrl }}', '{{ $doc->original_name ?: $doc->document_type }}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
                                         <svg class="w-4 h-4 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                                         <span>{{ $doc->original_name ?: $doc->document_type }}</span>
-                                    </a>
+                                    </button>
                                 @endforeach
                             </div>
                         </div>
@@ -596,6 +596,53 @@
                             </button>
                         @endif
                     </div>
+                </div>
+
+            </div>
+        </div>
+    @endif
+
+
+
+    {{-- ══════════════════════════════════════
+         MODAL — IN-APP DOCUMENT LIGHTBOX VIEWER
+    ══════════════════════════════════════ --}}
+    @if($previewDocModalOpen && $previewDocUrl)
+        <div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-lg">
+            <div class="bg-white dark:bg-[#031424] text-[#052D48] dark:text-white rounded-3xl max-w-4xl w-full p-6 space-y-4 shadow-2xl border border-white/30 dark:border-[#24BDC3]/30 relative overflow-hidden flex flex-col max-h-[90vh]">
+                
+                {{-- Header --}}
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-3 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-[#052D48] text-[#24BDC3] flex items-center justify-center font-black">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-black text-[#052D48] dark:text-white">
+                                {{ $previewDocTitle ?: $t('معاينة الوثيقة والمستند', 'Aperçu du Document', 'Document Preview') }}
+                            </h3>
+                            <p class="text-[11px] font-mono text-[#24BDC3] font-bold">{{ $t('معاينة تفاعلية داخل المنظومة بدون خروج', 'Aperçu interactif dans l'application', 'Interactive In-App Preview') }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <a href="{{ $previewDocUrl }}" download target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span>{{ $t('تحميل الوثيقة', 'Télécharger', 'Download') }}</span>
+                        </a>
+                        <button wire:click="closeDocPreview" class="text-slate-400 hover:text-rose-500 transition font-black text-xl cursor-pointer p-1">✕</button>
+                    </div>
+                </div>
+
+                {{-- Content Body --}}
+                <div class="flex-1 overflow-auto rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center min-h-[400px]">
+                    @if($previewDocType === 'pdf')
+                        <iframe src="{{ $previewDocUrl }}" class="w-full h-[65vh] rounded-xl border-0 bg-white"></iframe>
+                    @else
+                        <div class="max-h-[65vh] overflow-auto p-2 flex items-center justify-center w-full">
+                            <img src="{{ $previewDocUrl }}" alt="Document" class="max-h-[60vh] max-w-full rounded-xl object-contain shadow-2xl border border-white/20">
+                        </div>
+                    @endif
                 </div>
 
             </div>
