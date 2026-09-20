@@ -8,19 +8,18 @@
                 });
             }
         }" 
-        class="sticky top-0 z-40 transition-all duration-300 py-2 sm:py-3 px-2 sm:px-4 lg:px-6 print:hidden">
+        class="sticky top-0 z-50 transition-all duration-300 py-2 sm:py-3 px-2 sm:px-4 print:hidden">
 
-    <!-- Floating Glassmorphism Navbar Outer Pill Container (100% Contained & Aligned) -->
-    <div class="max-w-7xl mx-auto rounded-full bg-white/95 dark:bg-[#031424]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/15 shadow-xl shadow-slate-900/10 px-3 sm:px-4 lg:px-5 py-2 flex items-center justify-between gap-1.5 sm:gap-3 transition-all duration-300"
-         :class="scrolled ? 'shadow-2xl bg-white/98 dark:bg-[#031424]/98 py-1.5 border-slate-300/80 dark:border-white/20' : ''">
+    <!-- Unified Single Glassmorphism Navbar Outer Pill Container (100% Contained) -->
+    <div class="w-full max-w-[98%] xl:max-w-7xl mx-auto rounded-full bg-white/95 dark:bg-[#031424]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/15 shadow-2xl shadow-slate-900/10 px-3 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-2 transition-all duration-300">
 
         <!-- Logo & Official Branding Header Area (RTL Right) -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-            <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 group focus:outline-none">
+        <div class="flex items-center gap-2 shrink-0">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 group focus:outline-none">
                 <!-- Dual Brand Logos Container -->
-                <div class="flex items-center gap-2 sm:gap-2.5">
+                <div class="flex items-center gap-1.5 sm:gap-2">
                     <!-- Algeria Ministry Logo Coat of Arms -->
-                    <div class="h-8 sm:h-10 w-auto flex items-center justify-center p-0.5 bg-white dark:bg-white/10 rounded-xl border border-slate-100 dark:border-white/10 shadow-xs shrink-0">
+                    <div class="h-8 sm:h-9 w-auto flex items-center justify-center p-0.5 bg-white dark:bg-white/10 rounded-lg border border-slate-100 dark:border-white/10 shadow-2xs shrink-0">
                         <img src="{{ asset('images/republic_logo.png') }}" 
                              alt="وزارة التكوين والتعليم المهنيين" 
                              class="h-7 sm:h-8 w-auto object-contain"
@@ -28,16 +27,16 @@
                     </div>
 
                     <!-- Divider Line -->
-                    <div class="h-5 w-px bg-slate-200 dark:bg-white/20 hidden sm:block shrink-0"></div>
+                    <div class="h-4 sm:h-5 w-px bg-slate-200 dark:bg-white/20 hidden sm:block shrink-0"></div>
 
                     <!-- African Union / WorldSkills Africa Forum Emblem -->
                     <div class="flex items-center gap-1.5 shrink-0">
                         <img src="{{ asset('images/au_logo.png') }}" 
                              alt="Africa Skills Policy Forum Logo" 
-                             class="h-7 sm:h-9 w-auto object-contain"
+                             class="h-7 sm:h-8 w-auto object-contain"
                              onerror="this.onerror=null; this.src='{{ asset('africa-logo-trimmed.png') }}';">
                         <div class="hidden 2xl:flex flex-col text-start whitespace-nowrap">
-                            <span class="text-[11px] font-black text-[#052D48] dark:text-white leading-none tracking-tight">
+                            <span class="text-[10px] font-black text-[#052D48] dark:text-white leading-none tracking-tight">
                                 {{ polyTrans("منتدى السياسات 2026", "Forum des Politiques", "Policy Forum 2026") }}
                             </span>
                             <span class="text-[9px] font-bold text-[#24BDC3] leading-tight">
@@ -49,28 +48,28 @@
             </a>
         </div>
 
-        <!-- Desktop Navigation Links (Center) -->
-        <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs shrink">
+        <!-- Desktop Navigation Links (Center - Matching Image 1 Layout) -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5 text-xs shrink">
             <!-- Active Home Link styled as a solid rounded dark pill -->
             <a href="{{ route('home') }}" 
-               class="px-3 py-1.5 rounded-full text-xs transition-all duration-200 whitespace-nowrap {{ request()->routeIs('home') ? 'bg-[#052D48] text-white dark:bg-[#24BDC3] dark:text-[#02101b] font-black shadow-xs' : 'text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 font-bold' }}">
+               class="px-3 py-1 rounded-full text-xs transition-all duration-200 whitespace-nowrap {{ request()->routeIs('home') ? 'bg-[#052D48] text-white dark:bg-[#24BDC3] dark:text-[#02101b] font-black shadow-xs' : 'text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 font-bold' }}">
                 <span>{{ __('messages.home') }}</span>
             </a>
 
             <a href="{{ route('guide') }}" 
-               class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('guide') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
+               class="px-2.5 py-1 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('guide') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
                 <span>{{ polyTrans("عن المنتدى", "À propos", "About") }}</span>
             </a>
 
             <a href="{{ route('skills') }}" 
-               class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('skills') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
+               class="px-2.5 py-1 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('skills') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
                 <span>{{ polyTrans("التخصصات والمهن", "Métiers", "Skills") }}</span>
             </a>
 
             <!-- Media & Broadcast Dropdown Menu -->
             <div class="relative shrink-0" x-data="{ open: false }">
                 <button @click="open = !open" @click.outside="open = false" 
-                        class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap cursor-pointer">
+                        class="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap cursor-pointer">
                     <span>{{ polyTrans("الإعلام والمحتوى", "Médias & Contenu", "Media & Content") }}</span>
                     <svg class="w-3 h-3 text-slate-400 dark:text-slate-400 transition-transform duration-200" :class="open ? 'rotate-180 text-[#24BDC3]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -86,49 +85,51 @@
                      x-transition:leave-end="opacity-0 scale-95 -translate-y-2"
                      class="absolute top-full right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#052D48] shadow-2xl border border-slate-100 dark:border-[#24BDC3]/30 py-2 z-50 text-start"
                      x-cloak>
-                    <a href="{{ route('news') }}" class="block px-4 py-2.5 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] transition">
+                    <a href="{{ route('news') }}" class="block px-4 py-2 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] transition">
                         {{ __('messages.news') }}
                     </a>
-                    <a href="{{ route('events') }}" class="block px-4 py-2.5 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] transition">
+                    <a href="{{ route('events') }}" class="block px-4 py-2 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] transition">
                         {{ polyTrans("اللقاءات والجلسات والندوات", "Sessions & Conférences", "Sessions & Encounters") }}
                     </a>
-                    <a href="{{ route('gallery') }}" class="block px-4 py-2.5 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] transition">
+                    <a href="{{ route('gallery') }}" class="block px-4 py-2 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] transition">
                         {{ polyTrans("معرض الصور والتغطيات", "Galerie Photos", "Photo Gallery") }}
                     </a>
-                    <a href="{{ route('videos') }}" class="block px-4 py-2.5 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] transition">
+                    <a href="{{ route('videos') }}" class="block px-4 py-2 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] transition">
                         {{ polyTrans("مركز الفيديو والتسجيلات", "Vidéos & Replays", "Videos & Highlights") }}
                     </a>
-                    <a href="{{ route('live-tv') }}" target="_blank" class="block px-4 py-2.5 text-xs font-black text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border-t border-slate-100 dark:border-[#094064] mt-1 pt-2 flex items-center justify-between">
+                    <a href="{{ route('live-tv') }}" target="_blank" class="block px-4 py-2 text-xs font-black text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border-t border-slate-100 dark:border-[#094064] mt-1 pt-2 flex items-center justify-between">
                         <span>{{ polyTrans("شاشة البث المباشر (Live TV)", "Direct TV (Écrans)", "Live TV Broadcast") }}</span>
                         <span class="w-2 h-2 rounded-full bg-rose-600 animate-ping"></span>
                     </a>
                 </div>
             </div>
 
-            @if(platform()->get('show_partners_section', true))
-                <a href="{{ route('partners') }}" 
-                   class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('partners') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
-                    <span>{{ __('messages.partners') }}</span>
-                </a>
-            @endif
-
             <a href="{{ route('faq') }}" 
-               class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('faq') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
+               class="px-2.5 py-1 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('faq') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
                 <span>{{ __('messages.faq') }}</span>
             </a>
 
             <a href="{{ route('contact') }}" 
-               class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('contact') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
+               class="px-2.5 py-1 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('contact') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
                 <span>{{ __('messages.contact') }}</span>
             </a>
         </nav>
 
-        <!-- Utility Controls & User Actions Area (Left Side in RTL, Fully Contained) -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Utility Controls & User Actions Area (Left Side in RTL, 100% Contained) -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             
-            <!-- Global Search Button -->
+            <!-- Utility Capsule Wrapper (Contact, Search, Dark Mode, Language) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 bg-slate-100/90 dark:bg-white/10 p-1 px-3 sm:px-4 rounded-full border border-slate-200/80 dark:border-white/10 shrink-0">
+                
+                <!-- Contact Link inside Utility Capsule -->
+                <a href="{{ route('contact') }}" 
+                   class="hidden xl:inline-flex px-2 py-1 text-xs font-extrabold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] transition whitespace-nowrap">
+                    <span>{{ __('messages.contact') }}</span>
+                </a>
+
+                <!-- Global Search Button -->
             <a href="{{ route('search') }}" 
-               class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 shadow-xs" 
+               class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 shadow-2xs" 
                title="البحث العالمي">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -138,7 +139,7 @@
             <!-- Dark / Light Theme Mode Toggle Switch Button -->
             <button @click="$store.theme.toggle()" 
                     type="button" 
-                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 shadow-xs cursor-pointer"
+                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 shadow-2xs cursor-pointer"
                     :title="$store.theme.isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
                     aria-label="Toggle Theme Mode">
                 <svg x-show="$store.theme.isDark" class="w-3.5 h-3.5 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -150,8 +151,9 @@
             </button>
 
             <!-- Multi-lingual Language Switcher Component (AR / FR / EN / PT) -->
-            <div class="shrink-0">
-                <x-language-switcher />
+                <div class="shrink-0">
+                    <x-language-switcher />
+                </div>
             </div>
 
             <!-- Authenticated Dashboard vs Guest Buttons -->
@@ -167,7 +169,7 @@
                     };
                 @endphp
                 @if($dashboardRoute !== route('home'))
-                    <a href="{{ $dashboardRoute }}" class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 font-extrabold text-xs transition whitespace-nowrap shadow-xs">
+                    <a href="{{ $dashboardRoute }}" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 font-extrabold text-xs transition whitespace-nowrap shadow-2xs">
                         {{ __('messages.dashboard') }}
                     </a>
                 @endif
@@ -175,7 +177,7 @@
                 <!-- Login Pill Button -->
                 <a href="{{ route('login') }}" 
                    data-navigate-ignore 
-                   class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-slate-300 dark:border-white/20 bg-white dark:bg-[#052D48] hover:bg-slate-50 dark:hover:bg-[#083b5e] text-[#052D48] dark:text-white font-black text-xs transition whitespace-nowrap shadow-xs">
+                   class="hidden sm:inline-flex items-center gap-1 px-3 py-1 sm:py-1.5 rounded-full border border-slate-300 dark:border-white/20 bg-white dark:bg-[#052D48] hover:bg-slate-50 dark:hover:bg-[#083b5e] text-[#052D48] dark:text-white font-black text-xs transition whitespace-nowrap shadow-2xs">
                     <svg class="w-3.5 h-3.5 text-[#052D48] dark:text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                     </svg>
@@ -187,7 +189,7 @@
                     <button @click="regOpen = !regOpen" 
                             @click.outside="regOpen = false" 
                             type="button" 
-                            class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#24BDC3] hover:bg-[#1fa3a8] text-white font-black text-xs shadow-md shadow-[#24BDC3]/20 transition-all flex items-center gap-1 whitespace-nowrap cursor-pointer">
+                            class="px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#24BDC3] hover:bg-[#1fa3a8] text-white font-black text-xs shadow-md shadow-[#24BDC3]/20 transition-all flex items-center gap-1 whitespace-nowrap cursor-pointer">
                         <span>{{ polyTrans("التسجيل والاعتماد الرسمي", "Inscription & Accréditation", "Registration & Accreditation") }}</span>
                         <svg class="w-3 h-3 text-white/80 transition-transform duration-200" :class="regOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -226,7 +228,7 @@
             <!-- Mobile Drawer Menu Trigger Button -->
             <button @click="mobileMenuOpen = !mobileMenuOpen" 
                     type="button" 
-                    class="lg:hidden w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-[#052D48] dark:text-white hover:bg-slate-200 transition shrink-0 cursor-pointer"
+                    class="lg:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-[#052D48] dark:text-white hover:bg-slate-200 transition shrink-0 cursor-pointer"
                     aria-label="Open Navigation Menu">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
