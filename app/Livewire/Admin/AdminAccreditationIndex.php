@@ -53,6 +53,12 @@ class AdminAccreditationIndex extends Component
         $this->formOpen   = true;
     }
 
+    public function resetFilters(): void
+    {
+        $this->reset(['search', 'filterRole', 'filterCountry', 'selectedUsers', 'selectAll']);
+        $this->resetPage();
+    }
+
     public function issue(): void
     {
         $this->validate();
@@ -76,7 +82,7 @@ class AdminAccreditationIndex extends Component
     public function blockBadge(int $id): void
     {
         Badge::findOrFail($id)->update(['status' => 'BLOCKED']);
-        session()->flash('success', 'تم تعطيل البطاقة.');
+        session()->flash('success', 'تم تعطيل البطاقة بنجاح.');
     }
 
     private function getFilteredUsersQuery()
@@ -98,8 +104,8 @@ class AdminAccreditationIndex extends Component
                     ->orWhereHas('participant', fn($p) =>
                         $p->where('first_name_ar', 'like', $s)
                           ->orWhere('last_name_ar', 'like', $s)
-                          ->orWhere('first_name_latin', 'like', $s)
-                          ->orWhere('last_name_latin', 'like', $s)
+                          ->orWhere('first_name_fr', 'like', $s)
+                          ->orWhere('last_name_fr', 'like', $s)
                           ->orWhereHas('registrations', fn($r) => $r->where('registration_number', 'like', $s))
                     )
                     ->orWhereHas('country', fn($c) => $c->where('name_ar', 'like', $s)->orWhere('name_en', 'like', $s));
@@ -132,13 +138,14 @@ class AdminAccreditationIndex extends Component
         $users = $this->getFilteredUsersQuery()->orderByDesc('created_at')->paginate(12);
 
         return view('livewire.admin.accreditations.index', [
-            'users'        => $users,
-            'allUsers'     => User::orderBy('name')->get(),
-            'countries'    => Country::orderBy('name_ar')->get(),
-            'badges'       => Badge::with('user')->orderByDesc('created_at')->take(10)->get(),
-            'zones'        => AccreditationZone::all(),
-            'totalBadges'  => User::where('is_active', true)->count(),
-            'activeBadges' => User::where('is_active', true)->count(),
+            'users'          => $users,
+            'allUsers'       => User::orderBy('name')->get(),
+            'countries'      => Country::orderBy('name_ar')->get(),
+            'badges'         => Badge::with('user')->orderByDesc('created_at')->take(10)->get(),
+            'zones'          => AccreditationZone::all(),
+            'totalBadges'    => User::where('is_active', true)->count(),
+            'activeBadges'   => Badge::where('status', 'ACTIVE')->count(),
+            'totalCountries' => Country::count(),
         ]);
     }
 }
