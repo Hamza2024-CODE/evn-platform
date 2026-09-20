@@ -391,7 +391,7 @@
                         </div>
                         <div>
                             <h3 class="text-base font-black text-[#052D48] dark:text-white">
-                                {{ $t('ملف الاعتماد والمعلومات التفصيلية الكاملة', 'Dossier d'Accréditation Complète', 'Complete Accreditation Dossier') }}
+                                {{ $t('ملف الاعتماد والمعلومات التفصيلية الكاملة', "Dossier d'Accréditation Complète", 'Complete Accreditation Dossier') }}
                             </h3>
                             <div class="flex items-center gap-2 mt-0.5">
                                 <span class="text-xs font-mono font-bold text-[#24BDC3]">REG-{{ $selectedReg->id }}</span>
@@ -485,7 +485,7 @@
                 <div class="space-y-3 border-t border-slate-100 dark:border-white/10 pt-4">
                     <h4 class="text-xs font-black text-[#052D48] dark:text-white flex items-center gap-2">
                         <svg class="w-4 h-4 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 012-2h2a2 2 0 012 2v1m-6 0h6"/></svg>
-                        <span>{{ $t('وثائق الهوية الرسمية (جواز السفر وبطاقة التعريف)', 'Documents d'Identité Officiels', 'Official Identity Documents') }}</span>
+                        <span>{{ $t('وثائق الهوية الرسمية (جواز السفر وبطاقة التعريف)', "Documents d'Identité Officiels", 'Official Identity Documents') }}</span>
                     </h4>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -528,7 +528,7 @@
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-black text-[#052D48] dark:text-white flex items-center gap-1.5">
                                     <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 012-2h2a2 2 0 012 2v1m-6 0h6"/></svg>
-                                    <span>{{ $t('بطاقة التعريف الوطنية (National ID)', 'Carte d'Identité', 'National ID Card') }}</span>
+                                    <span>{{ $t('بطاقة التعريف الوطنية (National ID)', "Carte d'Identité", 'National ID Card') }}</span>
                                 </span>
                                 @if($nationalIdUrl)
                                     <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">{{ $t('مرفق', 'Attaché', 'Attached') }}</span>
