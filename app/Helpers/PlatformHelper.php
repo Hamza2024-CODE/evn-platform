@@ -81,3 +81,14 @@ if (! function_exists('polyTrans')) {
         return (string) ($ar ?? '');
     }
 }
+
+
+if (! function_exists('mb_split')) {
+    /**
+     * Fallback polyfill for mb_split when php-mbstring extension is not loaded in PHP CLI.
+     */
+    function mb_split(string $pattern, string $string, int $limit = -1): array|false
+    {
+        return preg_split('/' . $pattern . '/u', $string, $limit);
+    }
+}
