@@ -8,39 +8,39 @@
                 });
             }
         }" 
-        class="sticky top-0 z-40 transition-all duration-300 py-2 sm:py-3 px-3 sm:px-6 print:hidden">
+        class="sticky top-0 z-40 transition-all duration-300 py-2 sm:py-3 px-2 sm:px-4 lg:px-6 print:hidden">
 
-    <!-- Floating Glassmorphism Navbar Outer Pill Container -->
-    <div class="max-w-7xl mx-auto rounded-full bg-white/90 dark:bg-[#031424]/90 backdrop-blur-xl border border-slate-200/80 dark:border-white/15 shadow-xl shadow-slate-900/10 px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300"
-         :class="scrolled ? 'shadow-2xl bg-white/98 dark:bg-[#031424]/98 py-2 border-slate-300/80 dark:border-white/20' : ''">
+    <!-- Floating Glassmorphism Navbar Outer Pill Container (100% Contained & Aligned) -->
+    <div class="max-w-7xl mx-auto rounded-full bg-white/95 dark:bg-[#031424]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/15 shadow-xl shadow-slate-900/10 px-3 sm:px-4 lg:px-5 py-2 flex items-center justify-between gap-1.5 sm:gap-3 transition-all duration-300"
+         :class="scrolled ? 'shadow-2xl bg-white/98 dark:bg-[#031424]/98 py-1.5 border-slate-300/80 dark:border-white/20' : ''">
 
         <!-- Logo & Official Branding Header Area (RTL Right) -->
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
             <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 group focus:outline-none">
-                <!-- Dual Brand Logos Container matching WorldSkills & Algeria Ministry Artwork -->
-                <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Dual Brand Logos Container -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
                     <!-- Algeria Ministry Logo Coat of Arms -->
-                    <div class="h-9 sm:h-11 w-auto flex items-center justify-center p-0.5 bg-white dark:bg-white/10 rounded-xl border border-slate-100 dark:border-white/10 shadow-xs">
+                    <div class="h-8 sm:h-10 w-auto flex items-center justify-center p-0.5 bg-white dark:bg-white/10 rounded-xl border border-slate-100 dark:border-white/10 shadow-xs shrink-0">
                         <img src="{{ asset('images/republic_logo.png') }}" 
-                             alt="الجمهورية الجزائرية الديمقراطية الشعبية - وزارة التكوين والتعليم المهنيين" 
-                             class="h-8 sm:h-9 w-auto object-contain"
+                             alt="وزارة التكوين والتعليم المهنيين" 
+                             class="h-7 sm:h-8 w-auto object-contain"
                              onerror="this.onerror=null; this.src='{{ asset('ministry-logo-trimmed.png') }}';">
                     </div>
 
                     <!-- Divider Line -->
-                    <div class="h-6 w-px bg-slate-200 dark:bg-white/20 hidden sm:block"></div>
+                    <div class="h-5 w-px bg-slate-200 dark:bg-white/20 hidden sm:block shrink-0"></div>
 
                     <!-- African Union / WorldSkills Africa Forum Emblem -->
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1.5 shrink-0">
                         <img src="{{ asset('images/au_logo.png') }}" 
-                             alt="African Union / Africa Skills Policy Forum Logo" 
-                             class="h-8 sm:h-10 w-auto object-contain"
+                             alt="Africa Skills Policy Forum Logo" 
+                             class="h-7 sm:h-9 w-auto object-contain"
                              onerror="this.onerror=null; this.src='{{ asset('africa-logo-trimmed.png') }}';">
-                        <div class="hidden lg:flex flex-col text-start whitespace-nowrap">
-                            <span class="text-xs font-black text-[#052D48] dark:text-white leading-none tracking-tight">
+                        <div class="hidden 2xl:flex flex-col text-start whitespace-nowrap">
+                            <span class="text-[11px] font-black text-[#052D48] dark:text-white leading-none tracking-tight">
                                 {{ polyTrans("منتدى السياسات 2026", "Forum des Politiques", "Policy Forum 2026") }}
                             </span>
-                            <span class="text-[10px] font-bold text-[#24BDC3] leading-tight">
+                            <span class="text-[9px] font-bold text-[#24BDC3] leading-tight">
                                 Africa Skills Forum
                             </span>
                         </div>
@@ -50,29 +50,29 @@
         </div>
 
         <!-- Desktop Navigation Links (Center) -->
-        <nav class="hidden xl:flex items-center gap-1.5 2xl:gap-3 shrink">
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs shrink">
             <!-- Active Home Link styled as a solid rounded dark pill -->
             <a href="{{ route('home') }}" 
-               class="px-4 py-1.5 rounded-full text-xs transition-all duration-200 whitespace-nowrap {{ request()->routeIs('home') ? 'bg-[#052D48] text-white dark:bg-[#24BDC3] dark:text-[#02101b] font-black shadow-xs' : 'text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 font-bold' }}">
+               class="px-3 py-1.5 rounded-full text-xs transition-all duration-200 whitespace-nowrap {{ request()->routeIs('home') ? 'bg-[#052D48] text-white dark:bg-[#24BDC3] dark:text-[#02101b] font-black shadow-xs' : 'text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 font-bold' }}">
                 <span>{{ __('messages.home') }}</span>
             </a>
 
             <a href="{{ route('guide') }}" 
-               class="px-3 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('guide') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
+               class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('guide') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
                 <span>{{ polyTrans("عن المنتدى", "À propos", "About") }}</span>
             </a>
 
             <a href="{{ route('skills') }}" 
-               class="px-3 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('skills') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
-                <span>{{ polyTrans("التخصصات والمهن", "Métiers & Compétences", "Skills & Trades") }}</span>
+               class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('skills') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
+                <span>{{ polyTrans("التخصصات والمهن", "Métiers", "Skills") }}</span>
             </a>
 
             <!-- Media & Broadcast Dropdown Menu -->
             <div class="relative shrink-0" x-data="{ open: false }">
                 <button @click="open = !open" @click.outside="open = false" 
-                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap cursor-pointer">
+                        class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap cursor-pointer">
                     <span>{{ polyTrans("الإعلام والمحتوى", "Médias & Contenu", "Media & Content") }}</span>
-                    <svg class="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 transition-transform duration-200" :class="open ? 'rotate-180 text-[#24BDC3]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-3 h-3 text-slate-400 dark:text-slate-400 transition-transform duration-200" :class="open ? 'rotate-180 text-[#24BDC3]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                     </svg>
                 </button>
@@ -107,30 +107,30 @@
 
             @if(platform()->get('show_partners_section', true))
                 <a href="{{ route('partners') }}" 
-                   class="px-3 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('partners') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
+                   class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('partners') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
                     <span>{{ __('messages.partners') }}</span>
                 </a>
             @endif
 
             <a href="{{ route('faq') }}" 
-               class="px-3 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('faq') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
+               class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('faq') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
                 <span>{{ __('messages.faq') }}</span>
             </a>
 
             <a href="{{ route('contact') }}" 
-               class="px-3 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('contact') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
+               class="px-2.5 py-1.5 rounded-full text-xs font-bold text-[#052D48] dark:text-slate-200 hover:text-[#24BDC3] dark:hover:text-[#24BDC3] hover:bg-slate-100 dark:hover:bg-white/10 transition whitespace-nowrap {{ request()->routeIs('contact') ? 'bg-slate-100 dark:bg-white/10 text-[#24BDC3]' : '' }}">
                 <span>{{ __('messages.contact') }}</span>
             </a>
         </nav>
 
-        <!-- Utility Controls & User Actions Area (Left Side in RTL) -->
+        <!-- Utility Controls & User Actions Area (Left Side in RTL, Fully Contained) -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             
             <!-- Global Search Button -->
             <a href="{{ route('search') }}" 
-               class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 shadow-xs" 
+               class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 shadow-xs" 
                title="البحث العالمي">
-                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
             </a>
@@ -138,13 +138,13 @@
             <!-- Dark / Light Theme Mode Toggle Switch Button -->
             <button @click="$store.theme.toggle()" 
                     type="button" 
-                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 shadow-xs cursor-pointer"
+                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 shadow-xs cursor-pointer"
                     :title="$store.theme.isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
                     aria-label="Toggle Theme Mode">
-                <svg x-show="$store.theme.isDark" class="w-4 h-4 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg x-show="$store.theme.isDark" class="w-3.5 h-3.5 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
                 </svg>
-                <svg x-show="!$store.theme.isDark" class="w-4 h-4 text-[#052D48]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg x-show="!$store.theme.isDark" class="w-3.5 h-3.5 text-[#052D48]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
                 </svg>
             </button>
@@ -167,29 +167,29 @@
                     };
                 @endphp
                 @if($dashboardRoute !== route('home'))
-                    <a href="{{ $dashboardRoute }}" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 font-extrabold text-xs transition whitespace-nowrap shadow-xs">
+                    <a href="{{ $dashboardRoute }}" class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 font-extrabold text-xs transition whitespace-nowrap shadow-xs">
                         {{ __('messages.dashboard') }}
                     </a>
                 @endif
             @else
-                <!-- Login Pill Button matching WorldSkills artwork -->
+                <!-- Login Pill Button -->
                 <a href="{{ route('login') }}" 
                    data-navigate-ignore 
-                   class="hidden md:inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-slate-300 dark:border-white/20 bg-white dark:bg-[#052D48] hover:bg-slate-50 dark:hover:bg-[#083b5e] text-[#052D48] dark:text-white font-extrabold text-xs transition whitespace-nowrap shadow-xs">
+                   class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-slate-300 dark:border-white/20 bg-white dark:bg-[#052D48] hover:bg-slate-50 dark:hover:bg-[#083b5e] text-[#052D48] dark:text-white font-black text-xs transition whitespace-nowrap shadow-xs">
                     <svg class="w-3.5 h-3.5 text-[#052D48] dark:text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                     </svg>
                     <span>{{ __('messages.login') }}</span>
                 </a>
 
-                <!-- Official Registration Dropdown Button matching WorldSkills Teal Pill artwork -->
-                <div class="relative shrink-0 hidden md:block" x-data="{ regOpen: false }">
+                <!-- Official Registration Dropdown Button -->
+                <div class="relative shrink-0 hidden sm:block" x-data="{ regOpen: false }">
                     <button @click="regOpen = !regOpen" 
                             @click.outside="regOpen = false" 
                             type="button" 
-                            class="px-4 sm:px-5 py-2 sm:py-2 rounded-full bg-[#24BDC3] hover:bg-[#1fa3a8] text-white font-black text-xs shadow-md shadow-[#24BDC3]/20 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                            class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#24BDC3] hover:bg-[#1fa3a8] text-white font-black text-xs shadow-md shadow-[#24BDC3]/20 transition-all flex items-center gap-1 whitespace-nowrap cursor-pointer">
                         <span>{{ polyTrans("التسجيل والاعتماد الرسمي", "Inscription & Accréditation", "Registration & Accreditation") }}</span>
-                        <svg class="w-3.5 h-3.5 text-white/80 transition-transform duration-200" :class="regOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-3 h-3 text-white/80 transition-transform duration-200" :class="regOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
@@ -201,28 +201,22 @@
                          x-transition:leave="transition ease-in duration-150"
                          x-transition:leave-start="opacity-100 scale-100 translate-y-0"
                          x-transition:leave-end="opacity-0 scale-95 -translate-y-2"
-                         class="absolute top-full right-0 mt-2 w-80 rounded-2xl bg-white dark:bg-[#052D48] shadow-2xl border border-slate-100 dark:border-[#24BDC3]/30 py-2 z-50 text-start"
+                         class="absolute top-full right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-[#052D48] shadow-2xl border border-slate-100 dark:border-[#24BDC3]/30 py-2 z-50 text-start"
                          x-cloak>
-                        <a href="{{ route('registration') }}" data-navigate-ignore class="block px-4 py-3 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] border-b border-slate-100 dark:border-white/10 transition">
-                            <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-2 justify-start">
-                                <svg class="w-4 h-4 text-[#24BDC3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('registration') }}" data-navigate-ignore class="block px-4 py-2.5 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] hover:text-[#24BDC3] border-b border-slate-100 dark:border-white/10 transition">
+                            <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5 justify-start">
+                                <svg class="w-3.5 h-3.5 text-[#24BDC3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                                 <span>{{ polyTrans("1. تسجيل المشاركين والخبراء والمحاضرين", "1. Inscription Participants & Experts", "1. Participants & Experts Registration") }}</span>
                             </div>
-                            <div class="text-[10px] text-slate-400 dark:text-slate-400 font-medium mt-1">
-                                {{ polyTrans("طلب الاعتماد الفردي والمشاركة في جلسات وفعاليات المنتدى", "Demande d'accréditation individuelle et participation", "Individual accreditation request & session participation") }}
-                            </div>
                         </a>
-                        <a href="{{ route('official.registration') }}" data-navigate-ignore class="block px-4 py-3 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] transition">
-                            <div class="font-extrabold text-[#052D48] dark:text-[#24BDC3] flex items-center gap-2 justify-start">
-                                <svg class="w-4 h-4 text-[#052D48] dark:text-[#24BDC3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('official.registration') }}" data-navigate-ignore class="block px-4 py-2.5 text-xs font-bold text-[#052D48] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#083b5e] transition">
+                            <div class="font-extrabold text-[#052D48] dark:text-[#24BDC3] flex items-center gap-1.5 justify-start">
+                                <svg class="w-3.5 h-3.5 text-[#052D48] dark:text-[#24BDC3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5 5 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5 5 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
                                 </svg>
                                 <span>{{ polyTrans("2. اعتماد الوفود الرسمية والهيئات (رئيس الوفد)", "2. Accréditation Délégations Officielles", "2. Official Delegations Accreditation") }}</span>
-                            </div>
-                            <div class="text-[10px] text-slate-400 dark:text-slate-400 font-medium mt-1">
-                                {{ polyTrans("منظومة تسجيل وتسيير الوفود الوطنية للدول الأعضاء", "Portail d'inscription des délégations nationales", "National delegation portal for member states") }}
                             </div>
                         </a>
                     </div>
@@ -232,9 +226,9 @@
             <!-- Mobile Drawer Menu Trigger Button -->
             <button @click="mobileMenuOpen = !mobileMenuOpen" 
                     type="button" 
-                    class="xl:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-[#052D48] dark:text-white hover:bg-slate-200 transition shrink-0 cursor-pointer"
+                    class="lg:hidden w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-[#052D48] dark:text-white hover:bg-slate-200 transition shrink-0 cursor-pointer"
                     aria-label="Open Navigation Menu">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
@@ -252,7 +246,7 @@
              x-transition:leave="transition ease-in duration-200"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex justify-end xl:hidden">
+             class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex justify-end lg:hidden">
             
             <div @click.outside="mobileMenuOpen = false" 
                  class="w-full max-w-xs sm:max-w-sm bg-white dark:bg-[#031424] h-full shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
