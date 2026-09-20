@@ -557,7 +557,7 @@
                         
                         {{-- Logo Image --}}
                         <div class="w-20 h-20 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2 flex items-center justify-center shrink-0 shadow-sm relative">
-                            <img src="{{ $ptr->logo_url }}" alt="Partner" class="max-h-full max-w-full object-contain">
+                            <img src="{{ $ptr->logo_url }}" alt="{{ $ptr->name_ar }}" class="max-h-full max-w-full object-contain" onerror="this.onerror=null;this.src='/africa-logo-trimmed.png';">
                             <button wire:click="openMediaModal('{{ $ptr->logo_url }}', '{{ $ptr->name_ar }}', 'image')" class="absolute inset-0 bg-slate-950/40 rounded-2xl opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold cursor-pointer">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>

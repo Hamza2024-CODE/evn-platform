@@ -300,11 +300,14 @@ class PlatformCmsControlCenter extends Component
         $this->validate(['partner_name_ar' => 'required']);
 
         $data = [
-            'name_ar'  => $this->partner_name_ar,
-            'name_fr'  => $this->partner_name_fr ?: $this->partner_name_ar,
-            'website'  => $this->partner_website,
-            'logo_url' => $this->partner_logo_url ?: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=300&q=80',
-            'tier'     => $this->partner_tier,
+            'name_ar'     => $this->partner_name_ar,
+            'name_fr'     => $this->partner_name_fr ?: $this->partner_name_ar,
+            'name_en'     => $this->partner_name_fr ?: $this->partner_name_ar,
+            'website_url' => $this->partner_website,
+            'logo_path'   => $this->partner_logo_url ?: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=300&q=80',
+            'level'       => $this->partner_tier,
+            'partner_type'=> 'OFFICIAL',
+            'status'      => 'ACTIVE',
         ];
 
         if ($this->partnerEditing) {
