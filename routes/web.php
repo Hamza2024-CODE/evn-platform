@@ -230,6 +230,19 @@ Route::prefix('panel')->middleware(['auth', 'role:' . RoleEnum::SUPER_ADMIN->val
     // Accreditation & Security Layer
         Route::get('/accreditations',   AdminAccreditationIndex::class)->name('accreditations');
     Route::get('/accreditations/print', \App\Livewire\Admin\BulkAccreditationBadgesPrint::class)->name('accreditations.print');
+    Route::get('/accreditations/print/{id}', function ($id) {
+        return redirect()->route('admin.accreditations.print-badge', ['id' => $id]);
+    });
+    Route::get('/accreditations/print-badge/{id}', function ($id) {
+        $userId = $id;
+        if (!\App\Models\User::where('id', $id)->exists()) {
+            $reg = \App\Models\Registration::find($id);
+            if ($reg && $reg->participant && $reg->participant->user_id) {
+                $userId = $reg->participant->user_id;
+            }
+        }
+        return redirect()->route('admin.accreditations.print', ['ids' => $userId]);
+    })->name('accreditations.print-badge');
     Route::get('/accreditations/batch-print', \App\Livewire\Public\AccreditationBatchPrint::class)->name('accreditations.batch-print');
     Route::get('/scanner',          \App\Livewire\Admin\AdminQrScanner::class)->name('scanner');
     Route::get('/meal-scanner',     \App\Livewire\Admin\AdminQrScanner::class)->name('meal.scanner');
