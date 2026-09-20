@@ -24,6 +24,7 @@ class AdminRegistrationIndex extends Component
     public string $filterSkill   = '';
     public string $filterEdition = '';
     public string $filterRole    = '';
+    public string $viewMode      = 'table';
 
     // Bulk selection
     public array $selectedIds = [];
@@ -291,6 +292,68 @@ class AdminRegistrationIndex extends Component
             })
             ->orderByDesc('submitted_at')
             ->orderByDesc('created_at');
+    }
+
+    
+    public function setViewMode(string $mode): void
+    {
+        if (in_array($mode, ['table', 'grid'], true)) {
+            $this->viewMode = $mode;
+        }
+    }
+
+    public function exportExcel()
+    {
+        $registrations = $this->getFilteredQuery()->get();
+
+        $csvFileName = 'africa_skills_registrations_' . date('Y-m-d_H-i-s') . '.csv';
+        $headers = [
+            'Content-Type'        => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$csvFileName}\"",
+            'Pragma'              => 'no-cache',
+            'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires'             => '0',
+        ];
+
+        $callback = function () use ($registrations) {
+            $file = fopen('php://output', 'w');
+            fputs($file, "\xEF\xBB\xBF");
+
+            fputcsv($file, [
+                'ID',
+                'Registration Number',
+                'Full Name (Arabic)',
+                'Full Name (Latin)',
+                'Email',
+                'Phone',
+                'Country',
+                'Capacity / Skill',
+                'Status',
+                'Submitted Date'
+            ]);
+
+            foreach ($registrations as $reg) {
+                $nameAr = trim(($reg->participant?->first_name_ar ?? '') . ' ' . ($reg->participant?->last_name_ar ?? ''));
+                $nameFr = trim(($reg->participant?->first_name_fr ?? '') . ' ' . ($reg->participant?->last_name_fr ?? ''));
+
+                fputcsv($file, [
+                    $reg->id,
+                    $reg->registration_number,
+                    $nameAr ?: ($reg->user?->name ?? 'N/A'),
+                    $nameFr ?: ($reg->user?->name ?? 'N/A'),
+                    $reg->participant?->email ?? $reg->user?->email ?? '',
+                    $reg->participant?->phone ?? '',
+                    $reg->country?->name_ar ?? '',
+                    $reg->job_title ?: ($reg->skill?->name_ar ?? 'اعتماد عام'),
+                    $reg->status,
+                    $reg->created_at?->format('Y-m-d H:i') ?? ''
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 
     public function render()
