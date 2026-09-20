@@ -216,9 +216,7 @@
             @endauth
 
             <!-- Mobile Drawer Menu Trigger Button -->
-            <button @click="mobileMenuOpen = !mobileMenuOpen" 
-                    type="button" 
-                    class="lg:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-[#052D48] dark:text-white hover:bg-slate-200 transition shrink-0 cursor-pointer"
+            <button @click="mobileMenuOpen = !mobileMenuOpen" type="button" class="lg:hidden w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-[#052D48] dark:text-[#24BDC3] border border-slate-200/60 dark:border-white/10 transition shrink-0 cursor-pointer ms-1"
                     aria-label="Open Navigation Menu">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>

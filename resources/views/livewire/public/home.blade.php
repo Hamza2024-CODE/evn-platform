@@ -1298,18 +1298,6 @@
         </div>
     </section>
 
-    <!-- 8. Inline Video Pop-Up Modal (Plays video directly inside site without redirecting) -->
-    <div x-show="showVideoModal" x-cloak x-transition.opacity class="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
-        <div @click.outside="showVideoModal = false" class="bg-slate-900 rounded-3xl overflow-hidden max-w-4xl w-full shadow-2xl border border-slate-700 relative">
-            <button @click="showVideoModal = false" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-            <div class="aspect-video w-full">
-                <iframe class="w-full h-full" src="https://www.youtube.com/embed/ee7fzNFUKIM?autoplay=1" title="WorldSkills Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-        </div>
-    </div>
-
     <!-- Schedule & Events Official Programme Modal -->
     <div x-show="showScheduleModal" 
          x-cloak
