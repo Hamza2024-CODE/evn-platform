@@ -142,12 +142,7 @@ $dashboardRoute = match($rawRole) {
             @endif
         </a>
 
-        {{-- Role Badge --}}
-        <div class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-black whitespace-nowrap shrink-0"
-             :style="dark ? 'background:rgba(30,58,138,0.2);border-color:rgba(59,130,246,0.3);color:#93C5FD;' : 'background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8;'">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-            <span class="whitespace-nowrap">{{ $roleDisplay }}</span>
-        </div>
+        
 
         {{-- Profile Dropdown --}}
         <div class="relative shrink-0">

@@ -225,175 +225,56 @@
 
 
     {{-- ══════════════════════════════════════
-         SECTION 4 — NAVIGATION TABS SYSTEM
+         SECTION 4 — RECENT REGISTRATIONS TABLE
     ══════════════════════════════════════ --}}
-    <div class="space-y-6 pt-4">
-        
-        {{-- Navigation Tabs Pill Bar --}}
-        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-slate-200 dark:border-white/10">
-            @foreach([
-                ['overview',                    'globe',     $t('نظرة عامة والعمليات',      'Vue d\'Ensemble',      'Overview & Operations')],
-                ['accreditations_delegations',  'document',  $t('الاعتمادات والوفود',       'Accréditations',       'Accreditations')],
-                ['users_access',                'users',     $t('المستخدمون والأدوار',     'Utilisateurs & Rôles', 'Users & Access')],
-                ['cms_media',                   'newspaper', $t('المحتوى والإعلام',          'Contenu & Médias',     'Content & Media')],
-                ['security_governance',         'shield',    $t('الأمان والرقابة',         'Sécurité & Audit',     'Security & Audit')],
-            ] as [$tabKey, $icon, $tabLabel])
-                <button wire:click="setTab('{{ $tabKey }}')"
-                        class="px-5 py-3 rounded-2xl text-xs font-black transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer {{ $activeTab === $tabKey ? 'bg-[#052D48] text-white dark:bg-[#24BDC3] dark:text-[#031424] shadow-lg scale-[1.02]' : 'bg-white dark:bg-[#031424] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/10 hover:bg-slate-50' }}">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $svgPaths[$icon] !!}</svg>
-                    <span>{{ $tabLabel }}</span>
-                </button>
-            @endforeach
+    <div class="bg-white dark:bg-[#031424] rounded-3xl border border-slate-200/90 dark:border-[#24BDC3]/30 shadow-md p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-3">
+            <h3 class="text-sm font-black text-[#052D48] dark:text-white">
+                {{ $t('أحدث طلبات التسجيل والاعتماد الرسمي', 'Dernières Inscriptions', 'Recent Accreditation Requests') }}
+            </h3>
+            <a href="{{ route('admin.accreditations') }}" class="text-xs font-bold text-[#24BDC3] hover:underline">
+                {{ $t('عرض الكل', 'Voir Tout', 'View All') }} →
+            </a>
         </div>
 
-        {{-- Tab Content Displays --}}
-        <div class="space-y-6">
-
-            {{-- ── TAB 1: OVERVIEW ── --}}
-            @if($activeTab === 'overview')
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    
-                    {{-- Left: Recent Accreditations Table --}}
-                    <div class="lg:col-span-8 bg-white dark:bg-[#031424] rounded-3xl border border-slate-200/90 dark:border-[#24BDC3]/30 shadow-md p-6 space-y-4">
-                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-3">
-                            <h3 class="text-sm font-black text-[#052D48] dark:text-white">
-                                {{ $t('أحدث طلبات التسجيل والاعتماد الرسمي', 'Dernières Inscriptions', 'Recent Accreditation Requests') }}
-                            </h3>
-                            <a href="{{ route('admin.accreditations') }}" class="text-xs font-bold text-[#24BDC3] hover:underline">
-                                {{ $t('عرض الكل', 'Voir Tout', 'View All') }} →
-                            </a>
-                        </div>
-
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-xs text-start">
-                                <thead>
-                                    <tr class="border-b border-slate-100 dark:border-white/10 text-slate-400 font-extrabold uppercase text-[10px]">
-                                        <th class="py-2.5 px-3 text-start">{{ $t('رمز الطلب', 'ID', 'Code') }}</th>
-                                        <th class="py-2.5 px-3 text-start">{{ $t('التخصص / الصفة', 'Spécialité / Rôle', 'Skill / Position') }}</th>
-                                        <th class="py-2.5 px-3 text-start">{{ $t('الحالة', 'Statut', 'Status') }}</th>
-                                        <th class="py-2.5 px-3 text-end">{{ $t('التاريخ', 'Date', 'Date') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100 dark:divide-white/5 font-semibold">
-                                    @forelse($recentRegistrations as $reg)
-                                        <tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition">
-                                            <td class="py-3 px-3 font-mono font-bold text-[#052D48] dark:text-[#24BDC3]">
-                                                REG-{{ $reg->id }}
-                                            </td>
-                                            <td class="py-3 px-3 text-slate-700 dark:text-slate-200">
-                                                {{ $reg->job_title ?? ($reg->skill?->getLocalized('name') ?? 'اعتماد رسمي عام') }}
-                                            </td>
-                                            <td class="py-3 px-3">
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider {{ $reg->status === 'APPROVED' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' }}">
-                                                    {{ $reg->status }}
-                                                </span>
-                                            </td>
-                                            <td class="py-3 px-3 text-end text-slate-400 font-mono">
-                                                {{ $reg->created_at?->format('Y-m-d') }}
-                                            </td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="4" class="py-8 text-center text-slate-400 font-bold">
-                                                {{ $t('لا توجد طلبات تسجيل حديثة', 'Aucune inscription', 'No recent registrations') }}
-                                            </td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    {{-- Right: Quick Action Links --}}
-                    <div class="lg:col-span-4 bg-white dark:bg-[#031424] rounded-3xl border border-slate-200/90 dark:border-[#24BDC3]/30 shadow-md p-6 space-y-4">
-                        <h3 class="text-sm font-black text-[#052D48] dark:text-white border-b border-slate-100 dark:border-white/10 pb-3">
-                            {{ $t('روابط الوصول السريع', 'Accès Rapides', 'Quick Shortcuts') }}
-                        </h3>
-
-                        <div class="space-y-3">
-                            <a href="{{ route('official.registration') }}" class="flex items-center justify-between p-4 rounded-2xl bg-blue-50/80 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/40 hover:bg-blue-100 transition group">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-2 rounded-xl bg-blue-600 text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $svgPaths['users'] !!}</svg></div>
-                                    <span class="text-xs font-bold text-[#052D48] dark:text-white">{{ $t('دعوات الوفود الرسمية', 'Délégations', 'Official Delegations') }}</span>
-                                </div>
-                                <span class="text-xs text-[#24BDC3] group-hover:translate-x-1 transition-transform">→</span>
-                            </a>
-
-                            <a href="{{ route('admin.accreditations') }}" class="flex items-center justify-between p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/40 hover:bg-amber-100 transition group">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-2 rounded-xl bg-amber-500 text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $svgPaths['document'] !!}</svg></div>
-                                    <span class="text-xs font-bold text-[#052D48] dark:text-white">{{ $t('مركز الاعتمادات', 'Centre Accréditation', 'Accreditation Center') }}</span>
-                                </div>
-                                <span class="text-xs text-[#24BDC3] group-hover:translate-x-1 transition-transform">→</span>
-                            </a>
-
-                            <a href="{{ route('skills') }}" class="flex items-center justify-between p-4 rounded-2xl bg-purple-50/80 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-800/40 hover:bg-purple-100 transition group">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-2 rounded-xl bg-purple-600 text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $svgPaths['trophy'] !!}</svg></div>
-                                    <span class="text-xs font-bold text-[#052D48] dark:text-white">{{ $t('التخصصات القارية', 'Compétences', 'Continental Skills') }}</span>
-                                </div>
-                                <span class="text-xs text-[#24BDC3] group-hover:translate-x-1 transition-transform">→</span>
-                            </a>
-
-                            <a href="{{ route('admin.media.dashboard') }}" class="flex items-center justify-between p-4 rounded-2xl bg-teal-50/80 dark:bg-teal-900/20 border border-teal-100 dark:border-teal-800/40 hover:bg-teal-100 transition group">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-2 rounded-xl bg-[#24BDC3] text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $svgPaths['newspaper'] !!}</svg></div>
-                                    <span class="text-xs font-bold text-[#052D48] dark:text-white">{{ $t('المركز الإعلامي', 'Centre Médias', 'Media Center') }}</span>
-                                </div>
-                                <span class="text-xs text-[#24BDC3] group-hover:translate-x-1 transition-transform">→</span>
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-            @endif
-
-            {{-- ── TAB 2: ACCREDITATIONS & DELEGATIONS ── --}}
-            @if($activeTab === 'accreditations_delegations')
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <a href="{{ route('admin.accreditations') }}" class="p-6 rounded-3xl bg-white dark:bg-[#031424] border border-slate-200/90 dark:border-[#24BDC3]/30 shadow-md hover:border-[#24BDC3] transition space-y-2">
-                        <div class="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-[#24BDC3]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $svgPaths['document'] !!}</svg></div>
-                        <h4 class="text-sm font-black text-[#052D48] dark:text-white">{{ $t('إدارة كافة طلبات الاعتماد', 'Toutes les Accréditations', 'All Accreditations') }}</h4>
-                        <p class="text-xs text-slate-400 font-semibold">{{ $t('الموافقة، المراجعة وطباعة الباقات', 'Gestion & Validation', 'Review & Approvals') }}</p>
-                    </a>
-                </div>
-            @endif
-
-            {{-- ── TAB 3: USERS & ROLES ── --}}
-            @if($activeTab === 'users_access')
-                <div class="bg-white dark:bg-[#031424] p-6 rounded-3xl border border-slate-200/90 dark:border-[#24BDC3]/30 shadow-md space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-3">
-                        <h3 class="text-sm font-black text-[#052D48] dark:text-white">{{ $t('إدارة حسابات المستخدمين وصلاحيات الأدوار', 'Gestion des Utilisateurs', 'User Accounts & Access Control') }}</h3>
-                        <a href="{{ route('admin.users') }}" class="px-4 py-2 rounded-xl bg-[#052D48] text-white text-xs font-black hover:bg-[#24BDC3] transition">
-                            {{ $t('إدارة المستخدمين', 'Gérer Users', 'Manage Users') }} →
-                        </a>
-                    </div>
-                </div>
-            @endif
-
-            {{-- ── TAB 4: CMS & MEDIA ── --}}
-            @if($activeTab === 'cms_media')
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <a href="{{ route('admin.cms.news') }}" class="p-6 rounded-3xl bg-white dark:bg-[#031424] border border-slate-200/90 dark:border-[#24BDC3]/30 shadow-md hover:border-[#24BDC3] transition space-y-2">
-                        <div class="w-10 h-10 rounded-2xl bg-teal-50 dark:bg-teal-900/30 flex items-center justify-center text-[#24BDC3]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $svgPaths['newspaper'] !!}</svg></div>
-                        <h4 class="text-sm font-black text-[#052D48] dark:text-white">{{ $t('مركز الأخبار والمحتوى', 'Gestion Actualités', 'News & CMS Manager') }}</h4>
-                        <p class="text-xs text-slate-400 font-semibold">{{ $t('محرر المقالات والتغطيات الإخبارية', 'Édition des Articles', 'Edit Articles & Press') }}</p>
-                    </a>
-                </div>
-            @endif
-
-            {{-- ── TAB 5: SECURITY & AUDIT ── --}}
-            @if($activeTab === 'security_governance')
-                <div class="bg-white dark:bg-[#031424] p-6 rounded-3xl border border-slate-200/90 dark:border-[#24BDC3]/30 shadow-md space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-3">
-                        <h3 class="text-sm font-black text-[#052D48] dark:text-white">{{ $t('سجلات العمليات والأمان الوطني', 'Journaux d\'Audit & Sécurité', 'Audit Logs & Security') }}</h3>
-                        <a href="{{ route('admin.audit') }}" class="text-xs font-black text-[#24BDC3] hover:underline">{{ $t('مركز الأمان الكلي', 'Centre Sécurité', 'Full Security Center') }} →</a>
-                    </div>
-                </div>
-            @endif
-
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs text-start">
+                <thead>
+                    <tr class="border-b border-slate-100 dark:border-white/10 text-slate-400 font-extrabold uppercase text-[10px]">
+                        <th class="py-2.5 px-3 text-start">{{ $t('رمز الطلب', 'ID', 'Code') }}</th>
+                        <th class="py-2.5 px-3 text-start">{{ $t('التخصص / الصفة', 'Spécialité / Rôle', 'Skill / Position') }}</th>
+                        <th class="py-2.5 px-3 text-start">{{ $t('الحالة', 'Statut', 'Status') }}</th>
+                        <th class="py-2.5 px-3 text-end">{{ $t('التاريخ', 'Date', 'Date') }}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-white/5 font-semibold">
+                    @forelse($recentRegistrations as $reg)
+                        <tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition">
+                            <td class="py-3 px-3 font-mono font-bold text-[#052D48] dark:text-[#24BDC3]">
+                                REG-{{ $reg->id }}
+                            </td>
+                            <td class="py-3 px-3 text-slate-700 dark:text-slate-200">
+                                {{ $reg->job_title ?? ($reg->skill?->getLocalized('name') ?? 'اعتماد رسمي عام') }}
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider {{ $reg->status === 'APPROVED' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' }}">
+                                    {{ $reg->status }}
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 text-end text-slate-400 font-mono">
+                                {{ $reg->created_at?->format('Y-m-d') }}
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="py-8 text-center text-slate-400 font-bold">
+                                {{ $t('لا توجد طلبات تسجيل حديثة', 'Aucune inscription', 'No recent registrations') }}
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-
     </div>
 
 </div>
