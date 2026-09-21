@@ -293,9 +293,18 @@
 
         $verifyUrl = route('verify', ['token' => $token]);
         $qrCodeUrl = \App\Services\QrCodeService::generateDataUri($verifyUrl, 350);
-        $nameAr = $registration?->participant?->first_name_ar ? ($registration->participant->first_name_ar . ' ' . $registration->participant->last_name_ar) : ($user?->name ?? $badge?->user?->name ?? 'عضو معتمد');
-        $nameLatin = $registration?->participant?->first_name_latin ? ($registration->participant->first_name_latin . ' ' . $registration->participant->last_name_latin) : ($user?->email ?? 'Accredited Member');
-        $nameLatin = str_replace('@worldskills.dz', '@worldskills.africa', $nameLatin);
+
+        $nameAr = $registration?->participant?->first_name_ar 
+            ? ($registration->participant->first_name_ar . ' ' . $registration->participant->last_name_ar) 
+            : ($user?->participant?->first_name_ar ? ($user->participant->first_name_ar . ' ' . $user->participant->last_name_ar) : ($user?->name ?? $badge?->user?->name ?? 'عضو معتمد'));
+
+        $nameLatin = $registration?->participant?->first_name_latin 
+            ? ($registration->participant->first_name_latin . ' ' . $registration->participant->last_name_latin) 
+            : ($user?->participant?->first_name_fr ? ($user->participant->first_name_fr . ' ' . $user->participant->last_name_fr) : ($user?->name ?? 'Accredited Member'));
+
+        if (empty($nameLatin) || str_contains($nameLatin, '@')) {
+            $nameLatin = ($user?->name && !str_contains($user->name, '@')) ? $user->name : 'Accredited Member';
+        }
 
         // Load africa-full.svg or storage/africa.svg and highlight Algeria (id="DZ") in Emerald Green & Gold
         $svgPath = public_path('africa-full.svg');

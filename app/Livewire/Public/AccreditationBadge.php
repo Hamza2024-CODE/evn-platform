@@ -23,94 +23,59 @@ class AccreditationBadge extends Component
 
     public function mount(string $identifier)
     {
-        $service = new CertificateService();
+        $identifier = trim($identifier);
 
-        // 1. Try finding User directly by uuid, id, or email FIRST to guarantee system accounts (e.g. viewer@worldskills.dz, dz.admin@worldskills.dz) resolve correctly
-        $user = User::with(['roles', 'country', 'organization', 'wilaya', 'participant'])
-            ->where('uuid', $identifier)
-            ->orWhere('id', $identifier)
-            ->orWhere('email', $identifier)
-            ->first();
-
-        if ($user) {
-            $this->user = $user;
-            $userRole  = $user->roles->first()?->name;
-            $roleTitle = match ($userRole) {
-                'EXECUTIVE_VIEWER'                  => 'MINISTERIAL EXECUTIVE OBSERVER',
-                'COUNTRY_ADMIN'                     => 'DELEGATION HEAD',
-                'MEDIA_MANAGER'                     => 'MEDIA',
-                'JUDGE', 'EXPERT'                   => 'EXPERT JUDGE',
-                'ORGANIZATION_ADMIN', 'SUPER_ADMIN' => 'ORGANIZER',
-                default                             => 'COMPETITOR',
-            };
-
-            $this->badge = Badge::firstOrCreate(
-                ['user_id' => $user->id],
-                [
-                    'badge_uuid'   => (string) Str::uuid(),
-                    'access_token' => Str::random(32),
-                    'role_title'   => $roleTitle,
-                    'status'       => 'ACTIVE',
-                ]
-            );
-
-            $this->badge->update(['role_title' => $roleTitle]);
-
-            $this->roleTitle = strtoupper($this->badge->role_title);
-            $this->token     = $this->badge->access_token;
-            $this->registration = Registration::with(['participant', 'country', 'skill', 'organization', 'wilaya'])
-                ->whereHas('participant', fn($p) => $p->where('user_id', $user->id))
-                ->first();
-            return;
-        }
-
-        // 2. Try finding badge by access_token or badge_uuid
-        $this->badge = Badge::with('user.roles')
+        // 1. Try finding Badge by access_token or badge_uuid FIRST
+        $this->badge = Badge::with(['user.roles', 'user.country', 'user.participant'])
             ->where('access_token', $identifier)
             ->orWhere('badge_uuid', $identifier)
             ->first();
 
         if ($this->badge) {
-            $userRole = $this->badge->user?->roles->first()?->name;
-            $overrideRole = match ($userRole) {
-                'EXECUTIVE_VIEWER'                  => 'MINISTERIAL EXECUTIVE OBSERVER',
-                'COUNTRY_ADMIN'                     => 'DELEGATION HEAD',
-                'MEDIA_MANAGER'                     => 'MEDIA',
-                'JUDGE', 'EXPERT'                   => 'EXPERT JUDGE',
-                'ORGANIZATION_ADMIN', 'SUPER_ADMIN' => 'ORGANIZER',
-                default                             => null,
-            };
+            $this->token = $this->badge->access_token;
+            $this->user  = $this->badge->user;
 
-            $this->roleTitle = $overrideRole ?? strtoupper($this->badge->role_title);
-            $this->token     = $this->badge->access_token;
-            $this->user      = $this->badge->user;
+            if (!empty($this->badge->role_title) && $this->badge->role_title !== 'COMPETITOR') {
+                $this->roleTitle = strtoupper($this->badge->role_title);
+            } else {
+                $userRole = $this->badge->user?->roles->first()?->name;
+                $this->roleTitle = match ($userRole) {
+                    'EXECUTIVE_VIEWER'                  => 'MINISTERIAL EXECUTIVE OBSERVER',
+                    'COUNTRY_ADMIN'                     => 'HEAD OF OFFICIAL DELEGATION',
+                    'MEDIA_MANAGER'                     => 'MEDIA',
+                    'JUDGE', 'EXPERT'                   => 'EXPERT JUDGE',
+                    'ORGANIZATION_ADMIN', 'SUPER_ADMIN' => 'ORGANIZER',
+                    default                             => strtoupper($this->badge->role_title ?? 'COMPETITOR'),
+                };
+            }
 
             $this->registration = Registration::with(['participant', 'country', 'skill', 'organization', 'wilaya'])
                 ->whereHas('participant', fn($p) => $p->where('user_id', $this->badge->user_id))
+                ->latest()
                 ->first();
             return;
         }
 
-        // 3. Try finding DelegationMember by uuid, id, passport_number, nin_number, or email
+        // 2. Try finding DelegationMember by uuid, id, passport_number, nin_number, or email
         $delegationMember = DelegationMember::with(['delegation.country', 'skill', 'user'])
             ->where('uuid', $identifier)
-            ->orWhere('id', $identifier)
             ->orWhere('passport_number', $identifier)
             ->orWhere('nin_number', $identifier)
             ->orWhere('email', $identifier)
+            ->when(is_numeric($identifier), fn($q) => $q->orWhere('id', (int)$identifier))
             ->first();
 
         if ($delegationMember) {
             $roleKey = strtoupper($delegationMember->member_type ?? 'PARTICIPANT');
-            $this->roleTitle = match ($roleKey) {
-                'MINISTERIAL_OBSERVER', 'MINISTERIAL OBSERVER', 'EXECUTIVE_VIEWER', 'MINISTER' => 'MINISTERIAL EXECUTIVE OBSERVER',
-                'DELEGATION_HEAD', 'DELEGATION HEAD', 'DELEGATION_LEADER', 'HEAD', 'CHEF_DE_DELEGATION', 'DELEGATE', 'COUNTRY_ADMIN', 'ORGANIZER' => 'DELEGATION HEAD',
-                'EXPERT', 'JUDGE'            => 'EXPERT JUDGE',
-                'VVIP_GUEST', 'VVIP'         => 'VVIP HIGH EXECUTIVE',
-                'VIP', 'VIP_GUEST', 'OFFICIAL' => 'VIP DIPLOMATIC',
-                'PRESS', 'MEDIA'             => 'MEDIA',
-                'SUPERVISOR', 'TEAM_LEADER'  => 'SUPERVISOR',
-                default                      => 'COMPETITOR',
+            $this->roleTitle = match (true) {
+                str_contains($roleKey, 'HEAD') || str_contains($roleKey, 'LEADER') || str_contains($roleKey, 'CHEF') || str_contains($roleKey, 'DELEGATE') || str_contains($roleKey, 'COUNTRY_ADMIN') => 'HEAD OF OFFICIAL DELEGATION',
+                str_contains($roleKey, 'MINISTERIAL') || str_contains($roleKey, 'MINISTER') || str_contains($roleKey, 'EXECUTIVE') => 'MINISTERIAL EXECUTIVE OBSERVER',
+                str_contains($roleKey, 'EXPERT') || str_contains($roleKey, 'JUDGE') => 'EXPERT JUDGE',
+                str_contains($roleKey, 'VVIP') => 'VVIP HIGH EXECUTIVE',
+                str_contains($roleKey, 'VIP') => 'VIP DIPLOMATIC',
+                str_contains($roleKey, 'PRESS') || str_contains($roleKey, 'MEDIA') => 'MEDIA',
+                str_contains($roleKey, 'SUPERVISOR') => 'SUPERVISOR',
+                default => 'COMPETITOR',
             };
 
             $fullName = trim($delegationMember->first_name . ' ' . $delegationMember->last_name);
@@ -142,23 +107,82 @@ class AccreditationBadge extends Component
             return;
         }
 
-        // 4. Try finding registration by registration_number or verification_token
-        $this->registration = $service->verifyByNumber($identifier) 
-            ?? $service->verifyByToken($identifier);
+        // 3. Try finding Registration by registration_number, verification_token, or uuid
+        $registration = Registration::with(['participant', 'country', 'skill', 'organization', 'user.roles', 'user.badges'])
+            ->where('registration_number', $identifier)
+            ->orWhere('verification_token', $identifier)
+            ->orWhere('uuid', $identifier)
+            ->first();
 
-        if ($this->registration) {
-            $this->token = $this->registration->verification_token;
-            $this->user  = $this->registration->user;
+        if (!$registration) {
+            $service = new CertificateService();
+            $registration = $service->verifyByNumber($identifier) ?? $service->verifyByToken($identifier);
+        }
 
-            $userRole = $this->registration->user?->roles->first()?->name;
-            $this->roleTitle = match ($userRole) {
-                'EXECUTIVE_VIEWER'                  => 'MINISTERIAL EXECUTIVE OBSERVER',
-                'COUNTRY_ADMIN'                     => 'DELEGATION HEAD',
-                'MEDIA_MANAGER'                     => 'MEDIA',
-                'JUDGE', 'EXPERT'                   => 'EXPERT JUDGE',
-                'ORGANIZATION_ADMIN', 'SUPER_ADMIN' => 'ORGANIZER',
-                default                             => 'COMPETITOR',
-            };
+        if ($registration) {
+            $this->registration = $registration;
+            $this->token = $registration->verification_token ?? $registration->uuid;
+            $this->user  = $registration->user;
+
+            $badge = $registration->user?->badges->first();
+            if ($badge && !empty($badge->role_title)) {
+                $this->roleTitle = strtoupper($badge->role_title);
+            } else {
+                $userRole = $registration->user?->roles->first()?->name;
+                $this->roleTitle = match ($userRole) {
+                    'EXECUTIVE_VIEWER'                  => 'MINISTERIAL EXECUTIVE OBSERVER',
+                    'COUNTRY_ADMIN'                     => 'HEAD OF OFFICIAL DELEGATION',
+                    'MEDIA_MANAGER'                     => 'MEDIA',
+                    'JUDGE', 'EXPERT'                   => 'EXPERT JUDGE',
+                    'ORGANIZATION_ADMIN', 'SUPER_ADMIN' => 'ORGANIZER',
+                    default                             => strtoupper($registration->job_title ?? 'COMPETITOR'),
+                };
+            }
+            return;
+        }
+
+        // 4. Fallback: User by uuid, email, or id
+        $user = User::with(['roles', 'country', 'organization', 'wilaya', 'participant', 'badges'])
+            ->where('uuid', $identifier)
+            ->orWhere('email', $identifier)
+            ->when(is_numeric($identifier), fn($q) => $q->orWhere('id', (int)$identifier))
+            ->first();
+
+        if ($user) {
+            $this->user = $user;
+            
+            $existingBadge = $user->badges->first();
+            if ($existingBadge && !empty($existingBadge->role_title)) {
+                $roleTitle = strtoupper($existingBadge->role_title);
+                $this->badge = $existingBadge;
+            } else {
+                $userRole  = $user->roles->first()?->name;
+                $roleTitle = match ($userRole) {
+                    'EXECUTIVE_VIEWER'                  => 'MINISTERIAL EXECUTIVE OBSERVER',
+                    'COUNTRY_ADMIN'                     => 'HEAD OF OFFICIAL DELEGATION',
+                    'MEDIA_MANAGER'                     => 'MEDIA',
+                    'JUDGE', 'EXPERT'                   => 'EXPERT JUDGE',
+                    'ORGANIZATION_ADMIN', 'SUPER_ADMIN' => 'ORGANIZER',
+                    default                             => 'COMPETITOR',
+                };
+
+                $this->badge = Badge::firstOrCreate(
+                    ['user_id' => $user->id],
+                    [
+                        'badge_uuid'   => (string) Str::uuid(),
+                        'access_token' => Str::random(32),
+                        'role_title'   => $roleTitle,
+                        'status'       => 'ACTIVE',
+                    ]
+                );
+            }
+
+            $this->roleTitle    = strtoupper($this->badge->role_title);
+            $this->token        = $this->badge->access_token;
+            $this->registration = Registration::with(['participant', 'country', 'skill', 'organization', 'wilaya'])
+                ->whereHas('participant', fn($p) => $p->where('user_id', $user->id))
+                ->latest()
+                ->first();
             return;
         }
 
