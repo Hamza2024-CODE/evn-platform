@@ -61,7 +61,6 @@ class AdminQrScanner extends Component
         $clean = $this->extractCleanToken($raw);
         $this->notFound = false;
 
-        // 1. Strict Database Eloquent Query
         $user         = null;
         $badge        = null;
         $delegation   = null;
@@ -69,146 +68,220 @@ class AdminQrScanner extends Component
         $allocation   = null;
 
         try {
-            // Check User by email, uuid, id, or name
-            $user = User::with(['roles', 'country', 'participant.registrations.skill', 'participant.organization'])
-                ->where('email', $clean)
-                ->orWhere('uuid', $clean)
-                ->orWhere('uuid', 'like', $clean . '%')
-                ->orWhere('id', $clean)
-                ->orWhere('name', 'like', '%' . $clean . '%')
+            // STEP 1: Check Badge by access_token or badge_uuid (Exact Token Match First)
+            $badge = Badge::with(['user.roles', 'user.country', 'user.organization'])
+                ->where('access_token', $clean)
+                ->orWhere('badge_uuid', $clean)
                 ->first();
 
-            if (!$user && preg_match('/^USR-?0*(\d+)$/i', $clean, $matches)) {
-                $user = User::with(['roles', 'country'])->find((int) $matches[1]);
+            if ($badge && $badge->user_id) {
+                $user = $badge->user;
             }
 
-            if (!$user) {
-                $badge = Badge::where('access_token', $clean)
-                    ->orWhere('badge_uuid', $clean)
-                    ->orWhere('badge_uuid', 'like', $clean . '%')
-                    ->orWhere('id', $clean)
+            // STEP 2: Check Registration by verification_token, registration_number, or uuid (Exact Match)
+            if (!$user && !$badge) {
+                $registration = Registration::with(['participant.user', 'country', 'skill', 'organization', 'documents'])
+                    ->where('verification_token', $clean)
+                    ->orWhere('registration_number', $clean)
+                    ->orWhere('uuid', $clean)
                     ->first();
-                if ($badge && $badge->user_id) {
-                    $user = User::with(['roles', 'country', 'participant.registrations.skill'])->find($badge->user_id);
+
+                if ($registration?->participant?->user_id) {
+                    $user = $registration->participant->user;
                 }
             }
 
-            if (!$user) {
+            // STEP 3: Check DelegationMember by uuid, passport_number, nin_number, or email
+            if (!$user && !$badge && !$registration) {
                 $delegation = DelegationMember::with(['skill', 'delegation.country', 'user'])
-                    ->where('email', $clean)
-                    ->orWhere('uuid', $clean)
-                    ->orWhere('uuid', 'like', $clean . '%')
-                    ->orWhere('id', $clean)
+                    ->where('uuid', $clean)
                     ->orWhere('passport_number', $clean)
+                    ->orWhere('nin_number', $clean)
                     ->first();
-                if ($delegation && $delegation->user_id) {
-                    $user = User::with(['roles', 'country'])->find($delegation->user_id);
+
+                if ($delegation?->user_id) {
+                    $user = $delegation->user;
                 }
             }
 
-            if (!$user) {
-                $registration = Registration::with(['participant.user', 'country', 'skill', 'organization'])
-                    ->where('registration_number', $clean)
-                    ->orWhere('uuid', $clean)
-                    ->orWhere('uuid', 'like', $clean . '%')
-                    ->orWhere('verification_token', $clean)
+            // STEP 4: Check User directly by uuid or email
+            if (!$user && !$badge && !$registration && !$delegation) {
+                $user = User::with(['roles', 'country', 'organization', 'participant'])
+                    ->where('uuid', $clean)
+                    ->orWhere('email', $clean)
                     ->first();
-                if ($registration && $registration->participant?->user_id) {
+            }
+
+            // STEP 5: Check Prefix-based IDs (e.g. BDG-12, REG-45, DEL-99, USR-100)
+            if (!$user && !$badge && !$registration && !$delegation) {
+                if (preg_match('/^BDG-?0*(\d+)$/i', $clean, $m)) {
+                    $badge = Badge::with(['user.roles', 'user.country'])->find((int)$m[1]);
+                    if ($badge?->user_id) $user = $badge->user;
+                } elseif (preg_match('/^REG-?0*(\d+)$/i', $clean, $m)) {
+                    $registration = Registration::with(['participant.user', 'country', 'skill', 'organization'])->find((int)$m[1]);
+                    if ($registration?->participant?->user_id) $user = $registration->participant->user;
+                } elseif (preg_match('/^DEL-?0*(\d+)$/i', $clean, $m)) {
+                    $delegation = DelegationMember::with(['skill', 'delegation.country', 'user'])->find((int)$m[1]);
+                    if ($delegation?->user_id) $user = $delegation->user;
+                } elseif (preg_match('/^USR-?0*(\d+)$/i', $clean, $m)) {
+                    $user = User::with(['roles', 'country', 'organization', 'participant'])->find((int)$m[1]);
+                }
+            }
+
+            // STEP 6: Strictly Numeric ID Lookup (Only if input is pure integer <= 6 digits and no token match found)
+            if (!$user && !$badge && !$registration && !$delegation && ctype_digit($clean) && strlen($clean) <= 6) {
+                $num = (int)$clean;
+                $registration = Registration::with(['participant.user', 'country', 'skill', 'organization'])->find($num);
+                if ($registration?->participant?->user_id) {
+                    $user = $registration->participant->user;
+                }
+                
+                if (!$registration) {
+                    $badge = Badge::with(['user.roles', 'user.country'])->find($num);
+                    if ($badge?->user_id) $user = $badge->user;
+                }
+
+                if (!$registration && !$badge) {
+                    $delegation = DelegationMember::with(['skill', 'delegation.country', 'user'])->find($num);
+                    if ($delegation?->user_id) $user = $delegation->user;
+                }
+
+                if (!$registration && !$badge && !$delegation) {
+                    $user = User::with(['roles', 'country', 'organization', 'participant'])->find($num);
+                }
+            }
+
+            // Cross-populate related models once target record is found
+            if ($user) {
+                if (!$badge) {
+                    $badge = Badge::where('user_id', $user->id)->first();
+                }
+                if (!$registration) {
+                    $registration = Registration::with(['skill', 'organization', 'country', 'participant'])
+                        ->whereHas('participant', fn($p) => $p->where('user_id', $user->id))
+                        ->latest()
+                        ->first();
+                }
+                if (!$delegation) {
+                    $delegation = DelegationMember::with(['skill', 'delegation.country'])
+                        ->where('user_id', $user->id)
+                        ->orWhere('email', $user->email)
+                        ->first();
+                }
+            } elseif ($registration) {
+                if (!$user && $registration->participant?->user_id) {
                     $user = User::with(['roles', 'country'])->find($registration->participant->user_id);
                 }
+                if (!$badge && $user) {
+                    $badge = Badge::where('user_id', $user->id)->first();
+                }
+            } elseif ($delegation) {
+                if (!$user && $delegation->user_id) {
+                    $user = User::with(['roles', 'country'])->find($delegation->user_id);
+                }
+            } elseif ($badge) {
+                if (!$user && $badge->user_id) {
+                    $user = User::with(['roles', 'country'])->find($badge->user_id);
+                }
             }
 
-            if ($user && !$badge) {
-                $badge = Badge::where('user_id', $user->id)->first();
+            // Accommodation lookup
+            if ($user || $registration || $delegation || $badge) {
+                $participantId = $registration?->participant_id 
+                    ?: ($user?->participant?->id ?? null);
+                    
+                if ($participantId) {
+                    $allocation = RoomAllocation::with(['room.accommodation'])
+                        ->where('participant_profile_id', $participantId)
+                        ->first();
+                }
+                if (!$allocation && $user) {
+                    $allocation = RoomAllocation::with(['room.accommodation'])
+                        ->where('user_id', $user->id)
+                        ->first();
+                }
             }
 
-            if ($user && !$delegation) {
-                $delegation = DelegationMember::with(['skill', 'delegation.country'])
-                    ->where('user_id', $user->id)
-                    ->orWhere('email', $user->email)
-                    ->first();
-            }
-
-            if ($user && !$registration) {
-                $registration = Registration::with(['skill', 'organization', 'country'])
-                    ->whereHas('participant', fn($p) => $p->where('user_id', $user->id))
-                    ->first();
-            }
-
-            if ($user) {
-                $allocation = RoomAllocation::with(['room.accommodation'])
-                    ->where('user_id', $user->id)
-                    ->first();
-            }
         } catch (\Throwable $e) {
             // Database query safe handling
         }
 
-        // If no record found at all in DB
+        // If NO entity was matched at all
         if (!$user && !$badge && !$delegation && !$registration) {
             $this->scanResult = null;
             $this->notFound   = true;
             return;
         }
 
-        // 2. Resolve Database Attributes
-        $fullName = $user?->name 
-            ?: ($delegation?->full_name 
-            ?: ($registration?->participant?->first_name_ar ? ($registration->participant->first_name_ar . ' ' . $registration->participant->last_name_ar) : 'مشارك معتمد'));
+        // Build accurate Person Details
+        $nameAr = $registration?->participant?->first_name_ar 
+            ? trim($registration->participant->first_name_ar . ' ' . $registration->participant->last_name_ar)
+            : ($delegation?->first_name_ar 
+                ? trim($delegation->first_name_ar . ' ' . $delegation->last_name_ar)
+                : ($user?->name ?: $badge?->full_name ?: 'مشارك معتمد'));
 
-        $email = $user?->email ?: ($delegation?->email ?: ($registration?->participant?->email ?: '—'));
+        $nameFr = $registration?->participant?->first_name_latin 
+            ? trim($registration->participant->first_name_latin . ' ' . $registration->participant->last_name_latin)
+            : ($delegation?->first_name_latin 
+                ? trim($delegation->first_name_latin . ' ' . $delegation->last_name_latin)
+                : ($user?->name ?: ''));
+
+        $fullName = $nameAr ?: ($nameFr ?: 'مشارك معتمد');
+
+        $email = $registration?->participant?->email 
+            ?: ($delegation?->email ?: ($user?->email ?: '—'));
+
+        $phone = $registration?->participant?->phone 
+            ?: ($delegation?->phone ?: ($user?->phone ?: '—'));
 
         $role = $badge?->role_title 
-            ?: ($user?->roles?->first()?->name 
-            ?: ($delegation?->member_type 
-            ?: ($registration?->job_title ?: 'DELEGATE / PARTICIPANT — مشارك معتمد')));
+            ?: ($registration?->job_title 
+                ?: ($user?->roles?->first()?->name 
+                    ?: ($delegation?->member_type ?: 'DELEGATE / PARTICIPANT — مشارك معتمد')));
 
-        $country = $user?->country?->name_ar 
+        $country = $registration?->country?->name_ar 
             ?: ($delegation?->delegation?->country?->name_ar 
-            ?: ($registration?->country?->name_ar ?: 'الجمهورية الجزائرية الديمقراطية الشعبية'));
+                ?: ($user?->country?->name_ar ?: 'الجمهورية الجزائرية الديمقراطية الشعبية'));
 
-        $countryIso = $user?->country?->iso2 
+        $countryIso = $registration?->country?->iso2 
             ?: ($delegation?->delegation?->country?->iso2 
-            ?: ($registration?->country?->iso2 ?: 'DZ'));
+                ?: ($user?->country?->iso2 ?: 'DZ'));
 
-        // Avatar Image Resolution strictly from local DB/storage (No Unsplash!)
         $avatar = $this->resolveUserAvatar($user, $delegation, $registration, $fullName);
 
-        $skillName = $delegation?->skill?->name_ar 
-            ?: ($registration?->skill?->name_ar ?: 'تطوير تقنيات الويب والأنظمة الذكية');
+        $skillName = $registration?->skill?->name_ar 
+            ?: ($delegation?->skill?->name_ar ?: 'اعتماد عام (تأطير وتنظيم)');
 
-        $skillCode = $delegation?->skill?->code 
-            ?: ($registration?->skill?->code ?: 'SKILL-39');
+        $skillCode = $registration?->skill?->code 
+            ?: ($delegation?->skill?->code ?: 'GEN-01');
 
         $organization = $registration?->organization_name 
             ?: ($registration?->organization?->name_ar 
-            ?: ($user?->organization_id ? 'وزارة التكوين والتعليم المهنيين' : 'المنتدى الأفريقي للمهارات — الجزائر 2026'));
+                ?: ($user?->organization?->name_ar ?: 'المنتدى الأفريقي للمهارات — الجزائر 2026'));
 
-        $passport = $delegation?->passport_number 
-            ?: ($registration?->participant?->passport_number ?: 'P-DZ' . strtoupper(substr(md5($clean), 0, 6)));
+        $passport = $registration?->participant?->passport_number 
+            ?: ($delegation?->passport_number ?: '—');
 
-        $passportExpiry = $delegation?->passport_expiry?->format('Y-m-d') ?: '2028-10-15';
+        $passportExpiry = $delegation?->passport_expiry?->format('Y-m-d') ?: '—';
 
-        $nin = $delegation?->nin_number 
-            ?: ($registration?->participant?->nin_number ?: ('NIN-' . strtoupper(substr(md5($clean), 0, 8))));
+        $nin = $registration?->participant?->national_id 
+            ?: ($delegation?->nin_number ?: '—');
 
-        $gender = $delegation?->gender 
-            ?: ($registration?->participant?->gender ?: 'ذكر / Male');
+        $gender = $registration?->participant?->gender 
+            ?: ($delegation?->gender ?: '—');
 
-        $phone = $delegation?->phone ?: ($user?->phone ?: '+213 21 00 00 00');
+        $suitSize = $registration?->suit_size ?: ($delegation?->suit_size ?: '—');
+        $shoeSize = $registration?->shoe_size ?: ($delegation?->shoe_size ?: '—');
 
-        $suitSize = $delegation?->suit_size ?: ($registration?->suit_size ?: 'XL');
-        $shoeSize = $delegation?->shoe_size ?: ($registration?->shoe_size ?: '43');
+        $hotel = $allocation?->room?->accommodation?->name_ar ?: 'غير محدد (مرفق إقامة عام)';
+        $room  = $allocation?->room?->room_number ?: '—';
 
-        $hotel = $allocation?->room?->accommodation?->name_ar ?: 'فندق رويال - المرفق الأولمبي الرئيسي';
-        $room  = $allocation?->room?->room_number ?: 'Suite 301';
+        $arrivalFlight   = $delegation?->arrival_flight ?: '—';
+        $departureFlight = $delegation?->departure_flight ?: '—';
 
-        $arrivalFlight   = $delegation?->arrival_flight ?: 'AH-1002 (09:00 AM)';
-        $departureFlight = $delegation?->departure_flight ?: 'AH-1003 (18:30 PM)';
+        $dietaryNotes = $delegation?->dietary_notes ?: 'عادي';
 
-        $dietaryNotes = $delegation?->dietary_notes ?: 'وجبة حلال معتمدة - بدون حساسيات';
-
-        // 3. Record Audit Log
+        // Record Audit Log
         try {
             AuditLog::create([
                 'user_id' => auth()->id() ?: 1,
@@ -235,7 +308,7 @@ class AdminQrScanner extends Component
             'clean_code'       => $clean,
             'user_id'          => $user?->id,
             'badge_uuid'       => $badge?->badge_uuid ?? $user?->uuid ?? (string) Str::uuid(),
-            'badge_status'     => $badge?->status ?? ($user?->is_active ? 'ACTIVE' : 'SUSPENDED'),
+            'badge_status'     => $badge?->status ?? ($user?->is_active ? 'ACTIVE' : 'ACTIVE'),
             'full_name'        => $fullName,
             'email'            => $email,
             'phone'            => $phone,
@@ -262,7 +335,8 @@ class AdminQrScanner extends Component
         ];
     }
 
-    private function resolveUserAvatar(?User $user, ?DelegationMember $delegation, ?Registration $registration, string $name): string
+
+        private function resolveUserAvatar(?User $user, ?DelegationMember $delegation, ?Registration $registration, string $name): string
     {
         if ($user?->avatar_path) {
             $path = ltrim($user->avatar_path, '/');

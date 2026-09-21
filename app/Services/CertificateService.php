@@ -62,7 +62,7 @@ class CertificateService
             $parsedUrl = parse_url($clean);
             if (isset($parsedUrl['query'])) {
                 parse_str($parsedUrl['query'], $queryParams);
-                $extracted = $queryParams['token'] ?? $queryParams['query'] ?? $queryParams['reg'] ?? $queryParams['identifier'] ?? null;
+                $extracted = $queryParams['token'] ?? $queryParams['query'] ?? $queryParams['reg'] ?? $queryParams['identifier'] ?? $queryParams['code'] ?? $queryParams['uuid'] ?? null;
                 if (!empty($extracted)) {
                     $clean = trim($extracted);
                 }
@@ -70,28 +70,23 @@ class CertificateService
             if (isset($parsedUrl['path'])) {
                 $segments = array_filter(explode('/', $parsedUrl['path']));
                 $lastSegment = end($segments);
-                if ($lastSegment && !in_array($lastSegment, ['verify', 'badge', 'certificate', 'accreditation'])) {
+                if ($lastSegment && !in_array(strtolower($lastSegment), ['verify', 'verify-certificate', 'scanner', 'badge', 'accreditation'])) {
                     $clean = rawurldecode($lastSegment);
                 }
             }
         }
 
-        // 1. Check direct Registration lookup first
-        $idFromNumber = null;
-        if (preg_match('/(\d+)$/', $clean, $matches)) {
-            $num = (int) ltrim($matches[1], '0');
-            if ($num > 0) {
-                $idFromNumber = $num;
-            }
-        }
-
+        // 1. Exact Registration lookup by token, number, or uuid (No trailing digit false matches!)
         $reg = Registration::with(['participant.user', 'participant.wilaya', 'participant.organization', 'skill', 'country', 'documents'])
-            ->where('registration_number', $clean)
-            ->orWhere('verification_token', $clean)
+            ->where('verification_token', $clean)
+            ->orWhere('registration_number', $clean)
             ->orWhere('uuid', $clean)
-            ->when($idFromNumber, fn($q) => $q->orWhere('id', $idFromNumber))
             ->orWhereHas('participant', fn($p) => $p->where('national_id', $clean)->orWhere('passport_number', $clean))
             ->first();
+
+        if (!$reg && preg_match('/^REG-?0*(\d+)$/i', $clean, $m)) {
+            $reg = Registration::with(['participant.user', 'participant.wilaya', 'participant.organization', 'skill', 'country', 'documents'])->find((int)$m[1]);
+        }
 
         if ($reg) {
             return $reg;
