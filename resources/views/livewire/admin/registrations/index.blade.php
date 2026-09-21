@@ -705,7 +705,7 @@
                         </div>
                         <div>
                             <h3 class="text-base font-black text-[#052D48] dark:text-white">
-                                {{ $t('تعديل بيانات التسجيل والاعتماد', 'Modifier le Dossier d'Inscrit', 'Edit Registration Dossier') }}
+                                {{ $t('تعديل بيانات التسجيل والاعتماد', "Modifier le Dossier d'Inscrit", 'Edit Registration Dossier') }}
                             </h3>
                             <p class="text-xs text-[#24BDC3] font-bold font-mono mt-0.5">ID: REG-{{ $editRegistrationId }}</p>
                         </div>
@@ -806,7 +806,7 @@
                             @endif
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('تحديث وثيقة الهوية (PDF/صورة)', 'Changer Pièce d'Identité', 'Update ID Document') }}</label>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('تحديث وثيقة الهوية (PDF/صورة)', "Changer Pièce d'Identité", 'Update ID Document') }}</label>
                             <input type="file" wire:model="newDocumentFile" accept=".pdf,image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#052D48] file:text-white hover:file:bg-[#24BDC3] hover:file:text-[#031424]">
                             @if($newDocumentFile)
                                 <p class="text-[10px] text-emerald-500 font-bold mt-1">✓ {{ $t('تم اختيار مستند جديد', 'Nouveau document sélectionné', 'New document selected') }}</p>
