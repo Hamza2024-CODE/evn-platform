@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire/Admin;
+namespace App\Livewire\Admin;
 
 use App\Models\AuditLog;
 use Livewire\Attributes\Layout;
