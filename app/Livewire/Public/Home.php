@@ -111,7 +111,10 @@ class Home extends Component
         $locale = app()->getLocale();
         
         $cachedData = \Illuminate\Support\Facades\Cache::remember('asf_homepage_payload_' . $locale, 120, function () use ($locale) {
-            $skills = Skill::where('is_active', true)->limit(6)->get();
+            $skills = Skill::where('is_active', true)->where('show_on_home', true)->orderBy('sort_order')->limit(6)->get();
+            if ($skills->isEmpty()) {
+                $skills = Skill::where('is_active', true)->orderBy('sort_order')->limit(6)->get();
+            }
             if ($skills->isEmpty()) {
                 $skills = Skill::limit(6)->get();
             }

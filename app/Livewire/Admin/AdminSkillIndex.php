@@ -16,9 +16,10 @@ class AdminSkillIndex extends Component
     use WithPagination;
     use WithFileUploads;
 
-    public string $search       = '';
+    public string $search         = '';
     public string $filterCategory = '';
     public string $filterStatus   = '';
+    public string $filterShowHome = '';
 
     // Form (Create / Edit)
     public bool   $formOpen   = false;
@@ -37,8 +38,9 @@ class AdminSkillIndex extends Component
     #[Validate('nullable|integer')]public ?int   $max_age   = null;
     #[Validate('nullable')]        public string $icon       = '';
     #[Validate('nullable')]        public string $image_path  = '';
-    public bool   $is_active  = true;
-    public int    $sort_order = 0;
+    public bool   $is_active    = true;
+    public bool   $show_on_home = true;
+    public int    $sort_order   = 0;
 
     // File Uploads
     public $pdf_file   = null;
@@ -48,22 +50,35 @@ class AdminSkillIndex extends Component
     public bool   $drawerOpen   = false;
     public ?Skill $selectedSkill = null;
 
-    // PDF Modal Preview
-    public bool   $pdfModalOpen  = false;
-    public ?string $pdfModalUrl  = null;
+    // PDF Preview Modal
+    public bool    $pdfModalOpen  = false;
+    public ?string $pdfModalUrl   = null;
     public ?string $pdfModalTitle = null;
 
-    // Delete confirm
-    public bool  $deleteConfirmOpen = false;
-    public ?int  $deleteTargetId   = null;
+    // Delete Confirmation
+    public bool $deleteConfirmOpen = false;
+    public ?int $deleteTargetId    = null;
 
-    protected $queryString = ['search', 'filterCategory', 'filterStatus'];
+    public function updatedSearch(): void
+    {
+        $this->resetPage();
+    }
 
-    public function updatingSearch(): void        { $this->resetPage(); }
-    public function updatingFilterCategory(): void { $this->resetPage(); }
-    public function updatingFilterStatus(): void   { $this->resetPage(); }
+    public function updatedFilterCategory(): void
+    {
+        $this->resetPage();
+    }
 
-    /* ─── Form ─── */
+    public function updatedFilterStatus(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedFilterShowHome(): void
+    {
+        $this->resetPage();
+    }
+
     public function openCreate(): void
     {
         $this->resetForm();
@@ -88,6 +103,7 @@ class AdminSkillIndex extends Component
         $this->icon           = $skill->icon ?? '';
         $this->image_path     = $skill->image_path ?? '';
         $this->is_active      = (bool) $skill->is_active;
+        $this->show_on_home   = (bool) $skill->show_on_home;
         $this->sort_order     = (int) $skill->sort_order;
         $this->pdf_file       = null;
         $this->image_file     = null;
@@ -98,7 +114,7 @@ class AdminSkillIndex extends Component
     public function openPdfModal(int $id): void
     {
         $skill = Skill::findOrFail($id);
-        $this->pdfModalTitle = $skill->name_ar . ' (' . $skill->code . ')';
+        $this->pdfModalTitle = $skill->name_ar . ' (' . ($skill->code ?: 'SKILL-' . $skill->id) . ')';
         $this->pdfModalUrl   = $skill->getPdfUrl();
         $this->pdfModalOpen  = true;
     }
@@ -133,6 +149,7 @@ class AdminSkillIndex extends Component
             'icon'           => $this->icon,
             'image_path'     => $this->image_path,
             'is_active'      => $this->is_active,
+            'show_on_home'   => $this->show_on_home,
             'sort_order'     => $this->sort_order,
         ];
 
@@ -144,7 +161,7 @@ class AdminSkillIndex extends Component
                 mkdir($targetDir, 0777, true);
             }
             copy($this->image_file->getRealPath(), $targetDir . '/' . $filename);
-            $data['image_path'] = asset('images/skills/' . $filename);
+            $data['image_path'] = 'images/skills/' . $filename;
         }
 
         if ($this->isEditing) {
@@ -183,6 +200,23 @@ class AdminSkillIndex extends Component
     {
         $skill = Skill::findOrFail($id);
         $skill->update(['is_active' => !$skill->is_active]);
+        $status = $skill->is_active ? 'تم تفعيل التخصص بالمنصة' : 'تم تعطيل التخصص بالمنصة';
+        $this->dispatch('notify', ['type' => 'success', 'msg' => $status]);
+    }
+
+    public function toggleShowOnHome(int $id): void
+    {
+        $skill = Skill::findOrFail($id);
+        $skill->update(['show_on_home' => !$skill->show_on_home]);
+        $msg = $skill->show_on_home ? 'تم تفعيل إظهار التخصص في الصفحة الرئيسية للزوار' : 'تم إخفاء التخصص من الصفحة الرئيسية للزوار';
+        $this->dispatch('notify', ['type' => 'success', 'msg' => $msg]);
+    }
+
+    public function toggleAllShowOnHome(bool $status): void
+    {
+        Skill::query()->update(['show_on_home' => $status]);
+        $msg = $status ? 'تم إظهار جميع التخصصات في الصفحة الرئيسية للزوار' : 'تم إخفاء جميع التخصصات من الصفحة الرئيسية للزوار';
+        $this->dispatch('notify', ['type' => 'success', 'msg' => $msg]);
     }
 
     public function confirmDelete(int $id): void
@@ -196,7 +230,7 @@ class AdminSkillIndex extends Component
         Skill::findOrFail($this->deleteTargetId)->delete();
         $this->deleteConfirmOpen = false;
         $this->resetPage();
-        $this->dispatch('notify', ['type' => 'success', 'msg' => 'تم حذف التخصص']);
+        $this->dispatch('notify', ['type' => 'success', 'msg' => 'تم حذف التخصص بنجاح']);
     }
 
     public function openDrawer(int $id): void
@@ -213,10 +247,11 @@ class AdminSkillIndex extends Component
         $this->code = $this->icon = $this->image_path = '';
         $this->category_id = null;
         $this->min_age = $this->max_age = null;
-        $this->is_active  = true;
-        $this->sort_order = 0;
-        $this->pdf_file   = null;
-        $this->image_file = null;
+        $this->is_active    = true;
+        $this->show_on_home = true;
+        $this->sort_order   = 0;
+        $this->pdf_file     = null;
+        $this->image_file   = null;
         $this->resetErrorBag();
     }
 
@@ -225,7 +260,7 @@ class AdminSkillIndex extends Component
         $skills = Skill::with('category')->orderBy('name_ar')->get();
 
         $csvData = [];
-        $csvData[] = ['#ID', 'كود التخصص', 'اسم التخصص المهني بالعربية', 'الاسم بالفرنسية', 'الفئة', 'الحد الأدنى للأعمار', 'الحد الأقصى للأعمار', 'ملف PDF المرفق', 'حالة التخصص'];
+        $csvData[] = ['#ID', 'كود التخصص', 'اسم التخصص المهني بالعربية', 'الاسم بالفرنسية', 'الفئة', 'الحد الأدنى للأعمار', 'الحد الأقصى للأعمار', 'ملف PDF المرفق', 'حالة المنصة', 'العرض بالرئيسية'];
 
         foreach ($skills as $s) {
             $csvData[] = [
@@ -238,6 +273,7 @@ class AdminSkillIndex extends Component
                 $s->max_age ?? 25,
                 $s->getPdfUrl() ? 'موجود ورسمي' : 'غير متوفر',
                 $s->is_active ? 'معتمد ونشط' : 'معطل',
+                $s->show_on_home ? 'معروض للزوار' : 'مخفي من الرئيسية',
             ];
         }
 
@@ -266,14 +302,16 @@ class AdminSkillIndex extends Component
             }))
             ->when($this->filterCategory, fn($q) => $q->where('category_id', $this->filterCategory))
             ->when($this->filterStatus !== '', fn($q) => $q->where('is_active', $this->filterStatus === '1'))
+            ->when($this->filterShowHome !== '', fn($q) => $q->where('show_on_home', $this->filterShowHome === '1'))
             ->orderBy('sort_order')
             ->orderBy('name_ar');
 
         return view('livewire.admin.skills.index', [
-            'skills'     => $query->paginate(15),
-            'categories' => SkillCategory::orderBy('name_ar')->get(),
+            'skills'       => $query->paginate(15),
+            'categories'   => SkillCategory::orderBy('name_ar')->get(),
             'totalSkills'  => Skill::count(),
             'activeSkills' => Skill::where('is_active', true)->count(),
+            'homeSkills'   => Skill::where('show_on_home', true)->count(),
         ]);
     }
 }

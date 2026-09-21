@@ -870,7 +870,7 @@
                         
                         {{-- Photo Banner Header --}}
                         <div class="h-48 bg-slate-950 relative overflow-hidden">
-                            <img src="{{ asset($skill->image_path ?: 'images/skills/trade_16.png') }}"
+                            <img src="{{ $skill->getSkillImageUrl() }}"
                                  onerror="this.onerror=null; this.src='/images/skills/ict.png';"
                                  alt="{{ $skill->getLocalized('name') }}"
                                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-95">

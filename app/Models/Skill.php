@@ -25,13 +25,16 @@ class Skill extends Model
         'min_age',
         'max_age',
         'is_active',
+        'show_on_home',
         'sort_order',
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
-        'min_age' => 'integer',
-        'max_age' => 'integer',
+        'is_active'    => 'boolean',
+        'show_on_home' => 'boolean',
+        'min_age'      => 'integer',
+        'max_age'      => 'integer',
+        'sort_order'   => 'integer',
     ];
 
     protected static function boot()
@@ -101,13 +104,41 @@ class Skill extends Model
 
     public function getSkillImageUrl(): string
     {
-        if (!$this->image_path) {
-            return asset('images/skills/manufacturing.png');
+        if (!empty($this->image_path)) {
+            if (str_starts_with($this->image_path, 'http://') || str_starts_with($this->image_path, 'https://')) {
+                return $this->image_path;
+            }
+            return asset($this->image_path);
         }
-        if (str_starts_with($this->image_path, 'http://') || str_starts_with($this->image_path, 'https://')) {
-            return $this->image_path;
+
+        // Auto-match trade image by code or ID
+        $num = null;
+        if (!empty($this->code) && preg_match('/(\d+)/', (string) $this->code, $m)) {
+            $num = str_pad((int) $m[1], 2, '0', STR_PAD_LEFT);
+        } elseif (!empty($this->id)) {
+            $num = str_pad((int) $this->id, 2, '0', STR_PAD_LEFT);
         }
-        return asset($this->image_path);
+
+        if ($num && file_exists(public_path("images/skills/trade_{$num}.png"))) {
+            return asset("images/skills/trade_{$num}.png");
+        }
+
+        $catId = (int) $this->category_id;
+        $catFallback = match($catId) {
+            1 => 'ict.png',
+            2 => 'manufacturing.png',
+            3 => 'construction.png',
+            4 => 'transport.png',
+            5 => 'creative.png',
+            6 => 'services.png',
+            default => 'manufacturing.png',
+        };
+
+        if (file_exists(public_path("images/skills/{$catFallback}"))) {
+            return asset("images/skills/{$catFallback}");
+        }
+
+        return asset('images/skills/manufacturing.png');
     }
 
     public function assessmentModules()
