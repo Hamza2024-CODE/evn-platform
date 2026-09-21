@@ -186,7 +186,34 @@
     </div>
 
 
-    {{-- ══════════════════════════════════════
+    
+    {{-- BULK ACTIONS FLOATING TOOLBAR --}}
+    @if(count($selectedIds) > 0)
+        <div class="p-4 rounded-2xl bg-[#052D48] text-white flex flex-wrap items-center justify-between gap-3 shadow-xl mb-4 border border-[#24BDC3]/30 animate-fade-in">
+            <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-[#24BDC3] text-[#031424] font-black text-xs flex items-center justify-center font-mono">
+                    {{ count($selectedIds) }}
+                </span>
+                <span class="text-xs font-bold">{{ $t('عناصر محددة', 'éléments sélectionnés', 'selected items') }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button wire:click="approveSelected" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>{{ $t('قبول المحددين', 'Approuver la sélection', 'Approve Selected') }}</span>
+                </button>
+                <button wire:click="printSelected" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span>{{ $t('طباعة الشارات للمحددين', 'Imprimer Badges', 'Print Selected') }}</span>
+                </button>
+                <button wire:click="deleteSelected" wire:confirm="{{ $t('هل أنت تأكد من رغبتك في حذف العناصر المحددة نهائياً؟', 'Voulez-vous vraiment supprimer les éléments sélectionnés ?', 'Are you sure you want to delete selected items?') }}" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    <span>{{ $t('حذف المحددين', 'Supprimer la sélection', 'Delete Selected') }}</span>
+                </button>
+            </div>
+        </div>
+    @endif
+
+{{-- ══════════════════════════════════════
          SECTION 4 — DATA DISPLAY (TABLE / CARDS)
     ══════════════════════════════════════ --}}
     
@@ -197,7 +224,10 @@
                 <table class="w-full text-xs text-start">
                     <thead>
                         <tr class="border-b border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 font-extrabold uppercase text-[10px]">
-                            <th class="py-3 px-4 text-start">{{ $t('المشارك / المسجل', 'Participant', 'Participant') }}</th>
+                            <th class="py-3 px-3 text-center w-10">
+    <input type="checkbox" wire:model.live="selectAll" class="rounded border-slate-300 dark:border-slate-700 text-[#24BDC3] focus:ring-[#24BDC3]">
+</th>
+<th class="py-3 px-4 text-start">{{ $t('المشارك / المسجل', 'Participant', 'Participant') }}</th>
                             <th class="py-3 px-4 text-start">{{ $t('الدولة / الوفد', 'Pays', 'Country') }}</th>
                             <th class="py-3 px-4 text-start">{{ $t('الصفة / التخصص', 'الصفة / Compétence', 'Capacity / Skill') }}</th>
                             <th class="py-3 px-4 text-start">{{ $t('الحالة', 'Statut', 'Status') }}</th>
@@ -217,7 +247,9 @@
                                 }
                             @endphp
                             <tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition">
-                                
+                                <td class="py-3.5 px-3 text-center">
+                                    <input type="checkbox" wire:model.live="selectedIds" value="{{ $reg->id }}" class="rounded border-slate-300 dark:border-slate-700 text-[#24BDC3] focus:ring-[#24BDC3]">
+                                </td>
                                 {{-- Participant Info --}}
                                 <td class="py-3.5 px-4">
                                     <div class="flex items-center gap-3">
@@ -267,6 +299,10 @@
                                         
                                         <button wire:click="openEditModal({{ $reg->id }})" class="p-2 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 hover:bg-amber-100 transition cursor-pointer" title="{{ $t('تعديل البيانات', 'Modifier', 'Edit') }}">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                        </button>
+
+                                        <button wire:click="confirmDelete({{ $reg->id }})" class="p-2 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition cursor-pointer" title="{{ $t('حذف التسجيل', 'Supprimer', 'Delete') }}">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                         </button>
 
                                         @if($reg->status !== 'APPROVED')
@@ -337,12 +373,15 @@
                         <div class="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-xs">
                             <span class="text-[10px] font-mono text-slate-400 font-bold">{{ $reg->created_at?->format('Y-m-d') }}</span>
 
-                            <div class="flex items-center gap-2">
-                                <button wire:click="openRegistrationView({{ $reg->id }})" class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold text-xs hover:bg-blue-100 transition cursor-pointer">
+                            <div class="flex items-center gap-1.5">
+                                <button wire:click="openRegistrationView({{ $reg->id }})" class="px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold text-xs hover:bg-blue-100 transition cursor-pointer">
                                     {{ $t('التفاصيل', 'Détails', 'Details') }}
                                 </button>
-                                <button wire:click="openEditModal({{ $reg->id }})" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 font-bold text-xs hover:bg-amber-100 transition cursor-pointer">
+                                <button wire:click="openEditModal({{ $reg->id }})" class="px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 font-bold text-xs hover:bg-amber-100 transition cursor-pointer">
                                     {{ $t('تعديل', 'Modifier', 'Edit') }}
+                                </button>
+                                <button wire:click="confirmDelete({{ $reg->id }})" class="px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 font-bold text-xs hover:bg-rose-100 transition cursor-pointer">
+                                    {{ $t('حذف', 'Supprimer', 'Delete') }}
                                 </button>
                             </div>
                         </div>
@@ -650,3 +689,210 @@
     @endif
 
 </div>
+
+    {{-- ══════════════════════════════════════
+         MODAL 2 — EDIT REGISTRATION DETAILS
+    ══════════════════════════════════════ --}}
+    @if($editModalOpen)
+        <div class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+            <div class="bg-white dark:bg-[#031424] text-[#052D48] dark:text-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-white/30 dark:border-[#24BDC3]/30 relative my-8 max-h-[90vh] overflow-y-auto">
+                
+                {{-- Header --}}
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-[#052D48] text-[#24BDC3] flex items-center justify-center font-black">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-black text-[#052D48] dark:text-white">
+                                {{ $t('تعديل بيانات التسجيل والاعتماد', 'Modifier le Dossier d'Inscrit', 'Edit Registration Dossier') }}
+                            </h3>
+                            <p class="text-xs text-[#24BDC3] font-bold font-mono mt-0.5">ID: REG-{{ $editRegistrationId }}</p>
+                        </div>
+                    </div>
+                    <button wire:click="$set('editModalOpen', false)" class="text-slate-400 hover:text-rose-500 transition font-black text-xl cursor-pointer">✕</button>
+                </div>
+
+                {{-- Form Fields --}}
+                <div class="space-y-4">
+                    
+                    {{-- Names in Arabic --}}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('الاسم (بالعربية)', 'Prénom (Arabe)', 'First Name (Arabic)') }}</label>
+                            <input type="text" wire:model="editFirstNameAr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('اللقب (بالعربية)', 'Nom (Arabe)', 'Last Name (Arabic)') }}</label>
+                            <input type="text" wire:model="editLastNameAr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                        </div>
+                    </div>
+
+                    {{-- Names in French / English --}}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('الاسم (باللاتينية / French)', 'Prénom (Latin)', 'First Name (Latin)') }}</label>
+                            <input type="text" wire:model="editFirstNameFr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('اللقب (باللاتينية / French)', 'Nom (Latin)', 'Last Name (Latin)') }}</label>
+                            <input type="text" wire:model="editLastNameFr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                        </div>
+                    </div>
+
+                    {{-- Email & Phone --}}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('البريد الإلكتروني', 'Email', 'Email Address') }}</label>
+                            <input type="email" wire:model="editEmail" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('رقم الهاتف', 'Téléphone', 'Phone Number') }}</label>
+                            <input type="text" wire:model="editPhone" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                        </div>
+                    </div>
+
+                    {{-- Job Title / Capacity & Organization --}}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('الصفة / الوظيفة', 'Fonction / Qualité', 'Capacity / Job Title') }}</label>
+                            <input type="text" wire:model="editCapacityTitle" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('الهيئة / المؤسسة', 'Organisme / Institution', 'Organization / Entity') }}</label>
+                            <input type="text" wire:model="editOrganizationName" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                        </div>
+                    </div>
+
+                    {{-- Country & Skill --}}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('الدولة / الوفد', 'Pays / Délégation', 'Country / Delegation') }}</label>
+                            <select wire:model="editCountryId" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                                <option value="">{{ $t('-- اختر الدولة --', '-- Choisir le pays --', '-- Select Country --') }}</option>
+                                @foreach($countries as $c)
+                                    <option value="{{ $c->id }}">{{ $c->name_ar }} ({{ $c->iso2 }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('التخصص / المهارة', 'Compétence / Discipline', 'Skill / Category') }}</label>
+                            <select wire:model="editSkillId" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                                <option value="">{{ $t('-- اعتماد عام (بدون تخصص) --', '-- Accréditation Générale --', '-- General Accreditation --') }}</option>
+                                @foreach($skills as $sk)
+                                    <option value="{{ $sk->id }}">{{ $sk->name_ar }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    {{-- Status --}}
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('حالة الاعتماد', 'Statut de Validation', 'Accreditation Status') }}</label>
+                        <select wire:model="editStatus" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-[#24BDC3] focus:outline-none">
+                            @foreach($statuses as $st)
+                                <option value="{{ $st->value }}">{{ $st->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{-- Files: Photo & Document --}}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-white/10">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('تحديث الصورة الشخصية الرسمية', 'Changer Photo Officielle', 'Update Official Photo') }}</label>
+                            <input type="file" wire:model="newPhotoFile" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#052D48] file:text-white hover:file:bg-[#24BDC3] hover:file:text-[#031424]">
+                            @if($newPhotoFile)
+                                <p class="text-[10px] text-emerald-500 font-bold mt-1">✓ {{ $t('تم اختيار صورة جديدة', 'Nouvelle photo sélectionnée', 'New photo selected') }}</p>
+                            @endif
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('تحديث وثيقة الهوية (PDF/صورة)', 'Changer Pièce d'Identité', 'Update ID Document') }}</label>
+                            <input type="file" wire:model="newDocumentFile" accept=".pdf,image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#052D48] file:text-white hover:file:bg-[#24BDC3] hover:file:text-[#031424]">
+                            @if($newDocumentFile)
+                                <p class="text-[10px] text-emerald-500 font-bold mt-1">✓ {{ $t('تم اختيار مستند جديد', 'Nouveau document sélectionné', 'New document selected') }}</p>
+                            @endif
+                        </div>
+                    </div>
+
+                </div>
+
+                {{-- Footer Buttons --}}
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-white/10">
+                    <button wire:click="$set('editModalOpen', false)" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+                        {{ $t('إلغاء', 'Annuler', 'Cancel') }}
+                    </button>
+                    <button wire:click="saveRegistrationEdit" wire:loading.attr="disabled" class="px-6 py-2.5 rounded-xl bg-[#24BDC3] hover:bg-[#1fa9af] text-[#031424] font-black text-xs shadow-lg transition flex items-center gap-2 cursor-pointer">
+                        <svg wire:loading class="w-4 h-4 animate-spin text-[#031424]" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        <span>{{ $t('حفظ التعديلات', 'Enregistrer les modifications', 'Save Changes') }}</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    @endif
+
+    {{-- ══════════════════════════════════════
+         MODAL 3 — DELETE REGISTRATION CONFIRM
+    ══════════════════════════════════════ --}}
+    @if($deleteConfirmOpen)
+        <div class="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+            <div class="bg-white dark:bg-[#031424] text-[#052D48] dark:text-white rounded-3xl max-w-md w-full p-6 space-y-6 shadow-2xl border border-rose-500/30 relative">
+                
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center font-black shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-rose-600 dark:text-rose-400">
+                            {{ $t('تأكيد حذف التسجيل نهائياً', 'Confirmer la Suppression', 'Confirm Registration Deletion') }}
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-bold">
+                            {{ $t('هل أنت تأكد من رغبتك في حذف هذا التسجيل والملفات المرفقة به نهائياً؟ لا يمكن التراجع عن هذا الإجراء.', 'Voulez-vous vraiment supprimer définitivement cet inscrit et ses documents ?', 'Are you sure you want to permanently delete this registration and attached documents?') }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 border-t border-slate-100 dark:border-white/10 pt-4">
+                    <button wire:click="$set('deleteConfirmOpen', false)" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+                        {{ $t('إلغاء', 'Annuler', 'Cancel') }}
+                    </button>
+                    <button wire:click="deleteRegistration" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-lg transition cursor-pointer">
+                        {{ $t('نعم، حذف نهائياً', 'Oui, Supprimer', 'Yes, Delete Permanently') }}
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    @endif
+
+    {{-- ══════════════════════════════════════
+         MODAL 4 — REJECT REGISTRATION
+    ══════════════════════════════════════ --}}
+    @if($rejectModalOpen)
+        <div class="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+            <div class="bg-white dark:bg-[#031424] text-[#052D48] dark:text-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-amber-500/30 relative">
+                
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-3">
+                    <h3 class="text-sm font-black text-amber-600 dark:text-amber-400">
+                        {{ $t('رفض طلب الاعتماد', 'Refuser la Demande', 'Reject Accreditation Request') }}
+                    </h3>
+                    <button wire:click="$set('rejectModalOpen', false)" class="text-slate-400 hover:text-rose-500 font-bold text-lg cursor-pointer">✕</button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">{{ $t('سبب الرفض (اختياري)', 'Motif du refus', 'Rejection Reason') }}</label>
+                    <textarea wire:model="rejectionReason" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#052D48] dark:text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="{{ $t('اكتب سبب الرفض هنا...', 'Saisissez le motif...', 'Write reason here...') }}"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100 dark:border-white/10">
+                    <button wire:click="$set('rejectModalOpen', false)" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 cursor-pointer">
+                        {{ $t('إلغاء', 'Annuler', 'Cancel') }}
+                    </button>
+                    <button wire:click="rejectRegistration" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-lg transition cursor-pointer">
+                        {{ $t('تأكيد الرفض', 'Confirmer le Refus', 'Confirm Rejection') }}
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    @endif

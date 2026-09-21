@@ -66,6 +66,8 @@ class AdminRegistrationIndex extends Component
     public string $editCapacityTitle = '';
     public string $editOrganizationName = '';
     public ?int $editSkillId = null;
+    public ?int $editCountryId = null;
+    public string $editStatus = '';
     public mixed $newPhotoFile = null;
     public mixed $newDocumentFile = null;
 
@@ -179,17 +181,37 @@ class AdminRegistrationIndex extends Component
     public function deleteRegistration(): void
     {
         if ($this->deleteTargetId) {
-            Registration::findOrFail($this->deleteTargetId)->delete();
+            $reg = Registration::find($this->deleteTargetId);
+            if ($reg) {
+                $reg->documents()->delete();
+                $reg->delete();
+            }
         }
         $this->deleteConfirmOpen = false;
+        $this->deleteTargetId    = null;
         $this->resetPage();
         $this->dispatch('notify', ['type' => 'success', 'msg' => 'تم حذف التسجيل نهائياً']);
+    }
+
+    public function deleteSelected(): void
+    {
+        if (empty($this->selectedIds)) return;
+        
+        $regs = Registration::whereIn('id', $this->selectedIds)->get();
+        foreach ($regs as $reg) {
+            $reg->documents()->delete();
+            $reg->delete();
+        }
+
+        $this->selectedIds = [];
+        $this->selectAll   = false;
+        $this->dispatch('notify', ['type' => 'success', 'msg' => 'تم حذف المسجلين المحددين بنجاح']);
     }
 
     /* ─── Edit Modal ─── */
     public function openEditModal(int $id): void
     {
-        $reg = Registration::with(['participant.user', 'skill'])->findOrFail($id);
+        $reg = Registration::with(['participant.user', 'skill', 'country'])->findOrFail($id);
         $this->editRegistrationId   = $reg->id;
         $this->editFirstNameAr      = $reg->participant?->first_name_ar ?? '';
         $this->editLastNameAr       = $reg->participant?->last_name_ar ?? '';
@@ -197,9 +219,11 @@ class AdminRegistrationIndex extends Component
         $this->editLastNameFr       = $reg->participant?->last_name_fr ?? $reg->participant?->last_name_latin ?? '';
         $this->editEmail            = $reg->participant?->email ?? $reg->user?->email ?? '';
         $this->editPhone            = $reg->participant?->phone ?? '';
-        $this->editCapacityTitle    = $reg->job_title ?: ($reg->user?->position ?: 'شخصية سامية جداً (VVIP)');
+        $this->editCapacityTitle    = $reg->job_title ?: ($reg->user?->position ?: '');
         $this->editOrganizationName = $reg->organization_name ?? '';
         $this->editSkillId          = $reg->skill_id;
+        $this->editCountryId        = $reg->country_id;
+        $this->editStatus           = $reg->status instanceof \App\Enums\ParticipantStatus ? $reg->status->value : (string)$reg->status;
         $this->newPhotoFile         = null;
         $this->newDocumentFile      = null;
         $this->editModalOpen        = true;
