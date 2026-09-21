@@ -38,7 +38,14 @@
     <script>
         (function(){const w=console.warn;console.warn=function(...a){if(a[0]&&typeof a[0]==='string'&&a[0].includes('cdn.tailwindcss.com'))return;w.apply(console,a);};})();
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    @if(file_exists(public_path('build/manifest.json')))
+        @php $manifest = json_decode(file_get_contents(public_path('build/manifest.json')), true); @endphp
+        @if(isset($manifest['resources/css/app.css']['file']))
+            <link rel="stylesheet" href="{{ asset('build/' . $manifest['resources/css/app.css']['file']) }}">
+        @endif
+    @endif
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://cdn.tailwindcss.com" defer></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
