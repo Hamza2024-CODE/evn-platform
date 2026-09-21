@@ -43,7 +43,7 @@
             </template>
             <!-- Fallback Static First Slide -->
             <div class="absolute inset-0 z-0 opacity-90 scale-105" x-show="!slides || slides.length === 0">
-                <img src="{{ asset('/images/hero_slide_1.png') }}" alt="Africa Skills Policy Forum 2026" class="w-full h-full object-cover object-center filter brightness-90">
+                <img src="{{ asset('/images/hero_slide_1.jpg') }}" alt="Africa Skills Policy Forum 2026" class="w-full h-full object-cover object-center filter brightness-90">
             </div>
             <!-- WorldSkills Style Dark Cinematic Overlay -->
             <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#052D48] via-[#052D48]/75 to-black/50"></div>

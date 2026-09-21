@@ -4,7 +4,7 @@
 
     $title = platform()->get("guide_title_{$locale}", $t('منتدى السياسات الأفريقية للمهارات 2026', 'Forum des Politiques Africaines des Compétences 2026', 'Africa Skills Policy Forum 2026', 'Fórum de Políticas Africanas de Competências 2026'));
     $subtitle = platform()->get("guide_subtitle_{$locale}", $t('صياغة مستقبل المهارات، تمكين الشباب الأفريقي — البوابة الرسمية للرؤية القارية والأهداف والمحاور الاستراتيجية', 'Façonner l\'avenir des compétences, autonomiser la jeunesse africaine — Portail officiel de la vision continentale.', 'Shaping the Future of Skills, Empowering Africa\'s Youth — Official portal for continental vision and strategic objectives.', 'Moldar o Futuro das Competências, Capacitar a Juventude Africana — Portal oficial da visão continental e objetivos estratégicos.'));
-    $heroImg = platform()->get('guide_card1_image', '/images/hero_slide_1.png');
+    $heroImg = platform()->get('guide_card1_image', '/images/hero_slide_1.jpg');
 @endphp
 
 <div class="py-10 bg-slate-50/70 min-h-screen">

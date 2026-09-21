@@ -171,7 +171,7 @@
                 <div class="space-y-2">
                     <label class="block text-xs font-extrabold text-slate-600">{{ __('اختيار سريع من الصور المتوفرة') }}</label>
                     <div class="flex flex-wrap gap-2">
-                        @foreach(['/images/channels4_banner.jpg', '/images/hero_slide_1.png', '/images/hero_slide_2.png', '/images/hero_slide_3.png', '/images/gallery_header_bg.png', '/images/news_header_bg.png'] as $img)
+                        @foreach(['/images/channels4_banner.jpg', '/images/hero_slide_1.jpg', '/images/hero_slide_2.jpg', '/images/hero_slide_3.jpg', '/images/gallery_header_bg.png', '/images/news_header_bg.png'] as $img)
                         <button type="button" wire:click="$set('accreditation_banner_url', '{{ $img }}')"
                                 class="px-3 py-1.5 rounded-xl text-[10px] font-black border transition {{ $accreditation_banner_url === $img ? 'bg-[#0B2A6F] text-white border-[#0B2A6F]' : 'bg-white text-slate-600 border-slate-200 hover:border-[#0B2A6F] hover:text-[#0B2A6F]' }}">
                             {{ basename($img) }}
