@@ -67,4 +67,10 @@ class Country extends Model
     {
         return $this->hasMany(EditionCountry::class);
     }
+
+    public function getCodeAttribute(): string
+    {
+        return $this->iso2 ?: ($this->iso3 ?: '');
+    }
+
 }

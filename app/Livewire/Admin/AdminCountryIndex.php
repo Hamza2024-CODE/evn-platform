@@ -63,9 +63,9 @@ class AdminCountryIndex extends Component
         $this->name_ar      = $country->name_ar ?? '';
         $this->name_fr      = $country->name_fr ?? '';
         $this->name_en      = $country->name_en ?? '';
-        $this->code         = $country->code ?? '';
-        $this->flag_emoji   = $country->flag_emoji ?? '';
-        $this->continent    = $country->continent ?: 'أفريقيا';
+        $this->code         = $country->code;
+        $this->flag_emoji   = $country->flag ?? '';
+        $this->continent    = 'أفريقيا';
         $this->is_active    = (bool)($country->is_active ?? true);
         $this->isEditing    = true;
         $this->formOpen     = true;
@@ -78,13 +78,17 @@ class AdminCountryIndex extends Component
             'name_fr' => 'required|min:2'
         ]);
 
+        $codeClean = strtoupper(trim($this->code));
+        $iso2Val   = strlen($codeClean) >= 2 ? substr($codeClean, 0, 2) : ($codeClean ?: 'XX');
+        $iso3Val   = strlen($codeClean) === 3 ? $codeClean : (strlen($iso2Val) === 2 ? $iso2Val . 'A' : 'XXX');
+
         $data = [
             'name_ar'    => $this->name_ar,
             'name_fr'    => $this->name_fr,
             'name_en'    => $this->name_en ?: $this->name_fr,
-            'code'       => strtoupper($this->code),
-            'flag_emoji' => $this->flag_emoji,
-            'continent'  => $this->continent ?: 'أفريقيا',
+            'iso2'       => $iso2Val,
+            'iso3'       => $iso3Val,
+            'flag'       => $this->flag_emoji,
             'is_active'  => $this->is_active,
         ];
 
@@ -156,7 +160,7 @@ class AdminCountryIndex extends Component
                 $c->code ?: '—',
                 $c->name_ar,
                 $c->name_fr,
-                $c->continent ?: '—',
+                'أفريقيا',
                 $c->registrations_count,
                 $c->is_active ? 'نشطة ومشاركة' : 'معطلة',
             ];
@@ -184,7 +188,7 @@ class AdminCountryIndex extends Component
                 $sq->where('name_ar','like','%'.$this->search.'%')
                   ->orWhere('name_fr','like','%'.$this->search.'%')
                   ->orWhere('name_en','like','%'.$this->search.'%')
-                  ->orWhere('code','like','%'.$this->search.'%')
+                  ->orWhere('iso2','like','%'.$this->search.'%')->orWhere('iso3','like','%'.$this->search.'%')
             ))
             ->when($this->filterStatus !== '', fn($q) => $q->where('is_active', $this->filterStatus === '1'))
             ->orderBy('name_ar');
