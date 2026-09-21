@@ -12,7 +12,7 @@
                 </div>
                 <div>
                     <h1 class="text-xl font-black text-white tracking-wide">ماسح الـ QR الأمني والتحقق المباشر من المعتمدين</h1>
-                    <p class="text-xs text-slate-300 font-medium">فحص الشارات الأمنية وتفكيك بيانات المعتمدين والوفود 360° بالكامل مع التأكيد الآني</p>
+                    <p class="text-xs text-slate-300 font-medium">فحص الشارات الأمنية وتفكيك كافة بيانات المعتمدين والوفود 360° من قاعدة البيانات مباشرة</p>
                 </div>
             </div>
         </div>
@@ -80,13 +80,13 @@
                     <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
                     </svg>
-                    <h2 class="text-sm font-black text-slate-900 dark:text-white">البحث عن كود الشارة أو الرقم التعريفي</h2>
+                    <h2 class="text-sm font-black text-slate-900 dark:text-white">البحث عن كود الشارة، البريد أو الرقم التعريفي من قاعدة البيانات</h2>
                 </div>
 
                 <form wire:submit.prevent="submitScan" class="flex gap-2">
                     <div class="relative flex-1">
                         <input wire:model="query" type="text"
-                               placeholder="ادخل كود الشارة (مثل: USR-00103)، البريد الإلكتروني، أو UUID الخاص بالمشارك..."
+                               placeholder="ادخل البريد (admin@worldskills.dz)، كود الشارة، الاسم أو UUID الخاص بالمشارك..."
                                class="w-full px-4 py-3 text-xs font-bold font-mono rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
                     </div>
                     <button type="submit" class="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs transition shadow-md shrink-0 flex items-center gap-2">
@@ -100,26 +100,20 @@
 
             {{-- Quick Sample Badges Presets --}}
             <div class="pt-4 border-t border-slate-100 dark:border-slate-700 space-y-2">
-                <span class="text-[11px] font-bold text-slate-400 block">اختبار سريع لشارات الوفود المعتمدة:</span>
+                <span class="text-[11px] font-bold text-slate-400 block">حسابات مسجلة بقاعدة البيانات للتوثيق المباشر:</span>
                 <div class="flex flex-wrap gap-2">
-                    <a href="{{ url('/panel/scanner') }}?q=ADMIN@WORLDSKILLS.AFRICA" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-900 dark:bg-blue-950/60 dark:text-blue-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-blue-200 dark:border-blue-800 flex items-center gap-1.5">
+                    <a href="{{ url('/panel/scanner') }}?q=admin@worldskills.dz" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-900 dark:bg-blue-950/60 dark:text-blue-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-blue-200 dark:border-blue-800 flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                        <span>HAMZA BOUBAKARE SEDDIEK (الجزائر)</span>
+                        <span>HAMZA BOUBAKARE SEDDIEK (admin@worldskills.dz)</span>
                     </a>
-                    <a href="{{ url('/panel/scanner') }}?q=USR-00103" class="px-3 py-1.5 rounded-xl bg-slate-50 text-slate-800 dark:bg-slate-700 dark:text-slate-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-slate-200 dark:border-slate-600">
-                        موريتانيا (103)
+                    <a href="{{ url('/panel/scanner') }}?q=dz.admin@worldskills.dz" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-emerald-200 dark:border-emerald-800">
+                        مسؤول الوفد الجزائري (dz.admin@worldskills.dz)
                     </a>
-                    <a href="{{ url('/panel/scanner') }}?q=USR-00104" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-emerald-200 dark:border-emerald-800">
-                        موزمبيق (104)
+                    <a href="{{ url('/panel/scanner') }}?q=ahmed.benali@mfep.gov.dz" class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-900 dark:bg-purple-950/60 dark:text-purple-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-purple-200 dark:border-purple-800">
+                        أحمد بن علي (الجزائر)
                     </a>
-                    <a href="{{ url('/panel/scanner') }}?q=USR-00105" class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-900 dark:bg-purple-950/60 dark:text-purple-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-purple-200 dark:border-purple-800">
-                        ناميبيا (105)
-                    </a>
-                    <a href="{{ url('/panel/scanner') }}?q=USR-00106" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-amber-200 dark:border-amber-800">
-                        نيجيريا (106)
-                    </a>
-                    <a href="{{ url('/panel/scanner') }}?q=USR-00098" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-rose-200 dark:border-rose-800">
-                        مالي (98)
+                    <a href="{{ url('/panel/scanner') }}?q=yassine.kadri@mfep.gov.dz" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200 hover:bg-[#06205C] hover:text-white text-xs font-black transition border border-amber-200 dark:border-amber-800">
+                        ياسين قادري (خبير - الجزائر)
                     </a>
                 </div>
             </div>
@@ -127,7 +121,22 @@
 
     </div>
 
-    {{-- ════ ACCREDITED USER 360° FULL DOSSIER CARD ════ --}}
+    {{-- ════ NOT FOUND NOTIFICATION ════ --}}
+    @if($notFound)
+    <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-3xl p-6 text-center space-y-3 shadow-md">
+        <div class="w-14 h-14 mx-auto rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-300 dark:border-amber-700">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+        </div>
+        <div>
+            <h3 class="text-base font-black text-amber-950 dark:text-amber-200">سجل الشارة أو الحساب غير موجود بقاعدة البيانات</h3>
+            <p class="text-xs text-amber-800 dark:text-amber-300 font-medium mt-1">الكود أو البريد الممسوح ("{{ $query }}") غير مسجل ضمن قاعدة بيانات المعتمدين بالمنظومة.</p>
+        </div>
+    </div>
+    @endif
+
+    {{-- ════ ACCREDITED USER 360° FULL DOSSIER CARD FROM DATABASE ════ --}}
     @if($scanResult)
     <div class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden space-y-0">
         
@@ -141,7 +150,7 @@
                 </div>
                 <div>
                     <h2 class="text-lg font-black text-white leading-snug">{{ $scanResult['decision_text_ar'] }}</h2>
-                    <p class="text-xs text-emerald-100 font-mono font-medium">معرف الكود المعالج: {{ $scanResult['clean_code'] }}</p>
+                    <p class="text-xs text-emerald-100 font-mono font-medium">معرف الكود الممسوح: {{ $scanResult['clean_code'] }}</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
@@ -149,7 +158,7 @@
                     STATUS: {{ $scanResult['badge_status'] }}
                 </span>
                 <span class="px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-950/40 text-emerald-200 border border-emerald-400/40">
-                    ZERO-TRUST VERIFIED
+                    DATABASE VERIFIED
                 </span>
             </div>
         </div>
@@ -157,12 +166,11 @@
         {{-- HERO PERSON BANNER --}}
         <div class="bg-gradient-to-l from-[#06205C] via-[#0A3580] to-[#041640] p-6 text-white flex items-center justify-between flex-wrap gap-6">
             <div class="flex items-center gap-5">
-                {{-- Profile Avatar --}}
+                {{-- Profile Avatar (Local Image / Database Avatar) --}}
                 <div class="w-24 h-24 rounded-2xl border-2 border-white/40 overflow-hidden shrink-0 shadow-2xl bg-slate-900 relative">
                     <img src="{{ $scanResult['avatar_url'] }}"
                          alt="{{ $scanResult['full_name'] }}"
-                         class="w-full h-full object-cover"
-                         onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80';">
+                         class="w-full h-full object-cover">
                 </div>
                 
                 <div class="space-y-1.5">
@@ -190,11 +198,11 @@
             <div class="text-end text-xs space-y-1 font-mono text-blue-200/90 border-s border-blue-800/60 ps-6">
                 <div>UUID: {{ substr($scanResult['badge_uuid'], 0, 18) }}...</div>
                 <div class="text-emerald-400 font-bold">تاريخ وتوقيت الفحص: {{ $scanResult['scanned_at'] }}</div>
-                <div class="text-slate-400 text-[10px]">ملاحظة: كافة البيانات مسحوبة مباشرة من قاعدة البيانات</div>
+                <div class="text-amber-300 font-bold text-[10px]">ملاحظة: البيانات مسحوبة 100% من قاعدة البيانات</div>
             </div>
         </div>
 
-        {{-- ════ 360° FULL DOSSIER DETAILS GRID ════ --}}
+        {{-- ════ 360° FULL DOSSIER DETAILS GRID FROM DATABASE ════ --}}
         <div class="p-6 space-y-6 text-xs bg-slate-50/50 dark:bg-slate-900/30">
             
             {{-- SECTION 1: PERSONAL & IDENTITY DETAILS --}}
@@ -210,7 +218,7 @@
                     <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-1">
                         <span class="text-slate-400 font-bold block text-[10px]">الدولة / الوفد الرسمي</span>
                         <span class="font-black text-slate-900 dark:text-white text-xs block">{{ $scanResult['country_name'] }}</span>
-                        <span class="text-slate-400 font-mono text-[10px] block">ISO: {{ $scanResult['country_iso'] }}</span>
+                        <span class="text-slate-400 font-mono text-[10px] block">ISO Code: {{ $scanResult['country_iso'] }}</span>
                     </div>
 
                     <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-1">
@@ -346,7 +354,7 @@
         {{-- FOOTER AUDIT BAR --}}
         <div class="bg-slate-100 dark:bg-slate-900 px-6 py-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[11px] text-slate-500 font-mono">
             <span>TOKEN: {{ $scanResult['clean_code'] }}</span>
-            <span class="font-bold text-emerald-600 dark:text-emerald-400">✓ WSAP-SECURITY-AUDIT-VERIFIED-100%</span>
+            <span class="font-bold text-emerald-600 dark:text-emerald-400">✓ WSAP-DATABASE-VERIFIED-100%</span>
         </div>
     </div>
     @endif
