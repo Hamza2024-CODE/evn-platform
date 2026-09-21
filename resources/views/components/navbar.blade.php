@@ -35,14 +35,7 @@
                              alt="Africa Skills Policy Forum Logo" 
                              class="h-6 sm:h-8 max-w-[85px] sm:max-w-none w-auto object-contain"
                              onerror="this.onerror=null; this.src='{{ asset('africa-logo-trimmed.png') }}';">
-                        <div class="hidden 2xl:flex flex-col text-start whitespace-nowrap">
-                            <span class="text-[10px] font-black text-[#052D48] dark:text-white leading-none tracking-tight">
-                                {{ polyTrans("منتدى السياسات 2026", "Forum des Politiques", "Policy Forum 2026") }}
-                            </span>
-                            <span class="text-[9px] font-bold text-[#24BDC3] leading-tight">
-                                Africa Skills Forum
-                            </span>
-                        </div>
+
                     </div>
                 </div>
             </a>

@@ -9,14 +9,14 @@
 @endphp
 
 <header x-data="{ dropdownOpen: false }"
-        class="sticky top-0 z-40 w-full h-16 bg-white/95 dark:bg-[#031424]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#24BDC3]/20 shadow-xs transition-colors duration-200 flex items-center justify-between px-4 sm:px-6">
+        class="sticky top-0 z-40 w-full h-16 bg-white/95 dark:bg-[#031424]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#24BDC3]/20 shadow-xs transition-colors duration-200 flex items-center justify-between px-2 sm:px-6">
 
     {{-- START SIDE: BRAND & OFFICIAL DUAL EMBLEMS --}}
-    <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+    <div class="flex items-center gap-1 sm:gap-4 min-w-0 shrink">
         {{-- Mobile Sidebar Menu Toggle Button --}}
         <button @click="mobileNavOpen = !mobileNavOpen"
                 type="button"
-                class="lg:hidden p-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer shrink-0"
+                class="lg:hidden p-1.5 sm:p-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer shrink-0"
                 aria-label="Toggle Mobile Menu">
             <svg class="w-5 h-5 text-[#24BDC3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
@@ -24,22 +24,20 @@
         </button>
 
         {{-- Official Ministry & African Union Logos --}}
-        <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 shrink-0">
-            <img src="{{ asset('ministry-logo-trimmed.png') }}" alt="وزارة التكوين" class="h-7 sm:h-9 w-auto object-contain shrink-0 filter dark:brightness-150">
-            <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
-            <img src="{{ asset('africa-logo-trimmed.png') }}" alt="African Union" class="h-7 sm:h-8 w-auto object-contain shrink-0 filter dark:brightness-150">
+        <a href="{{ route('home') }}" class="flex items-center gap-1 sm:gap-3 shrink min-w-0">
+            <img src="{{ asset('ministry-logo-trimmed.png') }}" alt="وزارة التكوين" class="h-6 sm:h-9 max-w-[90px] sm:max-w-none w-auto object-contain shrink-0 filter dark:brightness-150">
+            <div class="h-5 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
+            <img src="{{ asset('africa-logo-trimmed.png') }}" alt="African Union" class="h-6 sm:h-8 max-w-[65px] sm:max-w-none w-auto object-contain shrink-0 hidden min-[380px]:block filter dark:brightness-150">
         </a>
-
-
     </div>
 
     {{-- END SIDE: CONTROLS, NOTIFICATIONS & USER DROPDOWN --}}
-    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+    <div class="flex items-center gap-1 sm:gap-3 shrink-0">
 
         {{-- Dark / Light Theme Toggle Switch --}}
         <button @click="dark = !dark; localStorage.setItem('wsap_dark_mode', dark ? 'true' : 'false')"
                 type="button"
-                class="p-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:scale-105 transition shadow-xs cursor-pointer flex items-center justify-center"
+                class="p-1.5 sm:p-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:scale-105 transition shadow-xs cursor-pointer flex items-center justify-center shrink-0"
                 title="{{ $locale === 'ar' ? 'تبديل المظهر' : 'Toggle Theme' }}">
             <template x-if="dark">
                 <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -54,23 +52,23 @@
         </button>
 
         {{-- Segmented Language Switcher Pill (عربي | FR | EN) --}}
-        <div class="flex items-center p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs font-bold shrink-0">
+        <div class="flex items-center p-0.5 sm:p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs font-bold shrink-0">
             @foreach(['ar' => 'عربي', 'fr' => 'FR', 'en' => 'EN'] as $lang => $langLabel)
                 <a href="{{ route('lang.switch', $lang) }}" data-navigate-ignore rel="external"
-                   class="px-2.5 py-1 rounded-xl transition-all duration-200 text-[11px] whitespace-nowrap {{ $locale === $lang ? 'bg-[#24BDC3] text-[#031424] font-black shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}"
+                   class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl transition-all duration-200 text-[10px] sm:text-[11px] whitespace-nowrap {{ $locale === $lang ? 'bg-[#24BDC3] text-[#031424] font-black shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}"
                 >{{ $langLabel }}</a>
             @endforeach
         </div>
 
         {{-- Notifications Bell --}}
         <a href="{{ route('my.notifications') }}"
-           class="relative p-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:scale-105 transition shrink-0 flex items-center justify-center cursor-pointer shadow-xs"
+           class="relative p-1.5 sm:p-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:scale-105 transition shrink-0 flex items-center justify-center cursor-pointer shadow-xs"
            aria-label="Notifications">
-            <svg class="w-4.5 h-4.5 text-slate-700 dark:text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 text-slate-700 dark:text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
             </svg>
             @if($unreadBellCount > 0)
-                <span class="absolute -top-1 -end-1 w-4.5 h-4.5 bg-rose-500 text-white rounded-full text-[9px] font-black flex items-center justify-center animate-pulse shadow-sm border-2 border-white dark:border-slate-900">
+                <span class="absolute -top-1 -end-1 w-4 h-4 sm:w-4.5 sm:h-4.5 bg-rose-500 text-white rounded-full text-[9px] font-black flex items-center justify-center animate-pulse shadow-sm border-2 border-white dark:border-slate-900">
                     {{ $unreadBellCount > 9 ? '9+' : $unreadBellCount }}
                 </span>
             @endif
@@ -80,9 +78,9 @@
         <div class="relative shrink-0">
             <button @click="dropdownOpen = !dropdownOpen"
                     type="button"
-                    class="flex items-center gap-2.5 p-1 sm:ps-1 sm:pe-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+                    class="flex items-center gap-1.5 sm:gap-2.5 p-1 sm:ps-1 sm:pe-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
                 {{-- User Avatar --}}
-                <div class="w-8 h-8 rounded-xl bg-[#052D48] overflow-hidden border border-[#24BDC3]/40 shrink-0 shadow-xs flex items-center justify-center">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#052D48] overflow-hidden border border-[#24BDC3]/40 shrink-0 shadow-xs flex items-center justify-center">
                     @if($user?->avatar_path)
                         <img src="{{ asset('storage/' . $user->avatar_path) }}" alt="{{ $user?->name }}" class="w-full h-full object-cover">
                     @else
