@@ -79,7 +79,12 @@ class AdminCountryIndex extends Component
         ]);
 
         $codeClean = strtoupper(trim($this->code));
-        $iso2Val   = strlen($codeClean) >= 2 ? substr($codeClean, 0, 2) : ($codeClean ?: 'XX');
+        if (empty($codeClean)) {
+            $nameStr = strtoupper(trim($this->name_en ?: $this->name_fr));
+            $codeClean = substr(preg_replace('/[^A-Z]/', '', $nameStr) ?: 'XX', 0, 2);
+        }
+
+        $iso2Val   = strlen($codeClean) >= 2 ? substr($codeClean, 0, 2) : $codeClean;
         $iso3Val   = strlen($codeClean) === 3 ? $codeClean : (strlen($iso2Val) === 2 ? $iso2Val . 'A' : 'XXX');
 
         $data = [
