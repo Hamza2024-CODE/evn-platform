@@ -220,6 +220,7 @@ Route::prefix('panel')->middleware(['auth', 'role:' . RoleEnum::SUPER_ADMIN->val
     Route::get('/skills',          AdminSkillIndex::class)->name('skills');
         Route::get('/editions',        AdminEditionIndex::class)->name('editions');
     Route::get('/registrations',   AdminRegistrationIndex::class)->name('registrations');
+    Route::get('/reports/ministry', \App\Livewire\Admin\MinistryOfficialReport::class)->name('reports.ministry');
     Route::get('/judges',          function () { return redirect()->route('admin.registrations', ['filterRole' => 'EXPERT']); })->name('judges');
         Route::get('/audit',           AdminAuditLogIndex::class)->name('audit');
         Route::get('/events', AdminEventCenter::class)->name('events');

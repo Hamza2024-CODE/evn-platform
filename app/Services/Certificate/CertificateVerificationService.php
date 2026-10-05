@@ -32,7 +32,7 @@ class CertificateVerificationService
             ->first();
 
         if ($registration) {
-            if ($registration->revoked_at || $registration->status === 'REJECTED') {
+            if ($registration->revoked_at || ($registration->status?->value ?? $registration->status) === 'REJECTED') {
                 return ['status' => 'VOID', 'registration' => $registration];
             }
             return ['status' => 'VALID', 'registration' => $registration];

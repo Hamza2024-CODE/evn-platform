@@ -13,14 +13,16 @@ use Livewire\Component;
 #[Layout('components.layouts.public')]
 class BulkAccreditationBadgesPrint extends Component
 {
-    public string $filterRole = 'ALL';
-    public string $filterCountry = '';
+    public ?string $filterRole = 'ALL';
+    public ?string $filterCountry = null;
     public array $badgeItems = [];
 
     public function mount()
     {
-        $this->filterRole = request()->get('role', 'ALL');
-        $this->filterCountry = request()->get('country', '');
+        $roleParam = request()->get('role');
+        $this->filterRole = !empty($roleParam) ? (string) $roleParam : 'ALL';
+        $countryParam = request()->get('country');
+        $this->filterCountry = !empty($countryParam) ? (string) $countryParam : null;
         $selectedIds = request()->get('ids', '');
 
         $query = User::with(['roles', 'country', 'participant.registrations.skill', 'badges']);
@@ -166,8 +168,8 @@ class BulkAccreditationBadgesPrint extends Component
         return view('livewire.admin.accreditations.bulk-print', [
             'countries'     => Country::orderBy('name_ar')->get(),
             'badgeItems'    => $this->badgeItems,
-            'filterRole'    => $this->filterRole,
-            'filterCountry' => $this->filterCountry,
+            'filterRole'    => $this->filterRole ?? 'ALL',
+            'filterCountry' => $this->filterCountry ?? '',
         ]);
     }
 }

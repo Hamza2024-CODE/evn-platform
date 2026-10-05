@@ -416,7 +416,7 @@ class AdminRegistrationIndex extends Component
                     $reg->participant?->phone ?? '',
                     $reg->country?->name_ar ?? '',
                     $reg->job_title ?: ($reg->skill?->name_ar ?? 'اعتماد عام'),
-                    $reg->status,
+                    $reg->status instanceof \BackedEnum ? $reg->status->value : (string) ($reg->status ?? ""),
                     $reg->created_at?->format('Y-m-d H:i') ?? ''
                 ]);
             }
